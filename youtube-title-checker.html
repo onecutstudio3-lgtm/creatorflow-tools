@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Title &amp; Description Length Checker — Characters, Pixels &amp; Truncation — CreatorFlow Tools</title>
+<meta name="description" content="Check a YouTube title in characters and pixels, see exactly where it gets cut in search results, the home feed and the sidebar, and catch description, hashtag and link mistakes before you publish.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/youtube-title-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="YouTube Title &amp; Description Length Checker — CreatorFlow Tools">
+<meta property="og:description" content="Character count, pixel width and real truncation previews for YouTube titles and descriptions. Free, no sign-up.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/youtube-title-checker.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=4">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "YouTube Title & Description Length Checker",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/youtube-title-checker.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Count characters and measure pixel width for YouTube titles and descriptions, with truncation previews for search results, the home feed and the sidebar."
+}
+</script>
+<style>
+  /* Page-local styles for the title checker previews */
+  .yt-field textarea { min-height: 64px; }
+  .yt-desc textarea { min-height: 170px; }
+  .yt-previews { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; margin-top: 6px; }
+  .yt-preview { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 16px; box-shadow: var(--shadow); max-width: 100%; min-width: 0; }
+  .yt-preview h3 { font-size: .92rem; margin: 0; }
+  .yt-preview .pv-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .yt-preview .pv-head .badge { font-size: .68rem; }
+  .yt-stage { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; }
+  .yt-mock { font-family: Roboto, Arial, "Helvetica Neue", sans-serif; color: #0f0f0f; }
+  .yt-mock p { margin: 0; }
+  .yt-mock .t { font-weight: 500; line-height: 1.4; word-break: break-word; }
+  .yt-mock .sub { font-size: 12px; color: #606060; line-height: 1.5; margin-top: 4px; }
+  .yt-mock .t-search { font-size: 20px; }
+  .yt-mock .t-mobile { font-size: 16px; }
+  .yt-mock .t-feed { font-size: 16px; }
+  .yt-mock .t-side { font-size: 14px; line-height: 1.35; }
+  .yt-thumb { background: linear-gradient(135deg, #334155, #0f172a); border-radius: 8px; position: relative; display: grid; place-items: center; color: #e2e8f0; }
+  .yt-thumb::after { content: ""; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent rgba(255,255,255,.85); }
+  .yt-thumb.feed { width: 100%; aspect-ratio: 16 / 9; margin-bottom: 10px; }
+  .yt-thumb.side { width: 168px; aspect-ratio: 16 / 9; flex: none; }
+  .yt-side-row { display: flex; gap: 8px; }
+  .yt-cap { font-size: .78rem; color: var(--ink-faint); margin: 10px 0 0; }
+  .yt-cap strong { color: var(--ink-soft); }
+  .yt-issues { list-style: none; padding: 0; margin: 14px 0 0; font-size: .84rem; }
+  .yt-issues li { display: flex; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--line); margin: 0; color: var(--ink-soft); }
+  .yt-issues li:last-child { border-bottom: 0; }
+  .yt-issues li .ic { flex: none; font-weight: 700; }
+  .yt-issues li.ok .ic { color: var(--green); }
+  .yt-issues li.info .ic { color: var(--cyan); }
+  .yt-issues li.warn .ic { color: var(--amber); }
+  .yt-issues li.err .ic { color: var(--red); }
+  .yt-issues li.err { color: var(--red); }
+  .yt-issues li.warn { color: var(--amber); }
+  .yt-desc-preview { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-family: Roboto, Arial, sans-serif; font-size: 14px; line-height: 20px; color: #0f0f0f; overflow-x: auto; }
+  .yt-desc-preview .d { white-space: pre-wrap; word-break: break-word; width: 600px; max-width: 100%; }
+  .yt-desc-preview .more { font-weight: 500; color: #0f0f0f; margin-top: 2px; }
+  .yt-desc-preview .meta { font-size: 12px; color: #606060; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Script Timer</a>
+      <a href="rpm-calculator.html">RPM Calculator</a>
+      <a href="utm-builder.html">UTM Builder</a>
+      <a href="aspect-ratio.html">Aspect Ratio</a>
+      <a href="youtube-title-checker.html">Title Checker</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Title &amp; Description Checker</p>
+    <h1>YouTube Title &amp; Description Length Checker</h1>
+    <p>Character limits are the easy part. What decides whether viewers read your title is pixels: search results cut it to a fixed column width, and the feed cuts it to two lines. Type your title and description here to see the count, the measured width, and exactly where each surface stops showing it.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="panel" aria-labelledby="title-h">
+        <div class="panel-title">
+          <h2 id="title-h">Title</h2>
+          <span class="badge gray" id="t-badge">0 / 100</span>
+        </div>
+
+        <div class="field yt-field">
+          <label for="title-input">Video title</label>
+          <textarea id="title-input" rows="2" spellcheck="false" placeholder="e.g. How to Light a Product Shot With One Window (No Softbox)">How to Light a Product Shot With One Window (No Softbox)</textarea>
+          <p class="hint">YouTube accepts up to 100 characters and no &lt; or &gt; symbols.</p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat accent">
+            <div class="k">Characters</div>
+            <div class="v" id="t-chars">0</div>
+            <div class="s" id="t-chars-sub">of 100</div>
+          </div>
+          <div class="stat">
+            <div class="k">Width, search size</div>
+            <div class="v" id="t-px">0 px</div>
+            <div class="s" id="t-px-sub">measured at 20 px</div>
+          </div>
+          <div class="stat">
+            <div class="k">Words</div>
+            <div class="v" id="t-words">0</div>
+            <div class="s">whitespace-separated</div>
+          </div>
+          <div class="stat">
+            <div class="k">Hashtags in title</div>
+            <div class="v" id="t-tags">0</div>
+            <div class="s">shown next to the title</div>
+          </div>
+        </div>
+
+        <div class="gauge">
+          <div class="gauge-top"><span class="name">Against the 100-character limit</span><span class="val" id="t-gauge-val">0%</span></div>
+          <div class="gauge-track"><div class="gauge-fill" id="t-gauge-fill" style="width:0%"></div></div>
+          <p class="gauge-note" id="t-gauge-note">Type a title to see the count.</p>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="copy-title">Copy title</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sample-btn">Load a sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="clear-btn">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="desc-h">
+        <div class="panel-title">
+          <h2 id="desc-h">Description</h2>
+          <span class="badge gray" id="d-badge">0 / 5,000</span>
+        </div>
+
+        <div class="field yt-desc">
+          <label for="desc-input">Video description</label>
+          <textarea id="desc-input" rows="6" spellcheck="false" placeholder="Paste your description. The first two or three lines are all most viewers ever see."></textarea>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat accent">
+            <div class="k">Characters</div>
+            <div class="v" id="d-chars">0</div>
+            <div class="s" id="d-chars-sub">of 5,000</div>
+          </div>
+          <div class="stat">
+            <div class="k">Words</div>
+            <div class="v" id="d-words">0</div>
+            <div class="s" id="d-lines-sub">0 lines</div>
+          </div>
+          <div class="stat">
+            <div class="k">Links</div>
+            <div class="v" id="d-links">0</div>
+            <div class="s">http, https or www</div>
+          </div>
+          <div class="stat">
+            <div class="k">Hashtags</div>
+            <div class="v" id="d-tags">0</div>
+            <div class="s">title + description</div>
+          </div>
+        </div>
+
+        <div class="gauge">
+          <div class="gauge-top"><span class="name">Against the 5,000-character limit</span><span class="val" id="d-gauge-val">0%</span></div>
+          <div class="gauge-track"><div class="gauge-fill" id="d-gauge-fill" style="width:0%"></div></div>
+          <p class="gauge-note" id="d-gauge-note">Nothing in a description is hidden from search, but only the opening lines show before “Show more”.</p>
+        </div>
+
+        <ul class="yt-issues" id="d-issues"></ul>
+
+        <div class="output-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="copy-desc">Copy description</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="mt-0">Where your title gets cut</h2>
+        <p>Each box below is the width YouTube actually gives the title on that surface, drawn at its real pixel size. The text inside is cut by measurement, not by character count — a title full of wide letters loses more words than one full of narrow ones.</p>
+      </div>
+
+      <div class="yt-previews">
+        <article class="yt-preview">
+          <div class="pv-head">
+            <h3>Search results · desktop</h3>
+            <span class="badge gray">600 px · 20 px · 1 line</span>
+          </div>
+          <div class="yt-stage">
+            <div class="yt-mock" style="width:600px">
+              <p class="t t-search" id="pv-search"></p>
+              <p class="sub">Channel Name · 12K views · 2 days ago</p>
+            </div>
+          </div>
+          <p class="yt-cap" id="cap-search">—</p>
+        </article>
+
+        <article class="yt-preview">
+          <div class="pv-head">
+            <h3>Search results · mobile</h3>
+            <span class="badge gray">340 px · 16 px · 2 lines</span>
+          </div>
+          <div class="yt-stage">
+            <div class="yt-mock" style="width:340px">
+              <p class="t t-mobile" id="pv-mobile"></p>
+              <p class="sub">Channel Name · 12K views · 2 days ago</p>
+            </div>
+          </div>
+          <p class="yt-cap" id="cap-mobile">—</p>
+        </article>
+
+        <article class="yt-preview">
+          <div class="pv-head">
+            <h3>Home feed card</h3>
+            <span class="badge gray">300 px · 16 px · 2 lines</span>
+          </div>
+          <div class="yt-stage">
+            <div class="yt-mock" style="width:300px">
+              <div class="yt-thumb feed" aria-hidden="true"></div>
+              <p class="t t-feed" id="pv-feed"></p>
+              <p class="sub">Channel Name</p>
+              <p class="sub" style="margin-top:0">12K views · 2 days ago</p>
+            </div>
+          </div>
+          <p class="yt-cap" id="cap-feed">—</p>
+        </article>
+
+        <article class="yt-preview">
+          <div class="pv-head">
+            <h3>Suggested · sidebar</h3>
+            <span class="badge gray">202 px · 14 px · 2 lines</span>
+          </div>
+          <div class="yt-stage">
+            <div class="yt-mock yt-side-row">
+              <div class="yt-thumb side" aria-hidden="true"></div>
+              <div style="width:202px">
+                <p class="t t-side" id="pv-sidebar"></p>
+                <p class="sub">Channel Name</p>
+                <p class="sub" style="margin-top:0">12K views</p>
+              </div>
+            </div>
+          </div>
+          <p class="yt-cap" id="cap-sidebar">—</p>
+        </article>
+      </div>
+
+      <div class="table-wrap mt-4">
+        <table class="data">
+          <caption>Visible characters by surface, for the title above</caption>
+          <thead>
+            <tr>
+              <th scope="col">Surface</th>
+              <th scope="col">Column</th>
+              <th scope="col">Lines</th>
+              <th scope="col">Visible</th>
+              <th scope="col">Cut?</th>
+            </tr>
+          </thead>
+          <tbody id="surface-table"></tbody>
+        </table>
+      </div>
+
+      <div class="panel mt-4">
+        <div class="panel-title">
+          <h2>First lines of the description</h2>
+          <span class="badge gray">600 px · 14 px · about 3 lines</span>
+        </div>
+        <div class="yt-desc-preview">
+          <div class="d" id="desc-preview"></div>
+          <div class="more" id="desc-more" hidden>Show more</div>
+          <div class="meta">Channel Name · 1.2K subscribers</div>
+        </div>
+        <p class="yt-cap" id="cap-desc">Paste a description to see the opening lines.</p>
+      </div>
+
+      <div class="notice warn mt-4">
+        <span aria-hidden="true">⚠</span>
+        <div><strong>Pixel widths are measured here; the cut points are not published by YouTube.</strong> Each preview is clamped by real text measurement in your browser at that surface’s font size and column width, but YouTube uses its own font, spacing and layout, and changes them without notice. Treat a title that just fits as “probably fits”, and check one draft upload before you print a title into a thumbnail.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>How YouTube actually cuts a title</h2>
+
+      <p>A title has two limits, and only one is a number you can count. The first is the hard ceiling: YouTube accepts 100 characters in a title and 5,000 in a description, and the upload form will not take one more. The second limit is the screen. Every place a title appears — search results, the home feed, the sidebar — reserves a fixed pixel width and stops after a fixed number of lines. Characters are a proxy for that; width is the real thing.</p>
+
+      <p>The difference is easy to feel. “WWW MMM” and “lil iil” are similar in character count and very different in width, so a title packed with capitals and W’s runs out of room several words earlier than a lowercase one. This tool measures the string in the font each surface uses, wraps it at that surface’s column width, and cuts at the last whole word before the limit — the same order of operations a renderer performs.</p>
+
+      <h3>The opening words do all the work</h3>
+      <p>On a desktop search result the title occupies a single line; in the sidebar it is two short lines at a smaller size. The words that survive everywhere are the first five or six. Put the searchable noun — the thing someone types into the box — as close to the front as the sentence allows, then the payoff, then the qualifier in brackets. Channel names belong in the slot beside the title, and emoji spend width without adding a searchable word.</p>
+
+      <p>A useful pattern is <em>subject + payoff + qualifier</em>: “How to Light a Product Shot With One Window (No Softbox)”. The subject survives every cut, the payoff earns the click, and the qualifier sits where only the widest surface shows it.</p>
+
+      <h3>Descriptions: the first three lines are the description</h3>
+      <p>YouTube shows roughly the first two or three lines of a description before “Show more”, which is about 150 to 250 characters depending on line breaks and character width. Everything after that is for the small number of people who click, plus the crawler. Write the opening as a standalone summary with the main link or the one action you want, then put chapters, links, credits and the long explanation underneath.</p>
+
+      <p>Three rules catch most description mistakes before upload. Angle brackets are invalid in titles and descriptions. Hashtags cannot contain spaces, so <code>#two words</code> is broken while <code>#twowords</code> works. And hashtags have a ceiling most guides get wrong: up to three appear above the title, YouTube chooses which, and more than 60 on a video means all of them are ignored. Chapters need at least three timestamps, the first at 00:00, each at least ten seconds long.</p>
+
+      <div class="callout">
+        <p><strong>The habit worth keeping:</strong> write the title, then read only the characters visible in the narrowest preview here. If that fragment does not identify the video, the title is ordered wrong — not too long.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Is the YouTube title limit 100 characters or 100 pixels?</summary>
+          <p>Both exist but they are different limits. 100 characters is the hard limit the upload form enforces. The pixel width is what determines how much of those 100 characters a viewer ever sees, and it is not published as a fixed number. This page measures the width and shows the realistic cut for each surface.</p>
+        </details>
+        <details>
+          <summary>How many characters of my title show in search results?</summary>
+          <p>Usually somewhere between 50 and 70 on a desktop search result, and fewer in the sidebar. It depends on the letters: capitals and wide letters such as W and M take more room, so they run out sooner. That is why the previews here are cut by measurement instead of a character count.</p>
+        </details>
+        <details>
+          <summary>What happens if I paste a title longer than 100 characters?</summary>
+          <p>The upload form stops accepting characters at 100, and the YouTube Data API rejects a longer title. The counter here turns red past 100 so you can see the overflow before you try to save; trim from the end rather than from the subject at the front.</p>
+        </details>
+        <details>
+          <summary>How many hashtags can a YouTube video have?</summary>
+          <p>Up to three appear above the title, and YouTube picks which three. If a video has more than 60 hashtags, every hashtag on it is ignored. Hashtags cannot contain spaces. Adding more than three is allowed but does not buy more visibility — it only gives the platform more to choose from.</p>
+        </details>
+        <details>
+          <summary>Do emoji count as one character?</summary>
+          <p>This tool counts them as one symbol each, which is how most people think about a title. Some editors and the API count an emoji as two UTF-16 units, so a title near the limit can be rejected elsewhere. If you are close to 100 and using emoji, leave a few characters spare.</p>
+        </details>
+        <details>
+          <summary>Why do the preview widths differ slightly from what I see on YouTube?</summary>
+          <p>The measurement uses your browser’s fallback for Roboto (usually Arial or Helvetica), which is close but not identical, and YouTube’s column widths shift with window size, language and experiments. Expect a few percent of drift. The order of the cuts — search, feed, sidebar, narrowest first — is reliable even when the exact character is not.</p>
+        </details>
+        <details>
+          <summary>Is my text uploaded or stored anywhere?</summary>
+          <p>No. Everything runs in the browser: the counting, the canvas measurement and the copy buttons. Nothing is sent to a server, and closing the tab clears it.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">The rest of the publishing checklist</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>Script Timer &amp; Word Counter</h3>
+            <p>Now that the title fits, check that the script does: runtime at 120, 150 and 180 words per minute.</p>
+            <a class="card-link" href="script-timer.html">Time a script <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>UTM Link Builder</h3>
+            <p>Building the link for the first line of your description? Assemble the parameters here and copy the finished URL.</p>
+            <a class="card-link" href="utm-builder.html">Build a link <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Aspect Ratio &amp; Safe Zones</h3>
+            <p>Frame sizes and the part of the screen the app covers, for when the video behind the title is being cut too.</p>
+            <a class="card-link" href="aspect-ratio.html">Size a frame <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>RPM &amp; Revenue Estimator</h3>
+            <p>What a view is worth, so you can judge whether a title that wins clicks also wins revenue.</p>
+            <a class="card-link" href="rpm-calculator.html">Estimate revenue <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/how-long-should-a-youtube-short-be.html" target="_blank" rel="noopener">How long should a YouTube Short be? 15, 30 or 60 seconds ↗</a> — word budgets per runtime, and how they interact with the title and hook.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/elevenlabs-vs-submagic-short-form-workflow.html" target="_blank" rel="noopener">ElevenLabs vs Submagic: a 25-minute short-form workflow ↗</a> — where titles and descriptions fit into a production pipeline.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, ByteDance, Instagram or Meta. Platform names are used only to describe compatibility.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/youtube-title-checker.js?v=1"></script>
+</body>
+</html>
