@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPM &amp; Revenue Estimator for YouTube, TikTok and Reels — CreatorFlow Tools</title>
+<meta name="description" content="Turn monthly views and an RPM assumption into daily, monthly and yearly revenue, and compare view levels and RPM tiers side by side. Free planning tool — estimates only, not a promise of earnings.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/rpm-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="RPM &amp; Revenue Estimator — CreatorFlow Tools">
+<meta property="og:description" content="What are your views worth? Convert monthly views and an RPM assumption into daily, monthly and yearly revenue, with a scenario comparison table.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/rpm-calculator.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "RPM & Revenue Estimator",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/rpm-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Estimate daily, monthly and yearly ad revenue from monthly views and an RPM assumption, with scenario comparisons."
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Script Timer</a>
+      <a href="rpm-calculator.html">RPM Calculator</a>
+      <a href="utm-builder.html">UTM Builder</a>
+      <a href="aspect-ratio.html">Aspect Ratio</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>RPM &amp; Revenue Estimator</p>
+    <h1>YouTube / TikTok / Reels RPM &amp; Revenue Estimator</h1>
+    <p>Give it a monthly view count and your RPM assumption. It returns a day, a month and a year — then shows how the same numbers look at other view levels and other RPM tiers, so you can see which lever actually moves the result.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="panel" aria-labelledby="inputs-h">
+        <div class="panel-title"><h2 id="inputs-h">Your numbers</h2></div>
+
+        <div class="field">
+          <label for="views">Monthly views</label>
+          <input id="views" type="number" min="0" step="1000" value="100000" inputmode="numeric" autocomplete="off">
+          <p class="hint">Total views in a month across the channel or across one platform.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="rpm">RPM (USD per 1,000 views)</label>
+            <input id="rpm" type="number" min="0" step="0.01" value="0.07" inputmode="decimal" autocomplete="off">
+            <p class="hint">RPM is what you keep per 1,000 views, after the platform’s share.</p>
+          </div>
+          <div class="field">
+            <label for="format">Content type</label>
+            <select id="format">
+              <option value="shorts" selected>Shorts / Reels / TikTok (vertical, under 3 min)</option>
+              <option value="longform">Long-form YouTube (8 min +)</option>
+              <option value="mixed">Mixed channel</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">Start from an assumption</span>
+          <div class="chips" role="group" aria-label="RPM assumptions">
+            <button class="chip" type="button" data-rpm="0.03">Shorts: 0.03</button>
+            <button class="chip is-active" type="button" data-rpm="0.07">Shorts: 0.07</button>
+            <button class="chip" type="button" data-rpm="0.15">Shorts: 0.15</button>
+            <button class="chip" type="button" data-rpm="1.50">Long-form: 1.50</button>
+            <button class="chip" type="button" data-rpm="3.00">Long-form: 3.00</button>
+            <button class="chip" type="button" data-rpm="6.00">Long-form: 6.00</button>
+          </div>
+          <p class="hint">Starting points only. Your real RPM lives in your own analytics — use it once you have one.</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="results-h">
+        <div class="panel-title"><h2 id="results-h">Estimated revenue</h2></div>
+
+        <div class="stat-grid" aria-live="polite">
+          <div class="stat accent">
+            <div class="k">Per month</div>
+            <div class="v" id="out-month">$7.00</div>
+            <div class="s" id="out-per1k">$0.07 per 1,000 views</div>
+          </div>
+          <div class="stat">
+            <div class="k">Per year</div>
+            <div class="v" id="out-year">$84.00</div>
+            <div class="s">at a steady monthly rate</div>
+          </div>
+          <div class="stat">
+            <div class="k">Per day</div>
+            <div class="v" id="out-day">$0.23</div>
+            <div class="s">monthly ÷ 30.44</div>
+          </div>
+          <div class="stat">
+            <div class="k">Views per $100</div>
+            <div class="v" id="out-per100">1,428,571</div>
+            <div class="s" id="out-breakeven">$1,000/mo needs 14.3M views</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:.95rem;margin:22px 0 8px;">At your RPM, across view levels</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <caption>Monthly and yearly ad revenue at <span id="cap-rpm">$0.07</span> RPM.</caption>
+            <thead>
+              <tr><th scope="col">Monthly views</th><th scope="col">Per month</th><th scope="col">Per year</th></tr>
+            </thead>
+            <tbody id="view-table"></tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:.95rem;margin:22px 0 8px;">Your views, across RPM tiers</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <caption>Same <span id="cap-views">100,000</span> monthly views at different RPM assumptions.</caption>
+            <thead>
+              <tr><th scope="col">RPM</th><th scope="col">Per month</th><th scope="col">Per year</th></tr>
+            </thead>
+            <tbody id="rpm-table"></tbody>
+          </table>
+        </div>
+        <p class="hint mt-2" id="scale-hint">Doubling views doubles revenue. Doubling RPM also doubles revenue — but at these RPMs, view growth is usually the cheaper lever.</p>
+      </section>
+    </div>
+
+    <div class="notice warn mt-4">
+      <span aria-hidden="true">⚠</span>
+      <div><strong>These are estimates, not earnings.</strong> RPM varies by country of the viewer, season, video length, format, ad load and subject matter. Shorts and Reels pay far less per view than long-form, and short-form payouts have changed repeatedly. Use your own analytics figure the moment you have one, and never present a projection like this as guaranteed income.</div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>RPM, CPM and why your view count is not your income</h2>
+
+      <p>Three numbers get mixed up constantly, and the mix-up is why creators are disappointed by their first payout.</p>
+
+      <p><strong>CPM</strong> is what an advertiser pays for a thousand ad impressions. <strong>RPM</strong> is what you keep per thousand <em>views</em> of your video — after the platform takes its share, and averaged across every view including the ones that never saw an ad. <strong>Playback-based CPM</strong>, which YouTube shows for Shorts, is a third thing again. The practical consequence: CPM will always look better than RPM, and RPM is the only one that describes your money.</p>
+
+      <h3>The two levers, and which one is realistic</h3>
+      <p>Revenue is views × RPM ÷ 1,000. Both levers multiply. Going from 100,000 to 200,000 monthly views doubles the result; going from a $0.07 to a $0.14 RPM also doubles it. In practice the second is much harder to control. RPM is set by who watches: a mostly US or UK audience with high advertiser demand can pay several times what a mixed global audience pays. So the honest planning order is: grow views, work on audience geography and watch time, and treat RPM as a number you observe rather than tune.</p>
+
+      <h3>What RPM ranges actually look like</h3>
+      <p>For long-form YouTube, RPM commonly lands somewhere between $1 and $8 depending on niche and audience country; finance, software and business content sits high, general entertainment sits low, and a large share of viewers outside high-CPM markets pulls the average down fast. For YouTube Shorts, RPM is typically a few cents — often $0.03 to $0.15 per thousand views — because the ad is shared across a swipe feed. TikTok and Instagram have no comparable public RPM at all: their creator programmes pay by qualified views or bonuses that change without notice, and many creators in many countries earn nothing from views alone.</p>
+
+      <p>The presets in this tool are labelled as assumptions for exactly this reason. They are not quotes, and they are not current platform rates.</p>
+
+      <h3>How to use the tables</h3>
+      <p>The first table holds your RPM fixed and moves the view count, so you can see the shape of the climb: what 500,000 views a month would look like at the rate you actually earn. The second table holds views fixed and moves the RPM, which is the fastest way to understand why a channel with modest views in a valuable niche can out-earn a much bigger channel in a cheap one. Read them together and a plan usually appears: if the same 100,000 views are worth $7 or $700 depending on the audience, then audience and format decisions matter more than one more upload.</p>
+
+      <h3>Where this number should not go</h3>
+      <p>Do not put a projection like this into a pitch deck as a revenue forecast, and do not use it to justify a spend you cannot absorb if the number comes in at a fifth of the estimate. Treat it as a sanity check on a business model — and if ad revenue is your whole plan, remember that it is the least controllable income a creator has. Sponsorships, services and products are priced by you, not by an algorithm.</p>
+
+      <div class="callout">
+        <p><strong>A useful habit:</strong> once a month, write down your actual RPM from analytics next to the estimate this tool produced from the same views. After three months you will know your personal error range, and every later estimate you make will be worth reading.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What is a good RPM on YouTube?</summary>
+          <p>There is no universal good number. Long-form channels in finance, software or business with US-heavy audiences can see $8–$20 RPM; general entertainment with global audiences often sits below $2. Shorts are a different scale entirely, usually a few cents per thousand views. Compare against your own past months, not against someone else’s screenshot.</p>
+        </details>
+        <details>
+          <summary>Why is my RPM lower than my CPM?</summary>
+          <p>CPM prices ad impressions; RPM spreads revenue across all views, including views with no ads, views from regions with low advertiser demand, and views on videos where the viewer skipped quickly. On Shorts the split is even wider because ads are shared across the feed rather than attached to a single video.</p>
+        </details>
+        <details>
+          <summary>Do TikTok and Instagram pay per view like YouTube?</summary>
+          <p>Not in a comparable way. TikTok’s creator rewards and Instagram’s bonus programmes are invitation-based, region-limited and change frequently; plenty of accounts with large view counts earn nothing from them. Treat any per-view figure for those platforms as a rough scenario, not a rate.</p>
+        </details>
+        <details>
+          <summary>Does the tool account for taxes or platform fees?</summary>
+          <p>No. The output is gross ad revenue before tax, currency conversion fees and any withholding. Net income will be lower, and in many countries self-employment tax applies on top.</p>
+        </details>
+        <details>
+          <summary>How many views do I need to make $1,000 a month?</summary>
+          <p>Divide 1,000 by your RPM and multiply by 1,000. At a $0.07 RPM that is about 14.3 million monthly views; at $3.00 it is about 333,000. The tool shows this figure for $100 and $1,000 as you type.</p>
+        </details>
+        <details>
+          <summary>Can I use this for a sponsored-video quote instead?</summary>
+          <p>Only as a floor reference. Sponsorship pricing is usually built from average views per video and audience value, not RPM, and is negotiated directly. Multiply a realistic average view count by a CPM you can defend, then compare with what the brand suggests.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, ByteDance, Instagram or Meta.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/rpm-calculator.js"></script>
+</body>
+</html>

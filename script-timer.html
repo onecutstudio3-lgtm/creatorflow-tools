@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short-Form Script Timer &amp; Word Counter (15s / 30s / 60s) — CreatorFlow Tools</title>
+<meta name="description" content="Paste a script and instantly see word count, character count and estimated runtime at 120, 150 and 180 words per minute, with 15, 30 and 60 second fit gauges. Free, in-browser, no sign-up.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/script-timer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Short-Form Script Timer &amp; Word Counter — CreatorFlow Tools">
+<meta property="og:description" content="How long will your script run? Word count, character count and runtime at slow, normal and fast speeds, with 15/30/60 second gauges.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/script-timer.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Short-Form Script Timer & Word Counter",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/script-timer.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Word and character counter for short-form scripts with estimated runtime at 120, 150 and 180 words per minute and 15, 30 and 60 second fit gauges."
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>CreatorFlow<small>Tools</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Script Timer</a>
+      <a href="rpm-calculator.html">RPM Calculator</a>
+      <a href="utm-builder.html">UTM Builder</a>
+      <a href="aspect-ratio.html">Aspect Ratio</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Script Timer &amp; Word Counter</p>
+    <h1>Short-Form Script Timer &amp; Word Counter</h1>
+    <p>Paste your script below. You get the word count, the character count and how long it will take to say at three speaking speeds — plus a quick read on whether it fits 15, 30 or 60 seconds.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="panel" aria-labelledby="input-h">
+        <div class="panel-title">
+          <h2 id="input-h">Your script</h2>
+          <button class="btn btn-ghost btn-sm" type="button" id="clear-btn">Clear</button>
+        </div>
+        <div class="field">
+          <label for="script">Script text (English or Korean)</label>
+          <textarea id="script" placeholder="Paste or type your hook, body and call to action here…" spellcheck="false" autocomplete="off"></textarea>
+          <p class="hint" id="mode-hint">Runs in your browser — nothing is uploaded or saved.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Load a sample">
+          <button class="chip" type="button" data-sample="short">Sample: 30s hook</button>
+          <button class="chip" type="button" data-sample="long">Sample: too long</button>
+          <button class="chip" type="button" data-sample="korean">Sample: 한국어 대본</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="result-h">
+        <div class="panel-title">
+          <h2 id="result-h">Timing</h2>
+          <button class="btn btn-ghost btn-sm" type="button" id="copy-summary">Copy summary</button>
+        </div>
+
+        <div class="stat-grid" aria-live="polite">
+          <div class="stat accent">
+            <div class="k">Est. runtime (normal)</div>
+            <div class="v" id="main-runtime">0:00</div>
+            <div class="s" id="main-speed">150 words / min</div>
+          </div>
+          <div class="stat">
+            <div class="k">Words</div>
+            <div class="v" id="stat-words">0</div>
+            <div class="s" id="stat-chars">0 characters</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:.95rem;margin:22px 0 4px;">Fit against short-form lengths</h3>
+        <div class="gauge" data-target="15">
+          <div class="gauge-top"><span class="name">15 seconds</span><span class="val" data-val>—</span></div>
+          <div class="gauge-track"><div class="gauge-fill" data-fill></div></div>
+          <div class="gauge-note" data-note></div>
+        </div>
+        <div class="gauge" data-target="30">
+          <div class="gauge-top"><span class="name">30 seconds</span><span class="val" data-val>—</span></div>
+          <div class="gauge-track"><div class="gauge-fill" data-fill></div></div>
+          <div class="gauge-note" data-note></div>
+        </div>
+        <div class="gauge" data-target="60">
+          <div class="gauge-top"><span class="name">60 seconds</span><span class="val" data-val>—</span></div>
+          <div class="gauge-track"><div class="gauge-fill" data-fill></div></div>
+          <div class="gauge-note" data-note></div>
+        </div>
+
+        <h3 style="font-size:.95rem;margin:22px 0 8px;">Runtime at each speed</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th scope="col">Speed</th><th scope="col">Runtime</th><th scope="col">Fits 30s?</th></tr>
+            </thead>
+            <tbody id="speed-table">
+              <tr><td>Slow — 120 wpm</td><td class="num">0:00</td><td>—</td></tr>
+              <tr><td>Normal — 150 wpm</td><td class="num">0:00</td><td>—</td></tr>
+              <tr><td>Fast — 180 wpm</td><td class="num">0:00</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint mt-2" id="fit-hint">Short-form voiceover usually lands between 150 and 180 words per minute once you allow for pauses.</p>
+      </section>
+    </div>
+
+    <div class="notice info mt-4">
+      <span aria-hidden="true">ⓘ</span>
+      <div><strong>How the estimate works.</strong> Runtime is words ÷ words-per-minute × 60. Korean text is timed by syllable instead, because spacing does not map to speaking time. Real delivery varies with pauses, music breaks and on-screen text — treat the number as a planning range, not a guarantee.</div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>How to time a short-form script without recording it five times</h2>
+
+      <p>The single most common reason a 30-second clip becomes a 48-second clip is that nobody said the script out loud before hitting record. Reading silently is roughly twice as fast as speaking, so a paragraph that feels like twenty seconds can run forty. This tool exists to close that gap before you spend an hour on a take you have to cut in half.</p>
+
+      <h3>Step 1 — Paste the words you will actually say</h3>
+      <p>Paste only the spoken script: the hook, the body, and the call to action. Leave out camera directions, stage notes and hashtags. Those add characters but no speaking time, and including them makes every estimate pessimistic. If you write in both English and Korean, paste one version at a time — the character count mixes languages, and the timing model switches to syllable counting when Korean dominates.</p>
+
+      <h3>Step 2 — Read the runtime, not the word count</h3>
+      <p>Word counts are a proxy. What you need to know is seconds. At a normal pace of 150 words per minute, a 60-second script is about 150 words; at a brisk 180 words per minute — the pace most short-form voiceovers settle into — it is around 180 words. That difference matters: a script written to 180 words will overrun a 60-second slot if you deliver it calmly, and the same script read fast can sound rushed and clipped.</p>
+
+      <p>The three speeds in the table map to real delivery styles. <strong>Slow (120 wpm)</strong> is a calm explainer or a talking-head piece with deliberate pauses. <strong>Normal (150 wpm)</strong> is a standard voiceover. <strong>Fast (180 wpm)</strong> is the pushed, high-energy read common in product demos and list videos. Most creators land between normal and fast; the pair of numbers is the useful range.</p>
+
+      <h3>Step 3 — Use the gauges as a trim signal</h3>
+      <p>The 15, 30 and 60 second gauges compare your runtime at normal speed against the target length. Green means the script fits with room to breathe. Amber means it is within about 15% of the limit, so a pause or a breath will push it over. Red means you are over, and the note tells you by how much. If the 60-second gauge is red, the fastest fix is usually not to speed up — it is to cut one example and one adjective.</p>
+
+      <h3>Step 4 — Write backwards from the format</h3>
+      <p>If you already know the slot, work from a word budget instead of trimming after the fact. At 150 words per minute, 15 seconds holds about 37 words, 30 seconds about 75, and 60 seconds about 150. Allow roughly ten percent of the slot for silence, on-screen text beats and a music sting, so plan to about 34, 68 and 135 words respectively. The samples above load a 30-second script that fits and one that does not, so you can see how the gauge behaves.</p>
+
+      <h3>A note on Korean scripts</h3>
+      <p>Korean does not time by word the way English does. Spacing is looser and the unit that predicts speech is the syllable, so this tool switches to a syllable-based estimate when the text is mostly Hangul: roughly 300, 380 and 460 syllables per minute for slow, normal and fast. Word and character counts are still shown, because they matter for subtitle limits and caption editors.</p>
+
+      <div class="callout">
+        <p><strong>Rule of thumb worth keeping:</strong> record a ten-second take of your script at the pace you intend, then compare. If the tool said 34 seconds and the take ran 39, your personal rate is about 12% slower than the model — adjust future budgets by that factor and the tool gets more accurate for your voice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What speaking rate is “normal” for short-form video?</summary>
+          <p>Around 150 words per minute is a comfortable conversational pace for English voiceover. Most finished shorts and Reels sit between 150 and 180 wpm once the edit tightens pauses. If you are dubbing into another language, expect subtitle reading speed to become the limit before speaking speed does.</p>
+        </details>
+        <details>
+          <summary>Why does my runtime differ from the tool’s estimate?</summary>
+          <p>The model assumes continuous speech with no pauses. Real takes include breaths, beats between ideas, music intros and visual-only moments, which usually add 5–15%. Numbers, brand names and acronyms also take longer to say than their word count suggests. Treat the estimate as a floor and add a buffer.</p>
+        </details>
+        <details>
+          <summary>How many words fit in a 60-second video?</summary>
+          <p>About 150 words at 150 wpm, about 180 at 180 wpm, and about 120 if you speak slowly. For a finished 60-second clip with a hook, a beat of silence and a call to action, planning around 135–150 words is the safer target.</p>
+        </details>
+        <details>
+          <summary>Does the counter handle Korean, Japanese or Chinese?</summary>
+          <p>Korean is fully supported through a syllable-based estimate, which is more accurate than word counting for Hangul text. Japanese and Chinese characters are counted in the character total, but their timing is not modelled, so the runtime shown for those scripts will be based on word count and will read low.</p>
+        </details>
+        <details>
+          <summary>Is my script uploaded anywhere?</summary>
+          <p>No. The counter runs entirely in your browser with JavaScript. There is no server call, no storage and no analytics on what you type. Closing the tab discards it.</p>
+        </details>
+        <details>
+          <summary>Can I use this for podcast or YouTube long-form scripts?</summary>
+          <p>Yes — the math is the same. For a ten-minute video at 150 wpm you are looking at roughly 1,500 words, and the gauges will simply show that everything is far over 60 seconds, which is expected.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, ByteDance, Instagram or Meta.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/script-timer.js"></script>
+</body>
+</html>

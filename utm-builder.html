@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign &amp; Affiliate UTM Link Builder — CreatorFlow Tools</title>
+<meta name="description" content="Build a clean UTM tracking link in seconds: base URL, source, medium, campaign, term and content, with live preview, validation and one-click copy. Free, no sign-up, runs in your browser.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/utm-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Campaign &amp; Affiliate UTM Link Builder — CreatorFlow Tools">
+<meta property="og:description" content="Assemble a standard UTM link with live preview, validation and one-click copy. Works for affiliate links, bio links and paid campaigns.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/utm-builder.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Campaign & Affiliate UTM Link Builder",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/utm-builder.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Build standard UTM tracking links with live preview, validation and one-click copy."
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Script Timer</a>
+      <a href="rpm-calculator.html">RPM Calculator</a>
+      <a href="utm-builder.html">UTM Builder</a>
+      <a href="aspect-ratio.html">Aspect Ratio</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>UTM Link Builder</p>
+    <h1>Campaign &amp; Affiliate UTM Link Builder</h1>
+    <p>Fill in where the link goes and where it comes from. The tagged URL builds itself, gets checked for the mistakes that quietly ruin attribution, and copies in one click.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="panel" aria-labelledby="form-h">
+        <div class="panel-title"><h2 id="form-h">Link details</h2></div>
+
+        <div class="field">
+          <label for="base">Destination URL <span class="muted small">(required)</span></label>
+          <input id="base" type="url" placeholder="https://example.com/offer" autocomplete="off" spellcheck="false">
+          <p class="hint">Where the click should land. If you leave off https:// it is added for you.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="source">utm_source <span class="muted small">(required)</span></label>
+            <input id="source" type="text" placeholder="instagram" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="medium">utm_medium <span class="muted small">(required)</span></label>
+            <input id="medium" type="text" placeholder="social" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="Source and medium presets" style="margin-top:-6px;margin-bottom:16px;">
+          <button class="chip" type="button" data-src="instagram" data-med="social">Instagram / social</button>
+          <button class="chip" type="button" data-src="tiktok" data-med="social">TikTok / social</button>
+          <button class="chip" type="button" data-src="youtube" data-med="social">YouTube / social</button>
+          <button class="chip" type="button" data-src="newsletter" data-med="email">Newsletter / email</button>
+          <button class="chip" type="button" data-src="google" data-med="cpc">Google Ads / cpc</button>
+          <button class="chip" type="button" data-src="affiliate" data-med="referral">Affiliate / referral</button>
+        </div>
+
+        <div class="field">
+          <label for="campaign">utm_campaign</label>
+          <input id="campaign" type="text" placeholder="spring-launch" autocomplete="off" spellcheck="false">
+          <p class="hint">The campaign this link belongs to. Keep it identical for every link in the same push.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="content">utm_content <span class="muted small">(optional)</span></label>
+            <input id="content" type="text" placeholder="reel-03-hook-a" autocomplete="off" spellcheck="false">
+            <p class="hint">Which creative or placement. Use it to tell two posts apart.</p>
+          </div>
+          <div class="field">
+            <label for="term">utm_term <span class="muted small">(optional)</span></label>
+            <input id="term" type="text" placeholder="running shoes" autocomplete="off" spellcheck="false">
+            <p class="hint">Paid keyword. Usually only for search ads.</p>
+          </div>
+        </div>
+
+        <div class="field" style="display:flex;gap:18px;flex-wrap:wrap;">
+          <label style="display:inline-flex;align-items:center;gap:8px;font-weight:550;margin:0;">
+            <input type="checkbox" id="lower" checked style="width:16px;height:16px;"> Lowercase all values
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:8px;font-weight:550;margin:0;">
+            <input type="checkbox" id="trim" checked style="width:16px;height:16px;"> Trim spaces
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="out-h">
+        <div class="panel-title">
+          <h2 id="out-h">Your tracking link</h2>
+          <span class="badge gray" id="status-badge">Waiting</span>
+        </div>
+
+        <div class="output-box" id="output" aria-live="polite">Fill in the destination URL to start.</div>
+
+        <div class="output-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="copy-btn">Copy link</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="open-btn">Test the link ↗</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="reset-btn">Reset</button>
+        </div>
+
+        <ul class="param-list" id="param-list" aria-label="Parameters"></ul>
+
+        <div id="messages" class="stack-sm mt-4"></div>
+      </section>
+    </div>
+
+    <div class="notice info mt-4">
+      <span aria-hidden="true">ⓘ</span>
+      <div><strong>Nothing leaves your browser.</strong> The link is assembled locally with the standard five UTM parameters that Google Analytics, most affiliate dashboards and every major ad platform understand.</div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>UTM links, the five minutes of work that saves a month of guessing</h2>
+
+      <p>An untagged link tells you a click happened. A tagged link tells you which post, on which platform, in which campaign, produced it. The difference is five parameters and about two minutes — and this tool exists because the two mistakes that break tracking are both easy to make by hand: a capital letter where a lowercase letter belonged, and a missing parameter that silently sends the visit to "direct".</p>
+
+      <h3>The five parameters, and when to use each</h3>
+      <p><strong>utm_source</strong> is the platform or property the click came from: <code>instagram</code>, <code>tiktok</code>, <code>youtube</code>, <code>newsletter</code>. <strong>utm_medium</strong> is the type of traffic: <code>social</code>, <code>email</code>, <code>cpc</code>, <code>referral</code>. <strong>utm_campaign</strong> groups links that belong to the same push — a product launch, a seasonal sale, one affiliate deal. <strong>utm_content</strong> distinguishes two creatives inside the same campaign, such as three different Reels pointing at one offer. <strong>utm_term</strong> is the paid keyword, and outside search advertising it usually stays empty.</p>
+
+      <p>A minimum viable link has three: source, medium and campaign. Without the campaign you cannot group results; without source and medium most analytics tools file the visit under direct or referral and it disappears from your reports.</p>
+
+      <h3>The naming rules that keep reports readable</h3>
+      <p>Case matters to analytics. <code>instagram</code>, <code>Instagram</code> and <code>INSTAGRAM</code> become three separate rows in a report, which is how a clean dashboard turns into a pile of one-click rows. The lowercase switch in this tool normalises everything for you. The second rule is consistency of vocabulary: decide once whether email traffic is <code>email</code> or <code>newsletter</code>, write it down, and never use the other. The third is no spaces — hyphens are safe, spaces get encoded to <code>%20</code> and look wrong when someone shares the URL.</p>
+
+      <h3>Affiliate links need extra care</h3>
+      <p>If the destination is an affiliate link that already carries its own tracking parameters, appending UTM parameters is usually fine, but the order matters to some networks: the affiliate identifier must remain intact. Build the link here from the full affiliate URL as the base, so existing parameters are preserved and the UTM values are simply added. Then click “Test the link” once before posting — a broken affiliate URL rarely fails loudly, it just pays nobody.</p>
+
+      <h3>Where UTM links should not go</h3>
+      <p>Do not tag internal links between your own pages: every tagged internal click starts a new session and flattens your engagement data. Do not tag links you cannot control the placement of, like a press mention that may be edited. And avoid rebuilding a link with different parameter order for the same placement — some platforms and shorteners treat the URL as a new object and you lose any history attached to it.</p>
+
+      <div class="callout">
+        <p><strong>One habit worth adopting:</strong> number your creatives as you publish them (<code>reel-01</code>, <code>reel-02</code>) and put that number in <code>utm_content</code>. Months later, sorting the report by content gives you the ranking of your own posts without cross-referencing screenshots.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Are UTM parameters case sensitive?</summary>
+          <p>The parameter names are conventionally lowercase (<code>utm_source</code>), and while servers generally treat them loosely, analytics tools group values exactly as written. <code>Instagram</code> and <code>instagram</code> will appear as two separate sources, so pick lowercase and stay there.</p>
+        </details>
+        <details>
+          <summary>Do UTM links affect SEO?</summary>
+          <p>Tagged links can create duplicate URLs in a crawler’s view, but the standard UTM parameters are widely recognised and search engines do not treat them as cloaking. The practical risk is only internal: if you tag your own navigation, you split session data and can skew analytics. Add a canonical tag on the destination page and avoid tagging internal links.</p>
+        </details>
+        <details>
+          <summary>Why did my traffic show up as “direct” anyway?</summary>
+          <p>Common causes: a missing <code>utm_source</code> or <code>utm_medium</code>, a redirect that stripped the query string, a link shortener that dropped parameters, or a link posted inside an in-app browser that rewrites URLs. Test the exact link in the exact app before you commit to a campaign.</p>
+        </details>
+        <details>
+          <summary>How long should a campaign name be?</summary>
+          <p>Long enough to identify the push and short enough to read in a report column: <code>2026-03-spring-launch</code> works. Leading with the year and month keeps a long campaign list sorted sensibly.</p>
+        </details>
+        <details>
+          <summary>Should I shorten the finished URL?</summary>
+          <p>Yes, if the platform limits characters — but shorten after you build it, and keep a record of the full link. Some shorteners strip or normalise parameters, so test the shortened version once and confirm the tagged values still arrive.</p>
+        </details>
+        <details>
+          <summary>Does this tool store my links?</summary>
+          <p>No. Everything is computed in the page and disappears when you close it. Copy the link before you navigate away.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, ByteDance, Instagram or Meta.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/utm-builder.js"></script>
+</body>
+</html>

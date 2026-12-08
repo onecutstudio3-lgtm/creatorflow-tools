@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Aspect Ratio &amp; Safe Zone Calculator (9:16, 16:9, 1:1, 4:5) — CreatorFlow Tools</title>
+<meta name="description" content="Get exact pixel sizes for 9:16, 16:9, 1:1, 4:5 and custom video frames, and see approximately where TikTok, Reels, Shorts and YouTube interface covers your footage.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/aspect-ratio.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Video Aspect Ratio &amp; Safe Zone Calculator — CreatorFlow Tools">
+<meta property="og:description" content="Exact frame sizes for every vertical and horizontal ratio, plus a visual guide to platform safe zones.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/aspect-ratio.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Video Aspect Ratio & Safe Zone Calculator",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/aspect-ratio.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Calculate exact pixel dimensions for 9:16, 16:9, 1:1, 4:5 and custom video aspect ratios, with approximate platform safe zone overlays."
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Script Timer</a>
+      <a href="rpm-calculator.html">RPM Calculator</a>
+      <a href="utm-builder.html">UTM Builder</a>
+      <a href="aspect-ratio.html">Aspect Ratio</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Aspect Ratio &amp; Safe Zones</p>
+    <h1>Video Aspect Ratio &amp; Safe Zone Calculator</h1>
+    <p>Pick a ratio or type any resolution to get exact pixel dimensions, then see roughly how much of the frame a platform’s own interface will cover — so the caption and the call to action land where people can actually see them.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="panel" aria-labelledby="size-h">
+        <div class="panel-title"><h2 id="size-h">Frame size</h2></div>
+
+        <div class="field">
+          <span class="label">Preset ratios</span>
+          <div class="chips" role="group" aria-label="Aspect ratio presets" id="ratio-chips">
+            <button class="chip is-active" type="button" data-w="1080" data-h="1920">9:16 vertical</button>
+            <button class="chip" type="button" data-w="1920" data-h="1080">16:9 widescreen</button>
+            <button class="chip" type="button" data-w="1080" data-h="1080">1:1 square</button>
+            <button class="chip" type="button" data-w="1080" data-h="1350">4:5 portrait post</button>
+            <button class="chip" type="button" data-w="1080" data-h="1440">3:4 portrait</button>
+            <button class="chip" type="button" data-w="1440" data-h="1080">4:3 classic</button>
+            <button class="chip" type="button" data-w="2560" data-h="1080">2.37:1 cinemascope</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="width">Width (px)</label>
+            <input id="width" type="number" min="16" step="2" value="1080" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="height">Height (px)</label>
+            <input id="height" type="number" min="16" step="2" value="1920" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="stat-grid mt-2">
+          <div class="stat accent">
+            <div class="k">Simplified ratio</div>
+            <div class="v" id="ratio-out">9:16</div>
+            <div class="s" id="ratio-dec">0.5625 : 1</div>
+          </div>
+          <div class="stat">
+            <div class="k">Orientation</div>
+            <div class="v" id="orient-out" style="font-size:1.05rem;">Vertical</div>
+            <div class="s" id="mp-out">2.07 MP</div>
+          </div>
+        </div>
+
+        <div class="field mt-4">
+          <label for="platform">Platform safe zone guide</label>
+          <select id="platform">
+            <option value="tiktok" selected>TikTok — video post</option>
+            <option value="reels">Instagram Reels</option>
+            <option value="shorts">YouTube Shorts</option>
+            <option value="yt">YouTube long-form</option>
+            <option value="feed">Instagram feed (4:5)</option>
+            <option value="none">No platform guide (raw frame)</option>
+          </select>
+          <p class="hint">Percentages are approximate UI coverage. Platforms change their layout; verify in the app before a paid shoot.</p>
+        </div>
+
+        <h3 style="font-size:.95rem;margin:22px 0 8px;">Safe area in pixels for this frame</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th scope="col">Area</th><th scope="col">Pixels</th><th scope="col">% of frame</th></tr></thead>
+            <tbody id="safe-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="preview-h">
+        <div class="panel-title"><h2 id="preview-h">Preview</h2><span class="badge gray" id="ratio-badge">1080 × 1920</span></div>
+        <div class="preview-stage">
+          <div class="frame" id="frame" style="width:169px;height:300px;">
+            <div class="safe" id="safe-rect"></div>
+            <div class="blocked" id="blocked-top"></div>
+            <div class="blocked" id="blocked-bottom"></div>
+            <div class="blocked side" id="blocked-right"></div>
+            <div class="zone-label" id="label-top">TOP UI</div>
+            <div class="zone-label" id="label-bottom">CAPTION &amp; CONTROLS</div>
+          </div>
+        </div>
+        <div class="frame-legend">
+          <span><i style="background:rgba(239,68,68,.45)"></i>Covered by platform UI</span>
+          <span><i style="background:rgba(16,185,129,.5);border:1px dashed #34d399"></i>Safe zone (keep text here)</span>
+        </div>
+        <p class="hint mt-2">The frame is drawn to scale; the overlays are drawn from the percentages in the table. The dark rectangle is your footage.</p>
+
+        <h3 style="font-size:.95rem;margin:22px 0 8px;">Common delivery sizes for this ratio</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th scope="col">Label</th><th scope="col">Pixels</th><th scope="col">Ratio</th></tr></thead>
+            <tbody id="size-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="notice warn mt-4">
+      <span aria-hidden="true">⚠</span>
+      <div><strong>Pixel math is exact; the UI percentages are not.</strong> Frame dimensions are calculated from the ratio you enter and rounded to even numbers. The safe zone bands are approximations of where platform overlays sit on a phone. Always check one uploaded draft in the real app — captions, polls and new buttons can move within weeks.</div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>Aspect ratios and safe zones, without the guesswork</h2>
+
+      <p>Almost every framing complaint in short-form video comes down to two numbers: the ratio of your frame, and the part of that frame the app covers with its own buttons. Fix the first and your video stops looking soft or cropped. Fix the second and your captions stop hiding under a caption box.</p>
+
+      <h3>The ratios that matter, and what they are for</h3>
+      <p><strong>9:16</strong> is the vertical standard: 1080 × 1920 is the usual export for TikTok, Reels and YouTube Shorts. Shoot and edit in 9:16, not in 16:9 and cropped afterwards, because cropping throws away horizontal resolution you cannot get back. <strong>16:9</strong> — 1920 × 1080 — remains the language of YouTube long-form, embedded players and anything that might be watched on a laptop. <strong>1:1</strong> is the square, still common in feed placements and easy to crop either way. <strong>4:5</strong> (1080 × 1350) takes more vertical space in a feed than a square without going full screen. <strong>3:4</strong> is a middle ground some portrait photographers prefer, and <strong>2.37:1</strong> is the cinematic letterbox look that costs you pixels at the top and bottom.</p>
+
+      <p>Choosing is mostly about where the video will be watched, not about taste. A piece shot for a Reel shown on a 16:9 site will letterbox with huge side bars; a widescreen piece reposted to Shorts loses its sides. If one clip must live in both places, plan a 9:16 master with the essential action inside the middle 16:9 window, then export both versions from that master.</p>
+
+      <h3>Why the resolution matters more than the label</h3>
+      <p>“9:16” says nothing about sharpness. A 720 × 1280 export upscaled to a 1080 × 1920 slot looks soft, and a 1440 × 2560 export gives the platform room to compress without visible mush. Modern platforms re-encode everything you upload, so delivering slightly above target — 1080 × 1920 for a 9:16 slot, 2160 × 3840 if your source is genuinely 4K — survives compression better than delivering exactly at target with a soft lens. The table on this page gives the exact even-pixel dimensions for each step, because odd numbers break some encoders.</p>
+
+      <h3>What the safe zone actually is</h3>
+      <p>Every short-form app draws its own interface on top of your video: a status bar and a “For You” header at the top, a caption block, username, music ticker and action buttons along the bottom and right edge. On a 1080 × 1920 TikTok frame, the practical safe area is roughly the middle band of the screen — most of the top eighth and the bottom quarter are at risk, and the right edge has a column of buttons that swallow text placed there.</p>
+
+      <p>The percentages shown in the preview are approximations of that coverage, converted into pixels for whatever frame you entered. They are deliberately conservative: if a caption sits inside the green rectangle, it survives most layout changes. The one exception is the very bottom strip, where reply bars and comment previews can appear; keep your call to action at least a little above the level where you would put a subtitle.</p>
+
+      <h3>Practical framing rules that keep working</h3>
+      <ul>
+        <li>Keep faces and product detail in the upper-middle third, because the bottom quarter is the most covered part of a vertical frame.</li>
+        <li>Leave at least 5% of extra space on every edge — a “title safe” margin — so text is not clipped on unusual phone aspect ratios such as 20:9 or 21:9.</li>
+        <li>Do not put branding flush to the right edge: that is where like, comment and share buttons live.</li>
+        <li>When a video must also work as 16:9, compose the master so the centre 16:9 window holds the story; the extra vertical space becomes headroom for captions.</li>
+        <li>Export at even dimensions. 1080 × 1921 is not a real size, and some editors will silently crop it.</li>
+      </ul>
+
+      <div class="callout">
+        <p><strong>One upload saves the whole batch:</strong> post a private or draft version with your caption frames turned on, screenshot it, and compare with the overlay here. Two minutes of checking beats reshooting a week of content because the hook sat under a username.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What is the best resolution for TikTok, Reels and Shorts?</summary>
+          <p>1080 × 1920 (9:16) is the standard delivery size and is accepted everywhere. If your source footage is genuinely sharper, 1440 × 2560 or 2160 × 3840 can survive re-encoding better, but exporting a soft 720p source up to 4K will not help.</p>
+        </details>
+        <details>
+          <summary>Can I post a 16:9 video to Shorts or Reels?</summary>
+          <p>You can, and it will play, but it appears with large empty bars and takes less of the screen — which usually costs retention. Re-frame to 9:16 with the subject centred rather than uploading the widescreen master.</p>
+        </details>
+        <details>
+          <summary>What exactly is a safe zone?</summary>
+          <p>The area of the frame that stays visible after the platform draws its interface on top: header, caption, buttons and progress bar. Anything important — faces, subtitles, prices, the call to action — should sit inside it. The other area is still visible, just not reliably readable.</p>
+        </details>
+        <details>
+          <summary>Why are the safe zone percentages approximate?</summary>
+          <p>Because they are not published as fixed pixel values and they change with app version, device size, accessibility text size and features such as polls or product tags. The numbers here are conservative estimates for a typical phone. Test an upload before committing a paid production to them.</p>
+        </details>
+        <details>
+          <summary>How do I calculate a custom ratio?</summary>
+          <p>Type any width and height and the tool simplifies the ratio for you — 1350 × 1080 becomes 5:4, for example — and recalculates the pixel table and the overlays. Odd numbers are rounded to the nearest even value in the delivery table, since encoders prefer even dimensions.</p>
+        </details>
+        <details>
+          <summary>Does changing the ratio change file size?</summary>
+          <p>The frame dimensions do, and with them the encoded bitrate and file size for the same quality setting. A 4:5 export at the same resolution as a 9:16 export contains fewer pixels, so it is usually smaller; a 4K vertical export is heavier than a 1080p vertical export by roughly four times the pixels.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, ByteDance, Instagram or Meta.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/aspect-ratio.js"></script>
+</body>
+</html>
