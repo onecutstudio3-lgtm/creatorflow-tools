@@ -29,3 +29,16 @@ python3 -m http.server 8000
 - Everything runs in the browser; nothing typed into the tools is transmitted or stored.
 - Revenue and safe-zone figures are labelled as estimates, not guarantees.
 - `assets/img/og-cover.png` is the social preview image referenced by every page.
+
+## Deploying
+
+GitHub Pages is served from the `gh-pages` branch (root). Pushing to `gh-pages` alone is enough
+to publish, but keep `main` in sync so the history stays readable:
+
+```sh
+git add -A && git commit -m "..." && git push origin main
+git branch -f gh-pages main && git push -f origin gh-pages
+```
+
+HTML is cached by the CDN for about 10 minutes; asset URLs carry a `?v=` query so bump it when
+CSS or JS changes.
