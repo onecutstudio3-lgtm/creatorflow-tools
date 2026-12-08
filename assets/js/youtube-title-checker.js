@@ -335,7 +335,7 @@
       issues.push(['info', 'i', 'Paste a description to check it.']);
     }
     if (/[<>]/.test(raw) || /[<>]/.test(titleInput.value)) {
-      issues.push(['err', '×', 'Angle brackets (&lt; or &gt;) are invalid in YouTube titles and descriptions. Use dashes or brackets instead.']);
+      issues.push(['err', '×', 'Your title or description contains angle brackets (&lt; or &gt;), which YouTube rejects. Use a dash or square brackets instead.']);
     }
     if (chars > LIMIT_DESC) {
       issues.push(['err', '×', 'The description is over 5,000 characters and will not save as is.']);
