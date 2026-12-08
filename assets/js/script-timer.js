@@ -11,6 +11,7 @@
   var mainRuntime = document.getElementById('main-runtime');
   var mainSpeed = document.getElementById('main-speed');
   var speedTable = document.getElementById('speed-table');
+  var fitHint = document.getElementById('fit-hint');
   var gaugeEls = Array.prototype.slice.call(document.querySelectorAll('.gauge'));
 
   var WPM = { slow: 120, normal: 150, fast: 180 };
@@ -103,6 +104,10 @@
     modeHint.textContent = r.isKorean
       ? 'Korean text detected — timing uses syllables per minute (300 / 380 / 460). Nothing is uploaded or saved.'
       : 'Runs in your browser — nothing is uploaded or saved.';
+
+    fitHint.textContent = r.isKorean
+      ? 'Korean voiceover usually lands between 350 and 450 syllables per minute once you allow for pauses — faster than English word rates suggest.'
+      : 'Short-form voiceover usually lands between 150 and 180 words per minute once you allow for pauses.';
 
     // gauges
     gaugeEls.forEach(function (g) {

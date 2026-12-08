@@ -25,9 +25,12 @@
 
   function money(n, digits) {
     if (!isFinite(n)) return '—';
-    var d = typeof digits === 'number' ? digits : 2;
-    if (Math.abs(n) >= 1000) d = 0;
+    var d = typeof digits === 'number' ? digits : (Math.abs(n) >= 100000 ? 0 : 2);
     return '$' + cfNum(n, d);
+  }
+
+  function rpmLabel(n) {
+    return '$' + cfNum(n, n > 0 && n < 0.01 ? 3 : 2);
   }
 
   function compactMoney(n) {
@@ -53,13 +56,13 @@
     outMonth.textContent = money(month);
     outYear.textContent = money(year);
     outDay.textContent = money(day);
-    outPer1k.textContent = money(rpm, rpm < 1 ? 3 : 2) + ' per 1,000 views';
+    outPer1k.textContent = rpmLabel(rpm) + ' per 1,000 views';
     outPer100.textContent = rpm > 0 ? cfNum((100 / rpm) * 1000, 0) : '—';
     outBreakeven.textContent = rpm > 0
       ? '$1,000/mo needs ' + viewsLabel((1000 / rpm) * 1000) + ' views'
       : 'Set an RPM above zero';
 
-    capRpm.textContent = money(rpm, rpm < 1 ? 3 : 2);
+    capRpm.textContent = rpmLabel(rpm);
     capViews.textContent = cfNum(views, 0);
 
     viewTable.innerHTML = VIEW_LEVELS.map(function (v) {
@@ -72,7 +75,7 @@
     rpmTable.innerHTML = RPM_TIERS.map(function (r) {
       var m = (views / 1000) * r;
       var isCurrent = Math.abs(r - rpm) < 0.005;
-      return '<tr' + (isCurrent ? ' style="background:#eef2ff"' : '') + '><td>$' + cfNum(r, r < 1 ? 2 : 2) +
+      return '<tr' + (isCurrent ? ' style="background:#eef2ff"' : '') + '><td>' + rpmLabel(r) +
         '</td><td class="num">' + money(m) + '</td><td class="num">' + money(m * 12) + '</td></tr>';
     }).join('');
 

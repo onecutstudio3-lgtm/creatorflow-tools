@@ -106,17 +106,18 @@
         if (values[k]) u.searchParams.set(k, values[k]);
         else u.searchParams.delete(k);
       });
-      finalUrl = u.toString();
+      // URLSearchParams encodes spaces as '+'; %20 is friendlier in reports and shorteners
+      finalUrl = u.toString().replace(/\+/g, '%20');
     }
 
     // render output
     if (finalUrl) {
       var parts = finalUrl.split('?');
       output.innerHTML = '<span style="color:#e2e8f0">' + escapeHtml(parts[0]) + '</span>' +
-        (parts[1] ? '<br><span class="k">?</span>' + parts[1].split('&').map(function (p) {
+        (parts[1] ? '<span class="k">?</span>' + parts[1].split('&').map(function (p) {
           var kv = p.split('=');
           return '<span class="k">' + escapeHtml(kv[0]) + '</span>=<span style="color:#fca5a5">' + escapeHtml(kv.slice(1).join('=')) + '</span>';
-        }).join('<br><span class="k">&amp;</span>') : '');
+        }).join('<span class="k">&amp;</span>') : '');
     } else {
       output.textContent = el.base.value.trim() ? 'Fix the destination URL to build the link.' : 'Fill in the destination URL to start.';
     }
