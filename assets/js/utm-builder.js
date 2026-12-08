@@ -53,8 +53,8 @@
       utm_term: clean(el.term.value)
     };
     var labels = {
-      utm_source: 'source', utm_medium: 'medium', utm_campaign: 'campaign',
-      utm_content: 'content', utm_term: 'term'
+      utm_source: 'Source', utm_medium: 'Medium', utm_campaign: 'Campaign',
+      utm_content: 'Content', utm_term: 'Term'
     };
 
     var hasAny = Object.keys(values).some(function (k) { return values[k]; });
@@ -124,7 +124,7 @@
 
     paramList.innerHTML = Object.keys(values).map(function (k) {
       var v = values[k];
-      return '<li><span class="pk">' + k + '</span><span class="pv">' + (v ? escapeHtml(v) : '<span class="muted">— not set</span>') + '</span></li>';
+      return '<li><span class="pk">' + k + '</span><span class="pv">' + (v ? escapeHtml(encodeURIComponent(v)) : '<span class="muted">— not set</span>') + '</span></li>';
     }).join('');
 
     messages.innerHTML = notes.map(function (n) {
