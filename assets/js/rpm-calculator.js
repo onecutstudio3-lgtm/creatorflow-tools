@@ -25,7 +25,7 @@
 
   function money(n, digits) {
     if (!isFinite(n)) return '—';
-    var d = typeof digits === 'number' ? digits : (Math.abs(n) >= 100000 ? 0 : 2);
+    var d = typeof digits === 'number' ? digits : (Math.abs(n) >= 1000000 ? 0 : 2);
     return '$' + cfNum(n, d);
   }
 
