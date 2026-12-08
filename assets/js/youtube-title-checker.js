@@ -55,7 +55,7 @@
 
   function measure(text, font) {
     ctx.font = font;
-    return ctx.measureText(text).width;
+    return ctx.measureText(text == null ? '' : String(text)).width;
   }
 
   function cpLength(text) {
@@ -85,6 +85,25 @@
     return out;
   }
 
+  // Longest run that fits a width, preferring a whole-word cut and leaving room for an ellipsis.
+  function trimToWord(str, font, maxWidth) {
+    var avail = maxWidth - measure('…', font);
+    if (measure(str, font) <= avail) return str;
+    var words = String(str).split(' ');
+    while (words.length > 1) {
+      words.pop();
+      var joined = words.join(' ');
+      if (measure(joined, font) <= avail) return joined;
+    }
+    var w = words[0] || '';
+    var guard = 0;
+    while (w.length > 1 && measure(w, font) > avail && guard < 500) {
+      w = w.slice(0, -1);
+      guard++;
+    }
+    return w.replace(/\s+$/, '');
+  }
+
   // Cut a title to a surface: max lines, ellipsis on the last visible line.
   function clampToSurface(text, surface) {
     var src = String(text);
@@ -96,16 +115,11 @@
       return { shown: src, visible: total, truncated: false, total: total };
     }
     var kept = lines.slice(0, surface.lines);
-    var last = kept[surface.lines - 1];
+    var idx = kept.length - 1;
+    var last = trimToWord(kept[idx], surface.font, surface.width);
     var ell = '…';
-    var avail = surface.width - measure(ell, surface.font);
-    var guard = 0;
-    while (last.length > 1 && measure(last, surface.font) > avail && guard < 500) {
-      last = last.slice(0, -1).replace(/\s+$/, '');
-      guard++;
-    }
-    var visibleText = kept.slice(0, surface.lines - 1).concat([last]).join(' ');
-    kept[surface.lines - 1] = last + ell;
+    var visibleText = kept.slice(0, idx).concat([last]).join(' ');
+    kept[idx] = last + ell;
     return {
       shown: kept.join(' '),
       visible: cpLength(visibleText),
@@ -214,25 +228,27 @@
     var gnote = document.getElementById('t-gauge-note');
     if (gauge) {
       gauge.style.width = pct + '%';
-      gauge.classList.toggle('is-warn', chars > 70 && chars <= LIMIT_TITLE);
+      gauge.classList.toggle('is-warn', chars <= LIMIT_TITLE && chars > 0 && clampToSurface(raw, searchSurface).truncated);
       gauge.classList.toggle('is-over', chars > LIMIT_TITLE);
     }
     if (gval) gval.textContent = Math.round((chars / LIMIT_TITLE) * 100) + '%';
     if (gnote) {
       gnote.classList.remove('is-warn', 'is-over');
+      var searchCut = clampToSurface(raw, searchSurface);
       if (!chars) {
         gnote.textContent = 'Type a title to see the count.';
       } else if (chars > LIMIT_TITLE) {
         gnote.classList.add('is-over');
         gnote.textContent = 'Over YouTube’s 100-character limit by ' + (chars - LIMIT_TITLE) +
           '. The upload form stops accepting characters here.';
-      } else if (chars > 70) {
+      } else if (searchCut.truncated) {
         gnote.classList.add('is-warn');
-        gnote.textContent = 'Inside the limit, but longer than most desktop search columns — expect the end to be cut. ' +
-          (LIMIT_TITLE - chars) + ' characters spare.';
+        gnote.textContent = 'Inside the limit, but a desktop search result shows only the first ' +
+          fmt(searchCut.visible) + ' of ' + fmt(chars) + ' characters. ' +
+          (LIMIT_TITLE - chars) + ' characters until the limit.';
       } else {
-        gnote.textContent = 'Short enough that the whole title usually survives a desktop search result. ' +
-          (LIMIT_TITLE - chars) + ' characters spare.';
+        gnote.textContent = 'The whole title fits a desktop search result. ' +
+          (LIMIT_TITLE - chars) + ' characters until the limit.';
       }
     }
 
