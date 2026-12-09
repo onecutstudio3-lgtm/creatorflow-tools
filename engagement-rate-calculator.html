@@ -108,7 +108,7 @@
         <div class="field-row">
           <div class="field">
             <label for="er-followers">Followers / subscribers</label>
-            <input type="text" id="er-followers" inputmode="numeric" autocomplete="off" placeholder="e.g. 12,400" value="12,400">
+            <input type="text" id="er-followers" inputmode="numeric" autocomplete="off" placeholder="e.g. 12,400 or 12.4K" value="12,400">
           </div>
           <div class="field">
             <label for="er-posts">Posts these totals cover</label>
@@ -158,7 +158,7 @@
           <span class="badge gray" id="basis-badge">by followers</span>
         </div>
 
-        <div class="er-hero-result">
+        <div class="er-hero-result" aria-live="polite">
           <div class="k"><span id="hero-label">Engagement rate by followers</span><span class="er-verdict na" id="hero-verdict">—</span></div>
           <div class="v"><span id="hero-value">—</span><small id="hero-pct">%</small></div>
           <div class="s" id="hero-sub">Enter followers and at least one engagement figure.</div>
@@ -401,6 +401,6 @@
   </div>
 </footer>
 <script src="assets/js/common.js?v=7"></script>
-<script src="assets/js/engagement-rate-calculator.js?v=2"></script>
+<script src="assets/js/engagement-rate-calculator.js?v=3"></script>
 </body>
 </html>

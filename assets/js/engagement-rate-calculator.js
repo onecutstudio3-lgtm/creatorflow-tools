@@ -101,12 +101,17 @@
 
   function parseNum(value) {
     if (value == null) return 0;
-    var cleaned = String(value).replace(/[^0-9.]/g, '');
+    var raw = String(value).trim().toLowerCase().replace(/\s+/g, '');
+    var mult = 1;
+    if (/k$/.test(raw)) mult = 1e3;
+    else if (/m$/.test(raw)) mult = 1e6;
+    else if (/b$/.test(raw)) mult = 1e9;
+    var cleaned = raw.replace(/[^0-9.]/g, '');
     // Keep only the first decimal point if someone pastes "1.2.3k"
     var parts = cleaned.split('.');
     if (parts.length > 2) cleaned = parts[0] + '.' + parts.slice(1).join('');
     var n = parseFloat(cleaned);
-    return isFinite(n) && n > 0 ? n : 0;
+    return isFinite(n) && n > 0 ? n * mult : 0;
   }
 
   function fmtInt(n) {
