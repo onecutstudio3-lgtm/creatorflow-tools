@@ -13,6 +13,7 @@ Free, client-side web tools for short-form video creators, published as a static
 | `utm-builder.html` | Campaign & affiliate UTM link builder — live preview, validation, one-click copy. |
 | `aspect-ratio.html` | Video aspect ratio & safe zone calculator — exact pixel dimensions and approximate platform UI coverage. |
 | `youtube-title-checker.html` | YouTube title & description length checker — character limits, measured pixel width, truncation previews for search, feed and sidebar, plus hashtag, link and chapter checks. |
+| `engagement-rate-calculator.html` | Engagement rate calculator — by followers and by reach for Instagram, TikTok and YouTube, per-post averages, platform and follower-tier benchmarks, copyable summary. |
 
 Supporting pages: `about.html`, `contact.html`, `privacy.html` (AdSense-ready), `terms.html`, `404.html`, `sitemap.xml`, `robots.txt`.
 

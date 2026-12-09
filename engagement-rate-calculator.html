@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engagement Rate Calculator — Instagram, TikTok &amp; YouTube — CreatorFlow Tools</title>
+<meta name="description" content="Calculate engagement rate by followers or by reach for an Instagram, TikTok or YouTube post, see the per-post average, and compare it against typical ranges for your follower tier.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/engagement-rate-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Engagement Rate Calculator — Instagram, TikTok &amp; YouTube — CreatorFlow Tools">
+<meta property="og:description" content="Work out engagement rate by followers and by reach, check the per-post average, and see how the post compares with typical ranges for its follower tier. Free, no sign-up.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/engagement-rate-calculator.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=4">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Engagement Rate Calculator",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/engagement-rate-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Calculate engagement rate by followers and by reach for Instagram, TikTok and YouTube posts, with per-post averages and typical ranges by follower tier."
+}
+</script>
+<style>
+  /* Page-local styles for the engagement rate tool */
+  .er-platform { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .er-platform button {
+    font: inherit; font-size: .88rem; font-weight: 650; cursor: pointer;
+    padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line-strong);
+    background: #fff; color: var(--ink-soft);
+  }
+  .er-platform button:hover { border-color: var(--brand); color: var(--brand-dark); }
+  .er-platform button[aria-pressed="true"] {
+    background: var(--brand); border-color: var(--brand); color: #fff;
+    box-shadow: 0 8px 16px -10px rgba(79, 70, 229, .9);
+  }
+  .er-hero-result { background: linear-gradient(135deg, #eef2ff, #f5f3ff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; margin-bottom: 12px; }
+  .er-hero-result .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .er-hero-result .v { font-size: 2.5rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .er-hero-result .v small { font-size: 1.1rem; font-weight: 650; }
+  .er-hero-result .s { font-size: .84rem; color: var(--ink-soft); }
+  .er-scale { margin-top: 4px; }
+  .er-scale-track { position: relative; height: 14px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
+  .er-scale-band { position: absolute; top: 0; bottom: 0; background: linear-gradient(90deg, #a7f3d0, #6ee7b7); }
+  .er-scale-marker { position: absolute; top: -3px; width: 3px; height: 20px; border-radius: 2px; background: var(--brand); box-shadow: 0 0 0 2px #fff; }
+  .er-scale-labels { display: flex; justify-content: space-between; font-size: .72rem; color: var(--ink-faint); margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .er-scale-note { font-size: .76rem; color: var(--ink-faint); margin: 8px 0 0; }
+  .er-verdict { font-size: .8rem; font-weight: 700; }
+  .er-verdict.up { color: var(--green); }
+  .er-verdict.in { color: var(--green); }
+  .er-verdict.low { color: var(--amber); }
+  .er-verdict.down { color: var(--red); }
+  .er-verdict.na { color: var(--ink-faint); }
+  table.data tr.is-current td { background: var(--brand-soft); font-weight: 650; }
+  .er-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .er-two-col { grid-template-columns: 1fr; } }
+  .er-summary { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; line-height: 1.65; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Script Timer</a>
+      <a href="rpm-calculator.html">RPM Calculator</a>
+      <a href="utm-builder.html">UTM Builder</a>
+      <a href="aspect-ratio.html">Aspect Ratio</a>
+      <a href="youtube-title-checker.html">Title Checker</a>
+      <a href="engagement-rate-calculator.html">Engagement Rate</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Engagement Rate Calculator</p>
+    <h1>Engagement Rate Calculator</h1>
+    <p>“How did that post actually do?” Two creators can post the same numbers and get very different answers, because engagement rate has more than one formula and the benchmarks change with follower count. Enter a post here and you get both figures, the per-post average when you paste totals, and the typical range for the account's size.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="panel" aria-labelledby="inputs-h">
+        <div class="panel-title">
+          <h2 id="inputs-h">The post and its numbers</h2>
+          <span class="badge gray" id="tier-badge">— followers</span>
+        </div>
+
+        <div class="field">
+          <span class="label" id="platform-label">Platform</span>
+          <div class="er-platform" role="group" aria-labelledby="platform-label">
+            <button type="button" data-platform="instagram" aria-pressed="true">Instagram</button>
+            <button type="button" data-platform="tiktok" aria-pressed="false">TikTok</button>
+            <button type="button" data-platform="youtube" aria-pressed="false">YouTube</button>
+          </div>
+          <p class="hint" id="platform-hint">Instagram benchmarks count likes, comments, saves and shares against followers.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="er-followers">Followers / subscribers</label>
+            <input type="text" id="er-followers" inputmode="numeric" autocomplete="off" placeholder="e.g. 12,400" value="12,400">
+          </div>
+          <div class="field">
+            <label for="er-posts">Posts these totals cover</label>
+            <input type="text" id="er-posts" inputmode="numeric" autocomplete="off" placeholder="1" value="1">
+            <p class="hint">Set this to 9 for a 9-post total; the tool averages per post.</p>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="er-likes">Likes</label>
+            <input type="text" id="er-likes" inputmode="numeric" autocomplete="off" placeholder="e.g. 640" value="640">
+          </div>
+          <div class="field">
+            <label for="er-comments">Comments</label>
+            <input type="text" id="er-comments" inputmode="numeric" autocomplete="off" placeholder="e.g. 38" value="38">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field" id="saves-field">
+            <label for="er-saves">Saves / collects</label>
+            <input type="text" id="er-saves" inputmode="numeric" autocomplete="off" placeholder="e.g. 52" value="52">
+          </div>
+          <div class="field">
+            <label for="er-shares">Shares / sends</label>
+            <input type="text" id="er-shares" inputmode="numeric" autocomplete="off" placeholder="e.g. 9" value="9">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="er-views">Views / reach <span class="muted" style="font-weight:500;">(optional)</span></label>
+          <input type="text" id="er-views" inputmode="numeric" autocomplete="off" placeholder="e.g. 17,300">
+          <p class="hint">Needed for engagement by reach. YouTube's standard measure is engagement per view.</p>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="copy-btn">Copy summary</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sample-btn">Load a sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="clear-btn">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="results-h">
+        <div class="panel-title">
+          <h2 id="results-h">Engagement rate</h2>
+          <span class="badge gray" id="basis-badge">by followers</span>
+        </div>
+
+        <div class="er-hero-result">
+          <div class="k"><span id="hero-label">Engagement rate by followers</span><span class="er-verdict na" id="hero-verdict">—</span></div>
+          <div class="v"><span id="hero-value">—</span><small>%</small></div>
+          <div class="s" id="hero-sub">Enter followers and at least one engagement figure.</div>
+
+          <div class="er-scale" aria-hidden="true">
+            <div class="er-scale-track" id="scale-track">
+              <div class="er-scale-band" id="scale-band" style="left:0;width:0"></div>
+              <div class="er-scale-marker" id="scale-marker" style="left:0"></div>
+            </div>
+            <div class="er-scale-labels"><span id="scale-min">0%</span><span id="scale-mid">—</span><span id="scale-max">—</span></div>
+          </div>
+          <p class="er-scale-note" id="scale-note">The green band is the typical range for this follower tier. The marker is this post.</p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat accent">
+            <div class="k">Engagement by reach</div>
+            <div class="v" id="stat-reach">—</div>
+            <div class="s" id="stat-reach-sub">add views to see this</div>
+          </div>
+          <div class="stat">
+            <div class="k">Total engagement</div>
+            <div class="v" id="stat-total">0</div>
+            <div class="s" id="stat-total-sub">likes + all below</div>
+          </div>
+          <div class="stat">
+            <div class="k">Per post</div>
+            <div class="v" id="stat-perpost">0</div>
+            <div class="s" id="stat-perpost-sub">across 1 post</div>
+          </div>
+          <div class="stat">
+            <div class="k">Saves + shares</div>
+            <div class="v" id="stat-deep">0</div>
+            <div class="s" id="stat-deep-sub">the intent signals</div>
+          </div>
+        </div>
+
+        <div class="notice info mt-4" id="tip">
+          <span aria-hidden="true">i</span>
+          <div id="tip-text">Saves and shares are the strongest signals: they cost the viewer something. If those dwarf likes, the post travelled; if likes dwarf them, it was pleasant and forgettable.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:8px;">
+    <div class="wrap">
+      <div class="er-two-col">
+        <div>
+          <h2 class="mt-0">Where the engagement comes from</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>Averages per post, so a multi-post total is comparable with a single post</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Per post</th>
+                  <th scope="col">% of followers</th>
+                </tr>
+              </thead>
+              <tbody id="breakdown-body"></tbody>
+            </table>
+          </div>
+          <p class="small muted">“% of followers” is the standard by-followers rate for each metric on its own. The sums are what the headline figure uses.</p>
+        </div>
+
+        <div>
+          <h2 class="mt-0">Typical range for this tier</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption id="bench-caption">Follower-tier ranges, engagement by followers</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tier</th>
+                  <th scope="col">Followers</th>
+                  <th scope="col">Typical rate</th>
+                  <th scope="col">This account</th>
+                </tr>
+              </thead>
+              <tbody id="benchmark-body"></tbody>
+            </table>
+          </div>
+          <p class="small muted" id="bench-note">Ranges are collated practitioner figures, not platform-published thresholds. They move with niche, format and year — use them as a rough sanity check.</p>
+        </div>
+      </div>
+
+      <div class="panel mt-4">
+        <div class="panel-title">
+          <h2>Copy-paste summary</h2>
+          <span class="badge gray">for a client note or your own log</span>
+        </div>
+        <div class="output-box er-summary" id="summary">—</div>
+        <div class="output-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="copy-btn-2">Copy summary</button>
+        </div>
+      </div>
+
+      <div class="notice warn mt-4">
+        <span aria-hidden="true">⚠</span>
+        <div><strong>Engagement rate is a ratio, not a score.</strong> The same post reads as 5.2% by followers and 1.4% by reach, and both are correct answers to different questions. Decide which question you are asking before you compare two creators, two posts or two months — and keep the formula constant once you do.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>How engagement rate is calculated — and which number to quote</h2>
+
+      <p>Engagement rate is total interactions divided by a size figure, expressed as a percentage. The argument is always about the denominator. Use followers and you are measuring how much of an existing audience reacted; use reach or impressions and you are measuring how many of the people who actually saw the post reacted. Neither is more correct, but they answer different questions, and mixing them across months or creators produces nonsense comparisons.</p>
+
+      <p>The practical formulas are short. By followers: <code>(likes + comments + saves + shares) ÷ followers × 100</code>. By reach: <code>(likes + comments + saves + shares) ÷ reach × 100</code>. Some social media reports give a simpler “likes + comments” version, which is why two dashboards can disagree by a wide margin on the same post. This page counts four signals by default and shows each one separately, so you can drop a metric your platform does not provide.</p>
+
+      <h3>Average the posts before you divide</h3>
+      <p>The most common arithmetic mistake is pasting a month of totals next to a follower count. Nine posts with 640 likes average 71 likes, not 640. Entering the number of posts in the field above makes the tool divide first and then compute the rate, which is what a dashboard showing “average engagement per post” is doing. Single posts are unaffected: one post, one divisor.</p>
+
+      <p>Views deserve the same care. Reach-based rates look dramatically lower than follower-based ones on every platform, often by a factor of three to ten, because most followers never see a given post. That is not a failure — it is the reason reach-based numbers are the fairer comparison between accounts of different sizes, and why brand deals increasingly ask for them.</p>
+
+      <h3>What the tiers mean</h3>
+      <p>Smaller accounts almost always post higher rates. A nano account with a few thousand mostly-personal followers can clear ten percent on TikTok without doing anything clever, while a mega account at one percent is healthy. This is a denominator effect, not a skill gradient: the audience of a small account is closer to friends, and friends react. It is also why agencies quote rates by tier rather than one number for the platform, and why “above benchmark” on a million-follower account is a much harder result than it looks.</p>
+
+      <p>Watch the composition, too. Likes are cheap, comments are effort, saves are intent, shares are advocacy. A post with ordinary likes but unusual saves is doing something worth repeating, whatever the headline percentage says. The breakdown table keeps those visible instead of collapsing them into one figure.</p>
+
+      <div class="callout">
+        <p><strong>The habit worth keeping:</strong> record the tier, the basis and the number of posts next to every rate you save. A rate without those three is not comparable to anything a month later.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What is a good engagement rate on Instagram?</summary>
+          <p>Commonly quoted ranges sit around 3–6% for accounts under 10K followers, 1.5–3.5% for 10K–100K, and roughly 1% or a little above for accounts past 100K. These are collated practitioner figures rather than an official benchmark, and they have drifted down as feeds have grown more crowded, so treat the table above as a sanity check and compare your own account against its own last twelve posts first.</p>
+        </details>
+        <details>
+          <summary>Why is my TikTok engagement rate so much higher than Instagram?</summary>
+          <p>TikTok distributes posts to non-followers aggressively and shows counts for likes, comments, shares and saves on the post face, which invites interaction. Its by-follower rates are routinely several times Instagram's. That does not make the audience more valuable; it makes the denominator behave differently. Compare TikTok with TikTok.</p>
+        </details>
+        <details>
+          <summary>Should I use followers or reach as the denominator?</summary>
+          <p>Use by-followers when the question is “how much of my audience reacts?” — it is the figure that is stable across posts and matches what most rate cards quote. Use by-reach when the question is “how good is the content itself?” or when comparing accounts of very different sizes, because reach strips out the effect of a dormant follower base. Report both if a client asks for one number; the pair explains more than either alone.</p>
+        </details>
+        <details>
+          <summary>Do views count as engagement?</summary>
+          <p>No — a view is exposure, so it belongs in the denominator of a reach-based rate, not in the numerator. Counting views as engagement inflates the figure until it means nothing. This calculator uses views only to compute the by-reach percentage.</p>
+        </details>
+        <details>
+          <summary>Which interactions should I include?</summary>
+          <p>Include the signals the platform actually shows: likes and comments everywhere, saves on Instagram and TikTok, shares everywhere. YouTube exposes likes and comments but not saves. Leaving a metric out because you cannot see it is honest; estimating it is not, and it quietly changes what “rate” means from post to post.</p>
+        </details>
+        <details>
+          <summary>How often should I measure it?</summary>
+          <p>Pick a fixed window — 48 hours after posting is common — and stick to it. Engagement keeps arriving for days on evergreen content and stops quickly on trend content, so a rate measured at different ages is not the same measurement. For account-level trends, average the last nine to twelve posts rather than citing a single lucky one.</p>
+        </details>
+        <details>
+          <summary>Is anything I type sent anywhere?</summary>
+          <p>No. The arithmetic runs in your browser, the summary is assembled locally, and closing the tab clears it. There is no account, no upload and no tracking script on this page.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">From number to decision</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>RPM &amp; Revenue Estimator</h3>
+            <p>Engagement tells you whether the audience reacted; RPM tells you what the views were worth. Put the two side by side before you change format.</p>
+            <a class="card-link" href="rpm-calculator.html">Estimate revenue <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Title &amp; Description Checker</h3>
+            <p>A post that nobody opens cannot be engaged with. Check that the title survives search, feed and sidebar cuts.</p>
+            <a class="card-link" href="youtube-title-checker.html">Check a title <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>UTM Link Builder</h3>
+            <p>Attributing saves and clicks to the right campaign starts with a clean, lowercase tracking link.</p>
+            <a class="card-link" href="utm-builder.html">Build a link <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Script Timer &amp; Word Counter</h3>
+            <p>Retention is the other half of reach. Check the script against the runtime before the next shoot.</p>
+            <a class="card-link" href="script-timer.html">Time a script <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/how-long-should-a-youtube-short-be.html" target="_blank" rel="noopener">How long should a YouTube Short be? 15, 30 or 60 seconds ↗</a> — how runtime changes what a viewer has time to do.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/elevenlabs-vs-submagic-short-form-workflow.html" target="_blank" rel="noopener">ElevenLabs vs Submagic: a 25-minute short-form workflow ↗</a> — the production steps that decide whether a post earns its saves.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+          <li><a href="engagement-rate-calculator.html">Engagement Rate Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, ByteDance, Instagram or Meta. Platform names are used only to describe compatibility.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/engagement-rate-calculator.js?v=1"></script>
+</body>
+</html>
