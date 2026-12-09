@@ -68,6 +68,7 @@
     basisBadge: document.getElementById('basis-badge'),
     heroLabel: document.getElementById('hero-label'),
     heroValue: document.getElementById('hero-value'),
+    heroPct: document.getElementById('hero-pct'),
     heroSub: document.getElementById('hero-sub'),
     heroVerdict: document.getElementById('hero-verdict'),
     band: document.getElementById('scale-band'),
@@ -213,12 +214,15 @@
     els.tierBadge.textContent = r.followers > 0
       ? r.tier.label + ' · ' + fmtInt(r.followers) + ' followers'
       : '— followers';
-    els.basisBadge.textContent = r.basis === 'reach' ? 'by views / reach' : 'by followers';
+    els.basisBadge.textContent = r.basis === 'reach'
+      ? 'by views / reach'
+      : (platform === 'youtube' ? 'by subscribers' : 'by followers');
 
     els.heroLabel.textContent = r.basis === 'reach'
       ? (platform === 'youtube' ? 'Engagement rate per view' : 'Engagement rate by reach')
       : (platform === 'youtube' ? 'Engagement rate by subscribers' : 'Engagement rate by followers');
     els.heroValue.textContent = isFinite(r.primary) ? fmtPct(r.primary).replace('%', '') : '—';
+    els.heroPct.style.display = isFinite(r.primary) ? '' : 'none';
 
     els.heroVerdict.textContent = r.verdict.text;
     els.heroVerdict.className = 'er-verdict ' + r.verdict.cls;
@@ -238,17 +242,20 @@
     var high = r.verdict.high;
     var value = isFinite(r.primary) ? r.primary : 0;
     var max = Math.max(high * 1.6, value * 1.15, low * 2, 1);
+    var hasFollowers = r.followers > 0;
     els.band.style.left = (low / max) * 100 + '%';
-    els.band.style.width = ((high - low) / max) * 100 + '%';
+    els.band.style.width = hasFollowers ? ((high - low) / max) * 100 + '%' : '0';
     els.marker.style.left = clamp((value / max) * 100, 0, 99.6) + '%';
-    els.marker.style.opacity = value > 0 && r.comparable ? '1' : '0';
+    els.marker.style.opacity = value > 0 && r.comparable && hasFollowers ? '1' : '0';
     els.scaleMin.textContent = '0%';
     els.scaleMid.textContent = fmtPct((low + high) / 2);
     els.scaleMax.textContent = fmtPct(max);
-    els.scaleNote.textContent = r.comparable
-      ? 'Green band: typical ' + fmtPct(low) + '–' + fmtPct(high) + ' for ' + r.tier.label.toLowerCase() + ' accounts (' + r.tier.size + ')' +
-        (r.basis === 'reach' ? ', measured per view.' : ', measured against followers.')
-      : 'YouTube rates are measured per view. Add the view count to see where this post sits.';
+    els.scaleNote.textContent = !hasFollowers
+      ? 'Enter the follower count to see the typical range for that account size.'
+      : !r.comparable
+        ? 'YouTube rates are measured per view. Add the view count to see where this post sits.'
+        : 'Green band: typical ' + fmtPct(low) + '–' + fmtPct(high) + ' for ' + r.tier.label.toLowerCase() + ' accounts (' + r.tier.size + ')' +
+          (r.basis === 'reach' ? ', measured per view.' : ', measured against followers.');
 
     // stats
     els.statReach.textContent = isFinite(r.erReach) ? fmtPct(r.erReach) : '—';
@@ -317,17 +324,21 @@
 
     // summary text
     var lines = [];
-    lines.push('Engagement rate — ' + p.name + ' (' + r.tier.label + ', ' + r.tier.size + ' followers)');
-    lines.push('Followers: ' + fmtInt(r.followers));
-    lines.push('Posts covered: ' + r.posts);
-    lines.push('Engagement: ' + fmtInt(r.likes) + ' likes + ' + fmtInt(r.comments) + ' comments' +
-      (p.saves ? ' + ' + fmtInt(r.saves) + ' saves' : '') + ' + ' + fmtInt(r.shares) + ' shares = ' + fmtInt(r.total));
-    if (r.posts > 1) lines.push('Average per post: ' + fmtInt(r.perPost) + ' interactions');
-    lines.push('By followers: ' + (isFinite(r.erFollowers) ? fmtPct(r.erFollowers) : '—'));
-    lines.push('By reach: ' + (isFinite(r.erReach) ? fmtPct(r.erReach) + ' (' + fmtInt(r.viewsPerPost) + ' views per post)' : '— add a view count'));
-    lines.push(r.comparable
-      ? 'Typical range for this tier: ' + fmtPct(r.verdict.low) + '–' + fmtPct(r.verdict.high) + ' — ' + r.verdict.text.toLowerCase()
-      : 'Typical range (per view): ' + fmtPct(r.verdict.low) + '–' + fmtPct(r.verdict.high) + ' — add a view count to compare');
+    lines.push('Engagement rate — ' + p.name + (r.followers > 0 ? ' (' + r.tier.label + ', ' + r.tier.size + ' followers)' : ''));
+    if (r.followers <= 0 || r.total <= 0) {
+      lines.push(r.followers <= 0 ? 'Add the follower count to start.' : 'Add at least one like, comment, save or share.');
+    } else {
+      lines.push('Followers: ' + fmtInt(r.followers));
+      lines.push('Posts covered: ' + r.posts);
+      lines.push('Engagement: ' + fmtInt(r.likes) + ' likes + ' + fmtInt(r.comments) + ' comments' +
+        (p.saves ? ' + ' + fmtInt(r.saves) + ' saves' : '') + ' + ' + fmtInt(r.shares) + ' shares = ' + fmtInt(r.total));
+      if (r.posts > 1) lines.push('Average per post: ' + fmtInt(r.perPost) + ' interactions');
+      lines.push('By followers: ' + (isFinite(r.erFollowers) ? fmtPct(r.erFollowers) : '—'));
+      lines.push('By reach: ' + (isFinite(r.erReach) ? fmtPct(r.erReach) + ' (' + fmtInt(r.viewsPerPost) + ' views per post)' : '— add a view count'));
+      lines.push(r.comparable
+        ? 'Typical range for this tier: ' + fmtPct(r.verdict.low) + '–' + fmtPct(r.verdict.high) + ' — ' + r.verdict.text.toLowerCase()
+        : 'Typical range (per view): ' + fmtPct(r.verdict.low) + '–' + fmtPct(r.verdict.high) + ' — add a view count to compare');
+    }
     lines.push('Calculated with CreatorFlow Tools — engagement-rate-calculator');
     lastSummary = lines.join('\n');
     els.summary.textContent = lastSummary;

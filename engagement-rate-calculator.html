@@ -141,7 +141,7 @@
 
         <div class="field">
           <label for="er-views">Views / reach <span class="muted" style="font-weight:500;">(optional)</span></label>
-          <input type="text" id="er-views" inputmode="numeric" autocomplete="off" placeholder="e.g. 17,300">
+          <input type="text" id="er-views" inputmode="numeric" autocomplete="off" placeholder="e.g. 17,300" value="17,300">
           <p class="hint">Needed for engagement by reach. YouTube's standard measure is engagement per view.</p>
         </div>
 
@@ -160,7 +160,7 @@
 
         <div class="er-hero-result">
           <div class="k"><span id="hero-label">Engagement rate by followers</span><span class="er-verdict na" id="hero-verdict">—</span></div>
-          <div class="v"><span id="hero-value">—</span><small>%</small></div>
+          <div class="v"><span id="hero-value">—</span><small id="hero-pct">%</small></div>
           <div class="s" id="hero-sub">Enter followers and at least one engagement figure.</div>
 
           <div class="er-scale" aria-hidden="true">
@@ -259,7 +259,7 @@
 
       <div class="notice warn mt-4">
         <span aria-hidden="true">⚠</span>
-        <div><strong>Engagement rate is a ratio, not a score.</strong> The same post reads as 5.2% by followers and 1.4% by reach, and both are correct answers to different questions. Decide which question you are asking before you compare two creators, two posts or two months — and keep the formula constant once you do.</div>
+        <div><strong>Engagement rate is a ratio, not a score.</strong> The same post can read as several percent by followers and a fraction of that by reach, and both are correct answers to different questions. Decide which question you are asking before you compare two creators, two posts or two months — and keep the formula constant once you do.</div>
       </div>
     </div>
   </section>
@@ -401,6 +401,6 @@
   </div>
 </footer>
 <script src="assets/js/common.js?v=7"></script>
-<script src="assets/js/engagement-rate-calculator.js?v=1"></script>
+<script src="assets/js/engagement-rate-calculator.js?v=2"></script>
 </body>
 </html>
