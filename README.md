@@ -12,6 +12,7 @@ Free, client-side web tools for short-form video creators, published as a static
 | `rpm-calculator.html` | YouTube / TikTok / Reels RPM & revenue estimator — daily, monthly and yearly figures plus scenario tables. Estimates only. |
 | `utm-builder.html` | Campaign & affiliate UTM link builder — live preview, validation, one-click copy. |
 | `aspect-ratio.html` | Video aspect ratio & safe zone calculator — exact pixel dimensions and approximate platform UI coverage. |
+| `video-bitrate-calculator.html` | Video file size & bitrate estimator — size and upload time from bitrate and runtime, preset table, and the highest bitrate that still fits Discord, email, WhatsApp, KakaoTalk and other size limits. |
 | `youtube-title-checker.html` | YouTube title & description length checker — character limits, measured pixel width, truncation previews for search, feed and sidebar, plus hashtag, link and chapter checks. |
 | `engagement-rate-calculator.html` | Engagement rate calculator — by followers and by reach for Instagram, TikTok and YouTube, per-post averages, platform and follower-tier benchmarks, copyable summary. |
 

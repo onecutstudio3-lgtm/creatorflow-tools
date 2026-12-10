@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video File Size &amp; Bitrate Estimator — CreatorFlow Tools</title>
+<meta name="description" content="Estimate a video's file size from its bitrate and length, see how long the upload takes, and find the highest bitrate that still fits Discord, email, WhatsApp, KakaoTalk and other size limits.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/video-bitrate-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Video File Size &amp; Bitrate Estimator — CreatorFlow Tools">
+<meta property="og:description" content="Turn a bitrate and a runtime into a file size, an upload time and the highest bitrate that still fits a platform's size limit. Free, no sign-up.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/video-bitrate-calculator.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=4">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Video File Size & Bitrate Estimator",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/video-bitrate-calculator.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Estimate video file size and upload time from bitrate and length, and reverse-calculate the maximum bitrate that fits a file size limit."
+}
+</script>
+<style>
+  /* Page-local styles for the bitrate estimator */
+  .vb-len-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 2px 0 12px; }
+  .vb-hero { background: linear-gradient(135deg, #eef2ff, #f5f3ff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; margin-bottom: 12px; }
+  .vb-hero .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .vb-hero .v { font-size: 2.5rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .vb-hero .v small { font-size: 1.1rem; font-weight: 650; }
+  .vb-hero .s { font-size: .84rem; color: var(--ink-soft); }
+  .vb-pill { font-size: .74rem; font-weight: 650; letter-spacing: 0; text-transform: none; color: var(--brand-dark); background: #fff; border: 1px solid #ddd6fe; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .vb-fit { font-weight: 650; }
+  .vb-fit.ok { color: var(--green); }
+  .vb-fit.over { color: var(--red); }
+  .vb-fit.na { color: var(--ink-faint); }
+  table.data tr.is-target td { background: var(--brand-soft); font-weight: 650; }
+  table.data td.wrap-cell { white-space: normal; }
+  .vb-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .vb-two-col { grid-template-columns: 1fr; } }
+  .vb-summary { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8rem; line-height: 1.65; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Script Timer</a>
+      <a href="rpm-calculator.html">RPM Calculator</a>
+      <a href="utm-builder.html">UTM Builder</a>
+      <a href="aspect-ratio.html">Aspect Ratio</a>
+      <a href="video-bitrate-calculator.html">Bitrate</a>
+      <a href="youtube-title-checker.html">Title Checker</a>
+      <a href="engagement-rate-calculator.html">Engagement Rate</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Video File Size &amp; Bitrate Estimator</p>
+    <h1>Video File Size &amp; Bitrate Estimator</h1>
+    <p>Two questions decide an export setting: will this bitrate make the file too big to send, and how long will the upload take? Enter a runtime, a bitrate and your connection speed, and this page answers both — then works backwards to the highest bitrate that still fits a chat, email or platform limit.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="panel" aria-labelledby="inputs-h">
+        <div class="panel-title">
+          <h2 id="inputs-h">The clip and its settings</h2>
+          <span class="badge gray" id="len-badge">30 s</span>
+        </div>
+
+        <div class="field">
+          <span class="label" id="len-label">Video length</span>
+          <div class="vb-len-chips chips" role="group" aria-labelledby="len-label">
+            <button type="button" class="chip vb-len-chip" data-sec="15">15 s</button>
+            <button type="button" class="chip vb-len-chip" data-sec="30">30 s</button>
+            <button type="button" class="chip vb-len-chip" data-sec="60">60 s</button>
+            <button type="button" class="chip vb-len-chip" data-sec="180">3 min</button>
+            <button type="button" class="chip vb-len-chip" data-sec="600">10 min</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="vb-min">Minutes</label>
+            <input type="text" id="vb-min" inputmode="numeric" autocomplete="off" placeholder="0" value="0">
+          </div>
+          <div class="field">
+            <label for="vb-sec">Seconds</label>
+            <input type="text" id="vb-sec" inputmode="numeric" autocomplete="off" placeholder="30" value="30">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="vb-preset">Resolution &amp; frame-rate preset</label>
+          <select id="vb-preset">
+            <option value="y1080p30">YouTube 1080p · 30 fps — 8 Mbps</option>
+            <option value="y1080p60">YouTube 1080p · 60 fps — 12 Mbps</option>
+            <option value="shorts1080" selected>Shorts / Reels / TikTok 1080×1920 · 30 fps — 8 Mbps</option>
+            <option value="vertical12">Reels / TikTok 1080×1920 · high motion — 12 Mbps</option>
+            <option value="y720p30">YouTube 720p · 30 fps — 5 Mbps</option>
+            <option value="y1440p30">YouTube 1440p · 30 fps — 16 Mbps</option>
+            <option value="y4k30">YouTube 4K · 30 fps — 40 Mbps</option>
+            <option value="y4k60">YouTube 4K · 60 fps — 60 Mbps</option>
+            <option value="custom">Custom bitrate</option>
+          </select>
+          <p class="hint" id="preset-hint">Vertical 1080 has the same pixel count as 1080p. 8 Mbps is the widely used safe target for it.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="vb-video">Video bitrate (Mbps)</label>
+            <input type="text" id="vb-video" inputmode="decimal" autocomplete="off" placeholder="8" value="8">
+          </div>
+          <div class="field">
+            <label for="vb-audio">Audio bitrate</label>
+            <select id="vb-audio">
+              <option value="96">96 kbps</option>
+              <option value="128" selected>128 kbps</option>
+              <option value="192">192 kbps</option>
+              <option value="256">256 kbps</option>
+              <option value="320">320 kbps</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="vb-upload">Your upload speed (Mbps)</label>
+          <input type="text" id="vb-upload" inputmode="decimal" autocomplete="off" placeholder="20" value="20">
+          <p class="hint">Use a speed test result. The estimate keeps 15% in reserve for protocol overhead and dips, so 20 Mbps is treated as 17 Mbps of video.</p>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="copy-btn">Copy summary</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sample-btn">Load a sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="clear-btn">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="results-h">
+        <div class="panel-title">
+          <h2 id="results-h">Estimate</h2>
+          <span class="badge gray" id="mode-badge">constant bitrate</span>
+        </div>
+
+        <div class="vb-hero" aria-live="polite">
+          <div class="k"><span id="hero-label">Estimated file size</span><span class="vb-pill" id="hero-pill">—</span></div>
+          <div class="v"><span id="hero-value">—</span><small id="hero-unit">MB</small></div>
+          <div class="s" id="hero-sub">Enter a length to see the file size.</div>
+        </div>
+
+        <div class="field" style="margin:14px 0 16px;">
+          <label for="vb-cap">Fit it to a size limit</label>
+          <select id="vb-cap">
+            <option value="10" selected>Discord free upload — 10 MB</option>
+            <option value="25">Email attachment (Gmail) — 25 MB</option>
+            <option value="50">Discord Nitro Basic — 50 MB</option>
+            <option value="64">WhatsApp video message — 64 MB</option>
+            <option value="300">KakaoTalk video — 300 MB</option>
+            <option value="512">X / Twitter upload — 512 MB</option>
+            <option value="1024">Slack free file — 1 GB</option>
+            <option value="custom">Custom limit…</option>
+          </select>
+          <div class="field" id="cap-custom-wrap" style="display:none;margin:10px 0 0;">
+            <label for="vb-cap-custom">Custom limit (MB)</label>
+            <input type="text" id="vb-cap-custom" inputmode="decimal" autocomplete="off" placeholder="e.g. 100">
+          </div>
+        </div>
+
+        <div class="gauge" aria-hidden="false">
+          <div class="gauge-top">
+            <span class="name" id="gauge-name">Discord free upload · 10 MB</span>
+            <span class="val" id="gauge-val">—</span>
+          </div>
+          <div class="gauge-track"><div class="gauge-fill" id="gauge-fill"></div></div>
+          <p class="gauge-note" id="gauge-note">Pick a limit to see how much room the clip leaves.</p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat accent">
+            <div class="k">Total bitrate</div>
+            <div class="v" id="stat-bitrate">—</div>
+            <div class="s" id="stat-bitrate-sub">video + audio</div>
+          </div>
+          <div class="stat">
+            <div class="k">Size per minute</div>
+            <div class="v" id="stat-minute">—</div>
+            <div class="s" id="stat-minute-sub">—</div>
+          </div>
+          <div class="stat">
+            <div class="k">Upload time</div>
+            <div class="v" id="stat-upload">—</div>
+            <div class="s" id="stat-upload-sub">at your connection speed</div>
+          </div>
+          <div class="stat">
+            <div class="k">Bitrate for the limit</div>
+            <div class="v" id="stat-capmax">—</div>
+            <div class="s" id="stat-capmax-sub">highest that still fits</div>
+          </div>
+        </div>
+
+        <div class="notice info mt-4" id="tip">
+          <span aria-hidden="true">i</span>
+          <div id="tip-text">The file size is a constant-bitrate estimate. A real VBR export usually lands a little under it on simple scenes.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:8px;">
+    <div class="wrap">
+      <div class="vb-two-col">
+        <div>
+          <h2 class="mt-0">What fits where</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>Size limits are the free tiers at the time of writing; services change them, so use the custom limit if one has moved</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Send it to</th>
+                  <th scope="col">Limit</th>
+                  <th scope="col">Max video bitrate</th>
+                  <th scope="col">Longest clip</th>
+                  <th scope="col">Your file</th>
+                </tr>
+              </thead>
+              <tbody id="cap-body"></tbody>
+            </table>
+          </div>
+          <p class="small muted">“Max video bitrate” is the limit at this runtime, holding the audio bitrate fixed. “Longest clip” is how long it could run at the current bitrate.</p>
+        </div>
+
+        <div>
+          <h2 class="mt-0">Same clip, every preset</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>Each resolution at your current runtime, audio bitrate and upload speed</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Preset</th>
+                  <th scope="col">Video</th>
+                  <th scope="col">File size</th>
+                  <th scope="col">Upload</th>
+                </tr>
+              </thead>
+              <tbody id="preset-body"></tbody>
+            </table>
+          </div>
+          <p class="small muted">Use this to decide whether the 4K master is worth the extra minutes: at the same runtime it is roughly five times a 1080p file.</p>
+        </div>
+      </div>
+
+      <div class="panel mt-4">
+        <div class="panel-title">
+          <h2>Copy-paste summary</h2>
+          <span class="badge gray">for an export note or a client message</span>
+        </div>
+        <div class="output-box vb-summary" id="summary">—</div>
+        <div class="output-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="copy-btn-2">Copy summary</button>
+        </div>
+      </div>
+
+      <div class="notice warn mt-4">
+        <span aria-hidden="true">⚠</span>
+        <div><strong>An estimate is not a guarantee of quality.</strong> Bitrate is one of several forces on a file: motion, grain, dark scenes and the encoder's settings move the real size by 30% or more at the same number. Encode a short test of the hardest scene before you commit a whole export.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>How file size, bitrate and upload time relate</h2>
+
+      <p>Every video file is a stream of bits, and the bitrate says how many of them each second costs. So the arithmetic is one line: size = (video bitrate + audio bitrate) ÷ 8 × length in seconds. At 8 Mbps video and 128 kbps audio, one second costs about 1.02 MB, a 30-second clip lands near 30.5 MB and a minute near 61 MB. The division by eight exists only because bitrates are quoted in bits while file sizes are counted in bytes.</p>
+
+      <p>The presets follow YouTube's published upload recommendations: 8 Mbps for 1080p at 24–30 fps, 12 Mbps for 1080p at 48–60, 16 Mbps for 1440p, 35–45 Mbps for 4K at 30 and 53–68 Mbps for 4K at 60. Those are floors rather than ceilings. YouTube re-encodes everything it receives, and an export sitting exactly on the floor can show blocking after that second pass, which is why many editors export at roughly 1.5× the recommended figure for the same resolution. Going far beyond it mostly buys upload time.</p>
+
+      <h3>Vertical platforms are simpler</h3>
+      <p>Instagram, TikTok and YouTube Shorts all play back at 1080 × 1920 or less, and none of them publishes a bitrate target for uploads made in the app — Meta's publishing API caps Reels at 25 Mbps, and working guides converge on 8–12 Mbps for 1080 × 1920 at 30 fps. A 4K master sent to a phone feed is downscaled on arrival, so the extra size pays for a resolution nobody sees.</p>
+
+      <p>Audio is a rounding error until it is not. 128 kbps is 1.6% of an 8 Mbps video stream; 320 kbps is 4%, and on a ten-minute clip it is 24 MB on its own — enough to push a file over an email or chat limit. When you are squeezing under a cap, drop the audio before you drop the picture.</p>
+
+      <h3>Upload time is the number people underestimate</h3>
+      <p>A connection is advertised in megabits per second, but protocol overhead, Wi-Fi jitter and server throttling all take a cut, so this page keeps 15% in reserve: 20 Mbps of line speed counts as 17 Mbps of video. A 300 MB file takes about two and a half minutes at that rate on a good day, and considerably longer on hotel Wi-Fi. When the destination has a hard cap, work backwards instead: bitrate = limit × 8 ÷ seconds, minus the audio. A 10 MB Discord upload of a 30-second clip allows 2.6 Mbps of video, which is 720p territory or a shorter cut.</p>
+
+      <div class="callout">
+        <p><strong>The habit worth keeping:</strong> write the runtime, the resolution and the bitrate into the export filename or a note beside it. “Final_v3.mp4” tells the next person nothing about whether it will upload before the client call.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why is my real file smaller or larger than this estimate?</summary>
+          <p>This page assumes a constant bitrate. Most editors export variable bitrate, which spends fewer bits on still shots and more on motion, so a talking-head clip often lands 10–25% under the estimate and a fast handheld clip can land above it. Container overhead and a second audio track add a little too. Treat the number as a planning figure with about ±25% of slack.</p>
+        </details>
+        <details>
+          <summary>What bitrate should I use for YouTube Shorts?</summary>
+          <p>8 Mbps for 1080 × 1920 at 30 fps is the safe default, and 12 Mbps if you shot and edited at 60. Shorts are capped at three minutes and play back at 1080p or less on phones, so there is no gain in sending a 4K file through a vertical pipeline.</p>
+        </details>
+        <details>
+          <summary>What about Instagram Reels and TikTok?</summary>
+          <p>Neither publishes a recommended bitrate for the app. Meta's Graph API accepts Reels at up to 25 Mbps and requires at least 30 fps; TikTok's help pages describe resolution and file limits rather than a bitrate target. In practice 8–12 Mbps at 1080 × 1920 is the range that survives their re-encoding without turning foliage and confetti into mush.</p>
+        </details>
+        <details>
+          <summary>How do I get a clip under Discord's 10 MB limit?</summary>
+          <p>Run the maths backwards. At 30 seconds the ceiling is about 2.6 Mbps of video once audio is counted, so either export at 720p, cut the clip shorter, or drop the audio to 96 kbps and accept a lower video bitrate. Discord's paid tiers raise the limit substantially, and a file host or a link is usually better than degrading the picture.</p>
+        </details>
+        <details>
+          <summary>Does audio bitrate really change the file size?</summary>
+          <p>It does, in proportion to length. Going from 128 to 320 kbps adds about 0.9 MB per minute. That is invisible on a 30-second clip and decisive on a longer interview that has to fit in a 25 MB email.</p>
+        </details>
+        <details>
+          <summary>Are these MB decimal or binary?</summary>
+          <p>Decimal — 1 MB here is 1,000,000 bytes, which is how most platforms quote their limits and how file managers usually display sizes. A file shown as 28.6 MiB in one tool may read 30 MB in another; both are the same size, and the difference is only the unit.</p>
+        </details>
+        <details>
+          <summary>Is anything I type sent anywhere?</summary>
+          <p>No. The arithmetic runs in your browser, the summary is assembled locally, and closing the tab clears it. There is no account, no upload and no tracking script on this page.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">From a bitrate to a finished export</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>Aspect Ratio &amp; Safe Zones</h3>
+            <p>Bitrate does not fix a frame. Get the exact pixel size for 9:16, 16:9 or 1:1, and check where the platform's interface will cover it.</p>
+            <a class="card-link" href="aspect-ratio.html">Size a frame <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Script Timer &amp; Word Counter</h3>
+            <p>Runtime is the other half of the size equation. Time the script before you export, not after the upload fails.</p>
+            <a class="card-link" href="script-timer.html">Time a script <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>RPM &amp; Revenue Estimator</h3>
+            <p>A bigger file does not earn more. Check what the views are worth before you spend an hour uploading a 4K master.</p>
+            <a class="card-link" href="rpm-calculator.html">Estimate revenue <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Engagement Rate Calculator</h3>
+            <p>Once it is posted, find out whether the compression cost you anything: engagement per view tells you more than file size ever will.</p>
+            <a class="card-link" href="engagement-rate-calculator.html">Measure a post <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-safe-zone-pixel-map.html" target="_blank" rel="noopener">YouTube Shorts safe zones: the 9:16 pixel map ↗</a> — where the interface sits on a 1080 × 1920 frame, and what that means for your export size.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-titles-40-character-rule.html" target="_blank" rel="noopener">The 40-character rule that decides the swipe ↗</a> — the text that has to survive the feed once the file is uploaded.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/how-long-should-a-youtube-short-be.html" target="_blank" rel="noopener">How long should a YouTube Short be? 15, 30 or 60 seconds ↗</a> — runtime is the length multiplier in every size estimate here.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/elevenlabs-vs-submagic-short-form-workflow.html" target="_blank" rel="noopener">ElevenLabs vs Submagic: a 25-minute short-form workflow ↗</a> — the production steps that decide how many exports you make in a day.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="video-bitrate-calculator.html">Video File Size &amp; Bitrate Estimator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+          <li><a href="engagement-rate-calculator.html">Engagement Rate Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, ByteDance, Instagram, Meta, Discord, Kakao or Slack. Platform names are used only to describe compatibility.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/video-bitrate-calculator.js?v=1"></script>
+</body>
+</html>
