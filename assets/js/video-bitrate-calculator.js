@@ -176,12 +176,12 @@
     var bytes = totalKbps > 0 && dur > 0 ? totalKbps * 1000 / 8 * dur : 0;
     var mb = bytes / 1e6;
 
-    var uploadSec = bytes > 0 && uploadMbps > 0 ? bytes * 8 / (uploadMbps * 1e6 * EFFICIENCY) : NaN;
+    var uploadSec = bytes > 0 && videoMbps > 0 && uploadMbps > 0 ? bytes * 8 / (uploadMbps * 1e6 * EFFICIENCY) : NaN;
 
     var limit = capLimit();
-    var fits = limit > 0 && mb > 0 ? mb <= limit : null;
+    var fits = limit > 0 && mb > 0 && videoMbps > 0 ? mb <= limit : null;
     var maxVideoMbps = limit > 0 && dur > 0 ? (limit * 8 / dur) - audioKbps / 1000 : NaN;
-    var longestSec = limit > 0 && totalKbps > 0 ? limit * 1e6 * 8 / (totalKbps * 1000) : NaN;
+    var longestSec = limit > 0 && videoMbps > 0 && totalKbps > 0 ? limit * 1e6 * 8 / (totalKbps * 1000) : NaN;
 
     return {
       dur: dur,
@@ -217,7 +217,7 @@
 
     // hero
     els.heroValue.textContent = parts.v;
-    els.heroUnit.textContent = parts.u;
+    els.heroUnit.textContent = parts.v === '—' ? '' : parts.u;
     els.heroPill.textContent = r.dur > 0 && r.videoMbps > 0
       ? r.preset.short + ' · ' + fmtRate(r.videoMbps)
       : '—';
@@ -266,8 +266,8 @@
       ? fmtRate(r.videoMbps) + ' video + ' + (r.audioKbps > 0 ? r.audioKbps + ' kbps' : '0 kbps') + ' audio'
       : 'video + audio';
 
-    els.statMinute.textContent = r.totalKbps > 0 ? fmtSize(r.totalKbps * 1000 / 8 * 60 / 1e6) : '—';
-    els.statMinuteSub.textContent = r.totalKbps > 0
+    els.statMinute.textContent = r.totalKbps > 0 && r.videoMbps > 0 ? fmtSize(r.totalKbps * 1000 / 8 * 60 / 1e6) : '—';
+    els.statMinuteSub.textContent = r.totalKbps > 0 && r.videoMbps > 0
       ? fmtSize(r.totalKbps * 1000 / 8 / 1e6) + ' per second'
       : 'depends on the bitrate';
 
@@ -285,9 +285,9 @@
     els.capBody.innerHTML = CAPS.map(function (cap) {
       var isTarget = String(cap.mb) === el.cap.value;
       var maxV = r.dur > 0 ? (cap.mb * 8 / r.dur) - r.audioKbps / 1000 : NaN;
-      var longest = r.totalKbps > 0 ? cap.mb * 1e6 * 8 / (r.totalKbps * 1000) : NaN;
+      var longest = r.videoMbps > 0 && r.totalKbps > 0 ? cap.mb * 1e6 * 8 / (r.totalKbps * 1000) : NaN;
       var verdict;
-      if (r.mb <= 0) {
+      if (r.mb <= 0 || r.videoMbps <= 0) {
         verdict = '<span class="vb-fit na">add a length</span>';
       } else if (r.mb <= cap.mb) {
         verdict = '<span class="vb-fit ok">fits · ' + fmtSize(cap.mb - r.mb) + ' spare</span>';
