@@ -59,6 +59,7 @@
 <style>
   /* Page-local styles for the caption checker */
   .cap-plat { margin: 0 0 14px; }
+  .cap-plat .chip { font-size: .78rem; padding: 5px 9px; }
   .cap-input { min-height: 250px; resize: vertical; line-height: 1.6; }
   .cap-count-row { display: flex; justify-content: space-between; gap: 10px; font-size: .76rem; color: var(--ink-faint); margin-top: 6px; }
   .cap-fmt-label { font-size: .78rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); margin: 18px 0 2px; }
@@ -89,6 +90,8 @@
   .cap-feed-note { font-size: .76rem; color: var(--ink-faint); margin: 8px 0 0; line-height: 1.5; }
   .cap-flags { margin-top: 14px; display: grid; gap: 8px; }
   table.data td.wrap-cell { white-space: normal; }
+  .cap-table th:last-child, .cap-table td:last-child { text-align: left; }
+  .cap-table td { vertical-align: top; }
 </style>
 </head>
 <body>
@@ -242,7 +245,7 @@
     <div class="wrap">
       <h2 class="mt-0">Every caption limit in one table</h2>
       <div class="table-wrap">
-        <table class="data">
+        <table class="data cap-table">
           <caption>Checked against each platform's own documentation and help pages in December 2026. Limits change; the counter in the app is always the final judge.</caption>
           <thead>
             <tr>
