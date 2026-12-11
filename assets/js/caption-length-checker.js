@@ -84,7 +84,7 @@
     }
   ];
 
-  var SAMPLE = 'We rebuilt our little coffee cart from scratch this week.\n\n\n\nThree years of the same plywood counter, the same squeaky wheel, and one very patient regular who kept telling us the espresso was worth the queue. So we finally did it: new counter, quieter grinder, and a second tap so the queue moves twice as fast. #smallbusiness #coffee #seoul #slowmornings #newshop';
+  var SAMPLE = 'We rebuilt our little coffee cart from scratch this week.  \nThree years of the same plywood counter, the same squeaky wheel, and one very patient regular who kept telling us the espresso was worth the queue. So we finally did it: new counter, quieter grinder, and a second tap so the queue moves twice as fast.  #smallbusiness #coffee #seoul #slowmornings #newshop';
 
   /* ---------- elements ---------- */
 
@@ -422,8 +422,8 @@
     }
 
     var note = p.feedNote;
-    if (p.cut && text.length) {
-      note = 'Visible before “' + p.more + '”: ' + visibleText.length + ' characters (' + p.cutLabel + ' in practice).';
+    if (cutByChars) {
+      note = 'Visible before “' + p.more + '”: ' + codePoints(visibleText) + ' characters (' + p.cutLabel + ' in practice).';
     }
     els.feedNote.textContent = note;
   }
