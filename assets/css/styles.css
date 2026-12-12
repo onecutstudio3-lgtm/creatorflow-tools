@@ -347,7 +347,7 @@ table.data caption { caption-side: top; text-align: left; font-size: .8rem; colo
    panel stretches the whole page past the viewport on a phone. Let every
    item shrink and the table wrapper scroll instead. */
 .tool-shell > *, .card-grid > *, .stat-grid > *, .field-row > *,
-.rc-two-col > *, .er-two-col > *, .two-col > * { min-width: 0; }
+.rc-two-col > *, .er-two-col > *, .vb-two-col > *, .two-col > * { min-width: 0; }
 .table-wrap, .output-box, pre { max-width: 100%; }
 
 /* misc */
