@@ -397,13 +397,16 @@
       : 'The green band is the middle half of agreed prices per 1,000 average views for this platform and tier.';
 
     // breakdown table
+    function money3(o) {
+      if (!hasFollowers) return ['—', '—', '—'];
+      return [fmtMoney(o.low), fmtMoney(o.mid), fmtMoney(o.high)];
+    }
     var html = '';
     var baseNote = r.method === 'views'
       ? 'views × price per 1,000 for this tier'
       : (r.method === 'blend' ? 'midpoint of tier median and view-based fee' : 'median agreed fee for this tier');
     if (r.niche.mult !== 1) baseNote += ' · ' + r.niche.label + ' ×' + r.niche.mult.toFixed(2);
-    html += rowHtml('Base content fee — 1 ' + p.noun, baseNote,
-      [fmtMoney(r.base.low), fmtMoney(r.base.mid), fmtMoney(r.base.high)]);
+    html += rowHtml('Base content fee — 1 ' + p.noun, baseNote, money3(r.base));
 
     if (r.posts > 1) {
       var extra = {
@@ -413,9 +416,8 @@
       };
       html += rowHtml('Extra ' + (r.posts - 1) + ' × ' + (r.posts > 2 ? p.nounPlural : p.noun),
         (100 - r.bundle) + '% of the base each' + (r.bundle > 0 ? ' (' + r.bundle + '% bundle discount)' : ''),
-        [fmtMoney(extra.low), fmtMoney(extra.mid), fmtMoney(extra.high)]);
-      html += rowHtml('<strong>Content subtotal</strong>', r.posts + ' deliverables',
-        [fmtMoney(r.subtotal.low), fmtMoney(r.subtotal.mid), fmtMoney(r.subtotal.high)], 'is-sub');
+        money3(extra));
+      html += rowHtml('<strong>Content subtotal</strong>', r.posts + ' deliverables', money3(r.subtotal), 'is-sub');
     }
 
     r.addons.forEach(function (a) {
@@ -423,25 +425,21 @@
       if (a.pct === 0) {
         html += rowHtml(a.label, note, ['$0', '$0', '$0']);
       } else {
-        html += rowHtml(a.label, note,
-          [fmtMoney(a.amount.low), fmtMoney(a.amount.mid), fmtMoney(a.amount.high)]);
+        html += rowHtml(a.label, note, money3(a.amount));
       }
     });
 
-    html += rowHtml('<strong>Creator fee</strong>', 'what you invoice for',
-      [fmtMoney(r.creator.low), fmtMoney(r.creator.mid), fmtMoney(r.creator.high)], 'is-sub');
+    html += rowHtml('<strong>Creator fee</strong>', 'what you invoice for', money3(r.creator), 'is-sub');
 
     if (r.agencyPct > 0) {
       var feeLow = r.creator.low * r.agencyPct / 100;
       var feeMid = r.creator.mid * r.agencyPct / 100;
       var feeHigh = r.creator.high * r.agencyPct / 100;
       html += rowHtml('Management fee — ' + r.agencyPct + '%', 'added on top of the creator fee',
-        [fmtMoney(feeLow), fmtMoney(feeMid), fmtMoney(feeHigh)]);
-      html += rowHtml('<strong>Brand pays</strong>', 'creator fee plus management',
-        [fmtMoney(r.brand.low), fmtMoney(r.brand.mid), fmtMoney(r.brand.high)], 'is-total');
+        money3({ low: feeLow, mid: feeMid, high: feeHigh }));
+      html += rowHtml('<strong>Brand pays</strong>', 'creator fee plus management', money3(r.brand), 'is-total');
     } else {
-      html += rowHtml('<strong>Brand pays</strong>', 'same as the creator fee',
-        [fmtMoney(r.creator.low), fmtMoney(r.creator.mid), fmtMoney(r.creator.high)], 'is-total');
+      html += rowHtml('<strong>Brand pays</strong>', 'same as the creator fee', money3(r.creator), 'is-total');
     }
     els.body.innerHTML = html;
 
