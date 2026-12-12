@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Rate Card &amp; Brand Deal Fee Estimator — CreatorFlow Tools</title>
+<meta name="description" content="Price a sponsored post from 2026 benchmark rates: base fee by platform and follower tier, plus usage, exclusivity and rush add-ons. Free, client-side.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/rate-card-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Creator Rate Card &amp; Brand Deal Fee Estimator — CreatorFlow Tools">
+<meta property="og:description" content="A base fee from benchmark data, an add-on stack for usage, exclusivity and rush, and a copyable quote — the number to send before the brand names theirs.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/rate-card-calculator.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=4">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Creator Rate Card & Brand Deal Fee Estimator",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/rate-card-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Estimate a sponsored post fee from 2026 benchmark rates by platform, follower tier and average views, then add usage rights, exclusivity, whitelisting and rush fees into a copyable quote."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much should I charge for a sponsored post?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In 120,000+ collaborations Kolect recorded between August 2025 and October 2026, the median agreed fee for a single post was $500: about $400 for micro creators (10K–100K followers), $600 for mid-tier (100K–500K), $850 for macro (500K–1M) and $1,500 for mega (1M+). YouTube runs higher at every tier, TikTok lower. Treat that as the base content fee, before usage rights and exclusivity." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I price from followers or from views?",
+      "acceptedAnswer": { "@type": "Answer", "text": "From views. Views per follower collapse as an account grows: the median Instagram account under 10K followers gets views equal to 75% of its followers per post, and an account over 1M gets 15%. Dividng a quote by the creator's average views gives a price per 1,000 views, which is comparable across sizes and platforms. Use the follower tier only as a first guess and a sanity check." }
+    },
+    {
+      "@type": "Question",
+      "name": "What should paid usage rights add to the fee?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Benchmarks published in 2026 put paid social usage at roughly +20–30% of the base fee for 30 days, +30–45% for 90 days and +70–100% for 12 months. Whitelisting or Spark Ads authorization through the creator's own handle runs about +25–50% per 30 days, and a perpetual all-channel buyout about +150–300%. Organic repost on the brand's own channels is often free or adds 0–15%." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much extra is category exclusivity?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Creator managers and contract lawyers quoted in 2026 put a category exclusivity premium at about +20–35% for 30 days, +50–75% for 90 days and +75–100% for six months. Full exclusivity costs more than category exclusivity, and a long restriction in a category you depend on should be priced much higher or refused." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are these the rates brands actually pay?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The fee and views benchmarks come from Kolect's database of 120,000+ collaborations agreed between August 2025 and October 2026, mostly US and European creators in consumer tech, home, DIY and lifestyle campaigns. They are agreed fees, not asking prices, and creators' median asking price runs 1.2 to 3.5 times higher. Different vendors publish very different numbers, so read any single table as a band rather than a price list." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do benchmark fees already include usage rights?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Often yes. About 80% of single-post collaborations in the Kolect data included paid-usage, whitelisting or ad-code rights in the agreed fee, usually short-term. That is why a quote built by adding 90-day paid usage on top of the tier median lands above the benchmark band: you are pricing a cleaner, more explicit package than the average deal in the sample. Charge for it, and say so in one line." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is anything I type sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The arithmetic runs in your browser, nothing is uploaded and closing the tab clears the inputs. There is no account and no tracking script on this page." }
+    }
+  ]
+}
+</script>
+<style>
+  /* Page-local styles for the rate card estimator */
+  .rc-hero { background: linear-gradient(135deg, #eef2ff, #f5f3ff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; }
+  .rc-hero .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .rc-hero .v { font-size: 2.5rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .rc-hero .v small { font-size: .95rem; font-weight: 650; color: var(--ink-faint); margin-left: .35em; letter-spacing: 0; }
+  .rc-hero .s { font-size: .84rem; color: var(--ink-soft); }
+  .rc-range { font-size: .8rem; color: var(--ink-faint); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .rc-verdict { font-size: .78rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+  .rc-verdict.in { color: var(--green); border-color: #a7f3d0; }
+  .rc-verdict.low { color: var(--amber); border-color: #fde68a; }
+  .rc-verdict.up { color: var(--red); border-color: #fecaca; }
+  .rc-verdict.na { color: var(--ink-faint); }
+  .rc-scale { margin: 16px 0 4px; }
+  .rc-scale-track { position: relative; height: 14px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
+  .rc-scale-band { position: absolute; top: 0; bottom: 0; background: linear-gradient(90deg, #a7f3d0, #6ee7b7); }
+  .rc-scale-marker { position: absolute; top: -3px; width: 3px; height: 20px; border-radius: 2px; background: var(--brand); box-shadow: 0 0 0 2px #fff; }
+  .rc-scale-labels { display: flex; justify-content: space-between; font-size: .72rem; color: var(--ink-faint); margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .rc-scale-note { font-size: .76rem; color: var(--ink-faint); margin: 8px 0 0; }
+  .rc-check { display: flex; gap: 9px; align-items: flex-start; padding: 8px 11px; border: 1px solid var(--line); border-radius: 10px; background: #f8fafc; font-size: .85rem; color: var(--ink-soft); cursor: pointer; margin: 0; }
+  .rc-check input { width: 16px; height: 16px; margin: 3px 0 0; flex: none; }
+  .rc-check span b { font-weight: 650; color: var(--ink); }
+  .rc-checks { display: grid; gap: 7px; margin-top: 8px; }
+  .rc-plat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 0; }
+  .rc-plat .chip { width: 100%; text-align: center; }
+  table.rc-table td.rc-amt { font-variant-numeric: tabular-nums; }
+  table.rc-table tr.is-sub td { background: #f8fafc; font-weight: 600; }
+  table.rc-table tr.is-total td { background: var(--brand-soft); font-weight: 700; color: var(--brand-dark); }
+  table.rc-table td.rc-line { white-space: normal; }
+  table.rc-table td.rc-line .sm { display: block; font-size: .74rem; color: var(--ink-faint); font-weight: 400; }
+  table.data tr.is-current td { background: var(--brand-soft); font-weight: 650; }
+  .rc-quote { background: #0b1220; color: #e2e8f0; border-radius: 12px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; line-height: 1.6; white-space: pre-wrap; overflow-x: auto; margin: 0; }
+  .rc-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .rc-two-col { grid-template-columns: 1fr; } }
+  .rc-hint { font-size: .78rem; color: var(--ink-faint); margin-top: 5px; }
+  .rc-sub { font-size: .78rem; color: var(--ink-faint); margin: 10px 0 0; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Script Timer</a>
+      <a href="rpm-calculator.html">RPM</a>
+      <a href="utm-builder.html">UTM</a>
+      <a href="aspect-ratio.html">Aspect</a>
+      <a href="video-bitrate-calculator.html">Bitrate</a>
+      <a href="youtube-title-checker.html">Titles</a>
+      <a href="engagement-rate-calculator.html">Engagement</a>
+      <a href="caption-length-checker.html">Captions</a>
+      <a href="rate-card-calculator.html">Rate Card</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Creator Rate Card</p>
+    <h1>Creator Rate Card &amp; Brand Deal Fee Estimator</h1>
+    <p>The brand asks “what are your rates?” and the honest answer is a calculation, not a feeling. This page starts from the fee that brands actually agreed to in 2026 for your platform, follower tier and average views, then adds the parts people forget to charge for — paid usage, exclusivity, whitelisting, a rush — and hands you a quote you can paste into an email.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="panel" aria-labelledby="inputs-h">
+        <div class="panel-title">
+          <h2 id="inputs-h">Your channel and the deal</h2>
+          <span class="badge gray" id="tier-badge">— followers</span>
+        </div>
+
+        <div class="field">
+          <span class="label" id="plat-label">Platform</span>
+          <div class="chips rc-plat" role="group" aria-labelledby="plat-label">
+            <button type="button" class="chip" data-plat="tiktok" aria-pressed="false">TikTok</button>
+            <button type="button" class="chip is-active" data-plat="instagram" aria-pressed="true">Instagram</button>
+            <button type="button" class="chip" data-plat="youtube" aria-pressed="false">YouTube</button>
+          </div>
+          <p class="rc-hint" id="plat-hint">Instagram Reels and feed posts. Fee benchmarks are per single post.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="rc-followers">Followers / subscribers</label>
+            <input id="rc-followers" type="text" inputmode="numeric" placeholder="128000" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="rc-views">Average views per post</label>
+            <input id="rc-views" type="text" inputmode="numeric" placeholder="auto from tier" autocomplete="off">
+          </div>
+        </div>
+        <p class="rc-hint" id="views-hint" style="margin-top:-8px;margin-bottom:14px;">Leave views blank to use the tier's typical views. Accepts 12.4K and 1.2M.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="rc-niche">Niche</label>
+            <select id="rc-niche">
+              <option value="all" selected>All niches</option>
+              <option value="beauty">Beauty</option>
+              <option value="fashion">Fashion</option>
+              <option value="tech">Tech</option>
+              <option value="home">Home &amp; living</option>
+              <option value="diy">DIY &amp; crafts</option>
+              <option value="education">Education</option>
+              <option value="fitness">Health &amp; fitness</option>
+              <option value="parenting">Parenting &amp; family</option>
+              <option value="lifestyle">Lifestyle</option>
+              <option value="gaming">Gaming</option>
+              <option value="travel">Travel</option>
+              <option value="business">Business</option>
+              <option value="finance">Finance</option>
+              <option value="auto">Auto</option>
+              <option value="art">Art &amp; creative</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rc-method">Base fee from</label>
+            <select id="rc-method">
+              <option value="tier" selected>Follower-tier median</option>
+              <option value="views">Views × price per 1,000</option>
+              <option value="blend">Blend of both</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="rc-posts">Deliverables in this deal</label>
+            <input id="rc-posts" type="number" min="1" max="12" step="1" value="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="rc-bundle">Bundle discount on repeats</label>
+            <select id="rc-bundle">
+              <option value="0">None</option>
+              <option value="10">10% off</option>
+              <option value="15" selected>15% off</option>
+              <option value="20">20% off</option>
+              <option value="25">25% off</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rc-usage">Usage rights</label>
+          <select id="rc-usage">
+            <option value="none" selected>Organic only — no reuse</option>
+            <option value="organic">Brand's own channels, 90 days</option>
+            <option value="paid30">Paid ads, 30 days</option>
+            <option value="paid90">Paid ads, 90 days</option>
+            <option value="paid365">Paid ads, 12 months</option>
+            <option value="perpetual">Perpetual, all channels</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="rc-excl">Category exclusivity</label>
+          <select id="rc-excl">
+            <option value="none" selected>None</option>
+            <option value="d30">30 days</option>
+            <option value="d90">90 days</option>
+            <option value="d180">6 months</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="label">Extras the brand asked for</span>
+          <div class="rc-checks">
+            <label class="rc-check"><input type="checkbox" id="rc-whitelist"> <span><b>Whitelisting / Spark Ads</b> — running ads through your handle, per 30 days</span></label>
+            <label class="rc-check"><input type="checkbox" id="rc-footage"> <span><b>Raw footage</b> — sending the unedited clips</span></label>
+            <label class="rc-check"><input type="checkbox" id="rc-rush"> <span><b>Rush</b> — delivery inside 72 hours</span></label>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="rc-agency">Management fee</label>
+            <select id="rc-agency">
+              <option value="0" selected>None — you invoice the brand</option>
+              <option value="10">10% added</option>
+              <option value="15">15% added</option>
+              <option value="20">20% added</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rc-handle">Handle for the quote</label>
+            <input id="rc-handle" type="text" placeholder="@yourhandle" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="copy-btn">Copy quote</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sample-btn">Load a sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="clear-btn">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="results-h">
+        <div class="panel-title">
+          <h2 id="results-h">The quote</h2>
+          <span class="badge gray">USD</span>
+        </div>
+
+        <div class="rc-hero">
+          <div class="k"><span>Suggested creator fee</span><span class="rc-verdict na" id="hero-verdict">—</span></div>
+          <div class="v"><span id="hero-value">—</span><small id="hero-basis">per deal</small></div>
+          <div class="s" id="hero-sub">Enter your follower count to price the deal.</div>
+          <div class="rc-range" id="hero-range"></div>
+        </div>
+
+        <div class="rc-scale">
+          <div class="rc-scale-track" id="scale-track">
+            <div class="rc-scale-band" id="scale-band" style="left:0;width:0"></div>
+            <div class="rc-scale-marker" id="scale-marker" style="left:0"></div>
+          </div>
+          <div class="rc-scale-labels"><span id="scale-min">—</span><span id="scale-mid">—</span><span id="scale-max">—</span></div>
+          <p class="rc-scale-note" id="scale-note">The green band is the middle half of agreed prices per 1,000 average views for this platform and tier.</p>
+        </div>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table class="data rc-table">
+            <caption id="table-caption">Line by line. The low and high columns follow the 25th and 75th percentile of the same benchmark.</caption>
+            <thead>
+              <tr><th scope="col">Line</th><th scope="col">Low</th><th scope="col">Suggested</th><th scope="col">High</th></tr>
+            </thead>
+            <tbody id="breakdown-body">
+              <tr><td class="rc-line">Base content fee</td><td class="rc-amt">—</td><td class="rc-amt">—</td><td class="rc-amt">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="stat-grid" style="margin-top:14px;">
+          <div class="stat accent">
+            <div class="k">Per 1,000 views</div>
+            <div class="v" id="st-cpm">—</div>
+            <div class="s" id="st-cpm-sub">content fee only</div>
+          </div>
+          <div class="stat">
+            <div class="k">Per 1,000 followers</div>
+            <div class="v" id="st-cpf">—</div>
+            <div class="s" id="st-cpf-sub">on the suggested fee</div>
+          </div>
+          <div class="stat">
+            <div class="k">Views used</div>
+            <div class="v" id="st-views">—</div>
+            <div class="s" id="st-views-sub">per post in the deal</div>
+          </div>
+          <div class="stat">
+            <div class="k">Versus tier median</div>
+            <div class="v" id="st-vs">—</div>
+            <div class="s" id="st-vs-sub">base fee, before add-ons</div>
+          </div>
+        </div>
+
+        <p class="rc-sub" id="method-note">The tier method reads the median fee for your follower band; the view method multiplies your average views by the price per 1,000 the market paid. Both tables are in the benchmark section below.</p>
+
+        <div id="quote-wrap" style="margin-top:16px;">
+          <div class="panel-title" style="margin-bottom:8px;">
+            <h3 style="font-size:.95rem;margin:0;">Quote to paste</h3>
+            <button class="btn btn-ghost btn-sm" type="button" id="copy-btn-2">Copy</button>
+          </div>
+          <pre class="rc-quote" id="quote-text">Fill in the fields to generate a quote.</pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:10px;">
+    <div class="wrap">
+      <h2 class="mt-0">What brands actually agreed to in 2026</h2>
+      <p class="muted small" style="max-width:74ch;">Kolect recorded 120,000+ creator collaborations agreed between August 2025 and October 2026, mostly US and European creators in consumer tech, home, DIY and lifestyle campaigns. Fees are what the creator was paid, not what the brand was charged. The bracketed numbers are the middle half of deals — 25th to 75th percentile.</p>
+      <div class="rc-two-col">
+        <div>
+          <h3 class="mt-4" style="font-size:1rem;">Median fee per single post (USD)</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th scope="col">Followers</th><th scope="col">TikTok</th><th scope="col">Instagram</th><th scope="col">YouTube</th></tr>
+              </thead>
+              <tbody id="fee-table-body">
+                <tr data-tier="nano"><td>Nano · under 10K</td><td>$138<br><span class="muted">$50–250</span></td><td>$250<br><span class="muted">$168–386</span></td><td>$300<br><span class="muted">$150–500</span></td></tr>
+                <tr data-tier="micro"><td>Micro · 10K–100K</td><td>$300<br><span class="muted">$175–500</span></td><td>$400<br><span class="muted">$250–504</span></td><td>$500<br><span class="muted">$300–800</span></td></tr>
+                <tr data-tier="mid"><td>Mid-tier · 100K–500K</td><td>$500<br><span class="muted">$300–700</span></td><td>$600<br><span class="muted">$400–1,120</span></td><td>$800<br><span class="muted">$488–1,430</span></td></tr>
+                <tr data-tier="macro"><td>Macro · 500K–1M</td><td>$550<br><span class="muted">$375–1,450</span></td><td>$1,095<br><span class="muted">$512–2,557</span></td><td>$1,100<br><span class="muted">$633–1,994</span></td></tr>
+                <tr data-tier="mega"><td>Mega · 1M+</td><td>$1,000<br><span class="muted">$500–1,800</span></td><td>$1,599<br><span class="muted">$750–2,900</span></td><td>$1,800<br><span class="muted">$1,175–4,000</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3 class="mt-4" style="font-size:1rem;">Price per 1,000 average views (USD)</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th scope="col">Followers</th><th scope="col">TikTok</th><th scope="col">Instagram</th><th scope="col">YouTube</th></tr>
+              </thead>
+              <tbody id="cpm-table-body">
+                <tr data-tier="nano"><td>Nano · under 10K</td><td>$196.50<br><span class="muted">79–511</span></td><td>$33.88<br><span class="muted">9–83</span></td><td>$105.01<br><span class="muted">40–298</span></td></tr>
+                <tr data-tier="micro"><td>Micro · 10K–100K</td><td>$52.36<br><span class="muted">14–198</span></td><td>$21.69<br><span class="muted">8–51</span></td><td>$47.40<br><span class="muted">21–100</span></td></tr>
+                <tr data-tier="mid"><td>Mid-tier · 100K–500K</td><td>$16.34<br><span class="muted">6.4–52</span></td><td>$8.91<br><span class="muted">3.4–23</span></td><td>$39.02<br><span class="muted">21–82</span></td></tr>
+                <tr data-tier="macro"><td>Macro · 500K–1M</td><td>$13.02<br><span class="muted">3.9–35</span></td><td>$5.87<br><span class="muted">3.0–15</span></td><td>$33.33<br><span class="muted">20–58</span></td></tr>
+                <tr data-tier="mega"><td>Mega · 1M+</td><td>$6.85<br><span class="muted">2.5–24</span></td><td>$3.70<br><span class="muted">1.4–14</span></td><td>$31.32<br><span class="muted">16–65</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <p class="small muted">Sources: <a href="https://www.kolect.ai/guides/influencer-rates" target="_blank" rel="noopener">Kolect, “Influencer rates 2026”</a> (updated 8 November 2026) and <a href="https://www.kolect.ai/guides/influencer-rates" target="_blank" rel="noopener">Kolect’s CPM benchmarks</a>. Third-party data, not platform-published rates.</p>
+
+      <h3 class="mt-6" style="font-size:1rem;">Why follower count barely moves the fee</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <caption>Median views per post as a share of followers, across Kolect's creator index. The bigger the account, the smaller the share of its followers it reaches per post.</caption>
+          <thead>
+            <tr><th scope="col">Followers</th><th scope="col">TikTok</th><th scope="col">Instagram</th><th scope="col">YouTube</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Nano · under 10K</td><td>31.6%</td><td>74.7%</td><td>34.1%</td></tr>
+            <tr><td>Micro · 10K–100K</td><td>17.5%</td><td>29.4%</td><td>19.2%</td></tr>
+            <tr><td>Mid-tier · 100K–500K</td><td>10.9%</td><td>20.8%</td><td>9.7%</td></tr>
+            <tr><td>Macro · 500K–1M</td><td>7.9%</td><td>19.9%</td><td>6.6%</td></tr>
+            <tr><td>Mega · 1M+</td><td>5.1%</td><td>15.4%</td><td>4.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="mt-6" style="font-size:1rem;">The add-on stack, and where each number comes from</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <caption>Uplifts are percentages of the base content fee. Ranges are what 2026 pricing guides and creator-contract reviews report; the estimator uses the midpoint.</caption>
+          <thead>
+            <tr><th scope="col">Add-on</th><th scope="col">Typical uplift</th><th scope="col">Used here</th><th scope="col">Basis</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Organic repost, brand channels (90 days)</td><td>+0–15%</td><td>+8%</td><td class="rc-line">Gigapay, UGC Bloom: often included free</td></tr>
+            <tr><td>Paid ads, 30 days</td><td>+20–30%</td><td>+25%</td><td class="rc-line">UGC Bloom Aug 2026; LMG quotes 25–50% per 3 months</td></tr>
+            <tr><td>Paid ads, 90 days</td><td>+30–45%</td><td>+38%</td><td class="rc-line">UGC Bloom Aug 2026</td></tr>
+            <tr><td>Paid ads, 12 months</td><td>+70–100%</td><td>+85%</td><td class="rc-line">UGC Bloom Aug 2026</td></tr>
+            <tr><td>Perpetual, all channels</td><td>+150–300%</td><td>+225%</td><td class="rc-line">UGC Bloom; widely refused by creators</td></tr>
+            <tr><td>Whitelisting / Spark Ads, per 30 days</td><td>+25–50%</td><td>+35%</td><td class="rc-line">InfluencerFee, Influencer Marketing Hub</td></tr>
+            <tr><td>Category exclusivity, 30 days</td><td>+20–35%</td><td>+27%</td><td class="rc-line">Toptal creator agency, 2026 benchmarks</td></tr>
+            <tr><td>Category exclusivity, 90 days</td><td>+50–75%</td><td>+62%</td><td class="rc-line">Toptal 2026; InfluencerFee 25–50%</td></tr>
+            <tr><td>Category exclusivity, 6 months</td><td>+75–100%</td><td>+87%</td><td class="rc-line">Toptal 2026</td></tr>
+            <tr><td>Raw footage</td><td>+30–50%</td><td>+40%</td><td class="rc-line">Talentir creator survey, 2025–26</td></tr>
+            <tr><td>Rush, under 72 hours</td><td>+25–50%</td><td>+35%</td><td class="rc-line">Talentir, UGC contract reviews</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Niche multipliers come from Kolect’s price per 1,000 views by content category (finance $36.53, business $31.89, auto $47.90 against an all-niche $22.83, for example). Market matters too: US creators had a median of $500 per collaboration against $400 in South Korea and $6.12 per 1,000 views in Brazil.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>How to price a sponsored post without guessing</h2>
+
+      <p>A follower count is the easiest number to quote and the worst one to price from. In the collaborations Kolect recorded, the median fee went from $250 for a creator under 10K followers to $1,500 above a million — a sixfold move for an audience at least a hundred times larger. Price per thousand followers collapses from $47.76 to $0.75 across the same span, so a rate card built on followers charges the smallest accounts the most per person reached.</p>
+
+      <p>The fee tracks two things instead: what the post actually reaches, and what the brand is allowed to do with it afterwards.</p>
+
+      <h3>Start with views, then check the tier</h3>
+      <p>Take the views on your last twelve posts, drop the highest and the lowest, and average the rest. Multiply that average, in thousands, by the platform's price per 1,000 average views for your tier. The follower-tier median is the sanity check: if the two numbers disagree by more than a quarter, the views figure is usually the one telling the truth about a channel that has grown faster or slower than its follower count suggests. The estimator shows both and lets you price from either, or from their midpoint.</p>
+
+      <h3>Charge for the rights, not just the post</h3>
+      <p>Roughly 80% of single-post collaborations in the benchmark data already included some paid-usage or ad-code rights, usually short-term, which is why a quote that adds 90 days of paid usage on top of the median lands above the band. That is not an error; it is a cleaner package than the average deal. Say so in one line — “includes 90 days paid usage, 30 days category exclusivity” — and the brand can compare it with a cheaper quote that includes neither.</p>
+
+      <h3>Price the parts that shrink your future</h3>
+      <p>Exclusivity is the only add-on that costs you money you would otherwise have earned: 90 days of category exclusivity blocks every competitor in a category for a quarter. Six months should be refused or priced near double. Perpetual usage is the other one to resist; a rolling 30-day extension at a stated percentage gives the brand the flexibility it wanted at a price you can live with.</p>
+
+      <div class="callout">
+        <p><strong>The order that works:</strong> base fee for one post → add usage days → add exclusivity → add extras → add the management fee last → state what is included and how long the quote holds. Send it before the brand names a number; a quote that arrives first sets the anchor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How much should I charge for a sponsored post?</summary>
+          <p>The 2026 benchmark median for a single post was $500 across 120,000+ collaborations: roughly $400 for micro creators (10K–100K followers), $600 for mid-tier (100K–500K), $850 for macro (500K–1M) and $1,500 for mega (1M+). YouTube runs higher at every tier and TikTok lower. That figure is the base content fee — the post itself, before usage rights and exclusivity, which most deals add on top.</p>
+        </details>
+        <details>
+          <summary>Should I price from followers or from views?</summary>
+          <p>From views. Views per follower fall steeply as an account grows — the median Instagram account under 10K followers gets views equal to 75% of its followers per post, an account above a million about 15% — so the same follower count can mean wildly different reach. Divide a quote by the creator's average views to get a price per 1,000 views, which is comparable across sizes and platforms. Use the follower tier as a first estimate and a sanity check.</p>
+        </details>
+        <details>
+          <summary>What should paid usage rights add to the fee?</summary>
+          <p>Published 2026 benchmarks put paid social usage at about +20–30% of the base fee for 30 days, +30–45% for 90 days and +70–100% for a year. Whitelisting or Spark Ads authorization through your own handle runs about +25–50% per 30 days, and a perpetual all-channel buyout about +150–300%. Organic repost on the brand's own channels is often free or worth 0–15%.</p>
+        </details>
+        <details>
+          <summary>How much extra is category exclusivity?</summary>
+          <p>About +20–35% for 30 days, +50–75% for 90 days and +75–100% for six months, according to creator managers and contract lawyers quoted in 2026. Full exclusivity costs more than a single category. Keep the term as narrow as the campaign: name the competitors, set dates, and list the platforms it covers.</p>
+        </details>
+        <details>
+          <summary>Should I charge for Spark Ads or whitelisting?</summary>
+          <p>Yes — it is the brand running your face and voice as an ad from your own handle, and it is priced separately in most 2026 contracts at roughly 25–50% of the base fee per 30 days. Write down which ad account gets access, the budget cap, the start and end dates, and when access is removed.</p>
+        </details>
+        <details>
+          <summary>Are these the rates brands actually pay?</summary>
+          <p>The fees come from agreed deals, not asking prices, though the sample is mostly US and European creators in consumer tech, home, DIY and lifestyle campaigns. Creators' median asking price runs 1.2 to 3.5 times the median agreed fee in the same data, mostly because high quotes never close. Other vendors publish ranges that differ by more than double, so read any table as a band and negotiate inside it.</p>
+        </details>
+        <details>
+          <summary>Is anything I type sent anywhere?</summary>
+          <p>No. The arithmetic runs in your browser, nothing is uploaded, and closing the tab clears the inputs. There is no account and no tracking script on this page.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">From a rate card to a deal that pays</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>Engagement Rate Calculator</h3>
+            <p>A quote is easier to defend with a number behind it. Measure engagement by followers and by reach, then say where the account sits against its tier.</p>
+            <a class="card-link" href="engagement-rate-calculator.html">Measure a post <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>RPM &amp; Revenue Estimator</h3>
+            <p>Ad revenue is the other half of a creator's income. Compare what a million views pays in ads with what one sponsored post is worth.</p>
+            <a class="card-link" href="rpm-calculator.html">Estimate ad revenue <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Social Caption Length Checker</h3>
+            <p>The sponsored post still has to survive the feed fold. Check the caption and the required ad disclosure against eight platform limits.</p>
+            <a class="card-link" href="caption-length-checker.html">Check a caption <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Campaign &amp; UTM Link Builder</h3>
+            <p>Brand deals usually come with a link and a report. Tag it properly so the numbers you send the brand are yours, not theirs.</p>
+            <a class="card-link" href="utm-builder.html">Build a link <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-10m-view-rule-2027.html" target="_blank" rel="noopener">YouTube Shorts monetization: the 10M-view rule from February 2027 ↗</a> — what 10 million Shorts views is actually worth in ad revenue, and why brand deals carry the rest.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-export-settings.html" target="_blank" rel="noopener">YouTube Shorts export settings: resolution, bitrate, frame rate and audio ↗</a> — the delivery spec a brand will expect at the end of the deal.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-titles-40-character-rule.html" target="_blank" rel="noopener">The 40-character rule that decides the swipe ↗</a> — the hook that makes a sponsored post worth its fee.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-safe-zone-pixel-map.html" target="_blank" rel="noopener">YouTube Shorts safe zones: the 9:16 pixel map ↗</a> — where the required ad disclosure can live without being covered.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/how-long-should-a-youtube-short-be.html" target="_blank" rel="noopener">How long should a YouTube Short be? 15, 30 or 60 seconds ↗</a> — the runtime that fits a 15-second sponsor read.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="video-bitrate-calculator.html">Video File Size &amp; Bitrate Estimator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+          <li><a href="engagement-rate-calculator.html">Engagement Rate Calculator</a></li>
+          <li><a href="caption-length-checker.html">Caption Length Checker</a></li>
+          <li><a href="rate-card-calculator.html">Rate Card &amp; Brand Deal Estimator</a></li>
+          <li><a href="rate-card-calculator.html">Rate Card &amp; Brand Deal Estimator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, ByteDance, Instagram or Meta. Benchmark figures are third-party research, not rates published by any platform, and fees are negotiated individually.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/rate-card-calculator.js?v=1"></script>
+</body>
+</html>
