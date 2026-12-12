@@ -94,9 +94,9 @@
     d180: { label: '6 months', pct: 87, low: 75, high: 100 }
   };
 
-  var WHITELIST = { label: 'whitelisting / Spark Ads, 30 days', pct: 35, low: 25, high: 50 };
-  var FOOTAGE = { label: 'raw footage', pct: 40, low: 30, high: 50 };
-  var RUSH = { label: 'rush, under 72 hours', pct: 35, low: 25, high: 50 };
+  var WHITELIST = { label: 'Whitelisting / Spark Ads, 30 days', pct: 35, low: 25, high: 50 };
+  var FOOTAGE = { label: 'Raw footage', pct: 40, low: 30, high: 50 };
+  var RUSH = { label: 'Rush, under 72 hours', pct: 35, low: 25, high: 50 };
 
   var PLATFORMS = {
     tiktok: {
@@ -290,8 +290,8 @@
     addons.push({ label: 'Usage rights — ' + usage.label, pct: usage.pct, low: usage.low, high: usage.high, note: usage.note, always: true });
     addons.push({ label: 'Category exclusivity — ' + excl.label, pct: excl.pct, low: excl.low, high: excl.high, note: excl.pct ? '20–35% / 50–75% / 75–100% by term' : 'no restriction on competing work', always: true });
     if (el.whitelist.checked) addons.push({ label: WHITELIST.label, pct: WHITELIST.pct, low: WHITELIST.low, high: WHITELIST.high, note: '25–50% per 30 days' });
-    if (el.footage.checked) addons.push({ label: FOOTAGE.label, pct: FOOTAGE.pct, low: FOOTAGE.low, high: FOOTAGE.high, note: '30–50% of base' });
-    if (el.rush.checked) addons.push({ label: RUSH.label, pct: RUSH.pct, low: RUSH.low, high: RUSH.high, note: '25–50% of base' });
+    if (el.footage.checked) addons.push({ label: FOOTAGE.label, pct: FOOTAGE.pct, low: FOOTAGE.low, high: FOOTAGE.high, note: '30–50% of the base' });
+    if (el.rush.checked) addons.push({ label: RUSH.label, pct: RUSH.pct, low: RUSH.low, high: RUSH.high, note: '25–50% of the base' });
 
     addons.forEach(function (a) {
       a.amount = { low: subtotal.low * a.low / 100, mid: subtotal.mid * a.pct / 100, high: subtotal.high * a.high / 100 };
@@ -309,7 +309,8 @@
       high: creator.high * (1 + agencyPct / 100)
     };
 
-    var implied = views > 0 ? subtotal.mid / (views / 1000) : NaN;
+    var totalViews = views * posts;
+    var implied = totalViews > 0 ? subtotal.mid / (totalViews / 1000) : NaN;
     var verdict;
     if (!(followers > 0) || !isFinite(implied) || implied <= 0) {
       verdict = { text: '—', cls: 'na' };
@@ -323,7 +324,7 @@
 
     return {
       p: p, followers: followers, tier: tier, tierIdx: tierIdx, ratio: ratio,
-      views: views, viewsAuto: viewsAuto, autoViews: autoViews,
+      views: views, viewsAuto: viewsAuto, autoViews: autoViews, totalViews: totalViews,
       niche: niche, posts: posts, bundle: bundle, postsMult: postsMult,
       method: method, feeRow: feeRow, cpmRow: cpmRow,
       tierBase: tierBase, viewBase: viewBase, base: base,
@@ -391,7 +392,7 @@
     els.scaleMid.textContent = fmtUnit(q1) + ' – ' + fmtUnit(q3);
     els.scaleMax.textContent = fmtUnit(top);
     els.scaleNote.textContent = hasFollowers
-      ? 'Green band: the middle half of agreed prices per 1,000 average views for ' + p.name.toLowerCase() +
+      ? 'Green band: the middle half of agreed prices per 1,000 average views for ' + p.name +
         ' ' + r.tier.label.toLowerCase() + ' creators. The marker is your content fee (' + fmtUnit(r.implied) +
         ' per 1,000), before add-ons.'
       : 'The green band is the middle half of agreed prices per 1,000 average views for this platform and tier.';
@@ -414,8 +415,8 @@
         mid: r.base.mid * (r.postsMult - 1),
         high: r.base.high * (r.postsMult - 1)
       };
-      html += rowHtml('Extra ' + (r.posts - 1) + ' × ' + (r.posts > 2 ? p.nounPlural : p.noun),
-        (100 - r.bundle) + '% of the base each' + (r.bundle > 0 ? ' (' + r.bundle + '% bundle discount)' : ''),
+      html += rowHtml('Extra ' + (r.posts - 1) + ' ' + (r.posts > 2 ? p.nounPlural : p.noun) + ' at ' + (100 - r.bundle) + '%',
+        'of the base each' + (r.bundle > 0 ? ' (' + r.bundle + '% bundle discount)' : ''),
         money3(extra));
       html += rowHtml('<strong>Content subtotal</strong>', r.posts + ' deliverables', money3(r.subtotal), 'is-sub');
     }
@@ -455,8 +456,8 @@
     els.stCpfSub.textContent = 'on the suggested total';
     els.stViews.textContent = hasFollowers ? fmtInt(r.views) : '—';
     els.stViewsSub.textContent = r.viewsAuto
-      ? 'tier typical: ' + Math.round(r.ratio * 1000) / 10 + '% of followers'
-      : 'as entered';
+      ? 'per post · ' + Math.round(r.ratio * 1000) / 10 + '% of followers'
+      : 'per post · ' + fmtInt(r.totalViews) + ' across ' + r.posts + (r.posts > 1 ? ' posts' : ' post');
     var vsMedian = hasFollowers ? r.base.mid / r.feeRow.m - 1 : NaN;
     els.stVs.textContent = hasFollowers
       ? (vsMedian >= 0 ? '+' : '−') + Math.round(Math.abs(vsMedian) * 100) + '%'
@@ -466,18 +467,19 @@
     // method note
     var tierFee = r.tierBase.mid * r.niche.mult;
     var viewFee = r.viewBase.mid * r.niche.mult;
+    var nicheSuffix = r.niche.mult !== 1 ? ', with the ' + r.niche.label + ' ×' + r.niche.mult.toFixed(2) : '';
     if (!hasFollowers) {
       els.methodNote.textContent = 'The tier method reads the median fee for your follower band; the view method multiplies your average views by the price per 1,000 the market paid.';
     } else if (r.method === 'views') {
-      els.methodNote.textContent = 'View method: ' + fmtInt(r.views) + ' views × ' + fmtUnit(r.cpmRow.m) +
-        ' per 1,000. The tier median for ' + r.tier.label + ' ' + p.name + ' is ' + fmtMoney(r.feeRow.m) + '.';
+      els.methodNote.textContent = 'View method: ' + fmtInt(r.views) + ' views per post × ' + r.posts + ' × ' + fmtUnit(r.cpmRow.m) +
+        ' per 1,000' + nicheSuffix + '. The tier median for ' + r.tier.label + ' ' + p.name + ' is ' + fmtMoney(r.feeRow.m) + ' per post.';
     } else if (r.method === 'blend') {
-      els.methodNote.textContent = 'Blend: the tier median (' + fmtMoney(r.feeRow.m) + ') and the view-based fee (' +
-        fmtMoney(viewFee) + ') averaged. Switch the method to see either on its own.';
+      els.methodNote.textContent = 'Blend: the tier median (' + fmtMoney(r.tierBase.mid) + ') and the view-based fee (' +
+        fmtMoney(viewFee) + ') averaged' + nicheSuffix + '. Switch the method to see either on its own.';
     } else {
       els.methodNote.textContent = 'Tier method: the median agreed fee for ' + r.tier.label + ' ' + p.name +
-        ' creators is ' + fmtMoney(r.feeRow.m) + '. Your views would price at ' + fmtMoney(viewFee) +
-        ' (' + fmtInt(r.views) + ' × ' + fmtUnit(r.cpmRow.m) + ').';
+        ' creators is ' + fmtMoney(r.feeRow.m) + ' per post. Your views would price at ' + fmtMoney(viewFee) +
+        ' (' + fmtInt(r.views) + ' × ' + fmtUnit(r.cpmRow.m) + ' per 1,000' + nicheSuffix + ').';
     }
 
     // quote
@@ -510,7 +512,7 @@
 
     line('Base fee — 1 ' + p.noun, fmtMoney(r.base.mid));
     if (r.posts > 1) {
-      line('Extra ' + (r.posts - 1) + ' × ' + (100 - r.bundle) + '%', fmtMoney(r.base.mid * (r.postsMult - 1)));
+      line('Extra ' + (r.posts - 1) + ' @' + (100 - r.bundle) + '%', fmtMoney(r.base.mid * (r.postsMult - 1)));
     }
     r.addons.forEach(function (a) {
       line(a.label, a.pct === 0 ? 'included' : fmtSignedMoney(a.amount.mid));
@@ -524,7 +526,8 @@
     }
     lines.push('');
     lines.push('Middle half for this tier: ' + fmtMoney(r.creator.low) + ' – ' + fmtMoney(r.creator.high));
-    lines.push('Implied ' + fmtUnit(r.implied) + ' per 1,000 views (normal ' +
+    lines.push('Implied ' + fmtUnit(r.implied) + ' per 1,000 views across ' + r.posts +
+      (r.posts > 1 ? ' posts' : ' post') + ' (normal ' +
       fmtUnit(r.cpmRow.q1) + '–' + fmtUnit(r.cpmRow.q3) + ').');
     lines.push('USD · quote valid 30 days · 2 revision rounds included.');
     lines.push('Prepared with CreatorFlow Tools');
