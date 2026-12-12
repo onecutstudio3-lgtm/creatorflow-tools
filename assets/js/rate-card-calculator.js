@@ -337,8 +337,9 @@
   /* ---------- render ---------- */
 
   function rowHtml(label, note, vals, cls) {
+    var range = (vals[0] !== vals[2]) ? vals[0] + '–' + vals[2] : '';
     return '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' +
-      '<td class="rc-line">' + label + (note ? '<span class="sm">' + note + '</span>' : '') + '</td>' +
+      '<td class="rc-line"' + (range ? ' data-range="' + range + '"' : '') + '>' + label + (note ? '<span class="sm">' + note + '</span>' : '') + '</td>' +
       '<td class="rc-amt">' + vals[0] + '</td>' +
       '<td class="rc-amt">' + vals[1] + '</td>' +
       '<td class="rc-amt">' + vals[2] + '</td>' +

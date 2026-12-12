@@ -108,6 +108,18 @@
   .rc-quote { background: #0b1220; color: #e2e8f0; border-radius: 12px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; line-height: 1.6; white-space: pre-wrap; overflow-x: auto; margin: 0; }
   .rc-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
   @media (max-width: 860px) { .rc-two-col { grid-template-columns: 1fr; } }
+  /* On a phone the four-column table folds to Line | Suggested, with the
+     low-high range moved into the line cell so nothing is hidden. */
+  @media (max-width: 560px) {
+    table.data.rc-table { min-width: 0; font-size: .82rem; }
+    .rc-table th:nth-child(2), .rc-table td:nth-child(2),
+    .rc-table th:nth-child(4), .rc-table td:nth-child(4) { display: none; }
+    .rc-table td.rc-line[data-range]::after {
+      content: " · " attr(data-range);
+      font-size: .7rem; color: var(--ink-faint); white-space: nowrap;
+    }
+    .rc-table th, .rc-table td { padding: 8px 6px; }
+  }
   .rc-hint { font-size: .78rem; color: var(--ink-faint); margin-top: 5px; }
   .rc-sub { font-size: .78rem; color: var(--ink-faint); margin: 10px 0 0; line-height: 1.5; }
 </style>
@@ -568,6 +580,6 @@
   </div>
 </footer>
 <script src="assets/js/common.js?v=7"></script>
-<script src="assets/js/rate-card-calculator.js?v=5"></script>
+<script src="assets/js/rate-card-calculator.js?v=6"></script>
 </body>
 </html>
