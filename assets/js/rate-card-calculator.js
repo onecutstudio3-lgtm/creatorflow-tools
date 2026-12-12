@@ -79,12 +79,12 @@
   };
 
   var USAGE = {
-    none: { label: 'organic only', pct: 0, low: 0, high: 0, note: 'no reuse beyond your own post' },
-    organic: { label: "brand's own channels, 90 days", pct: 8, low: 0, high: 15, note: 'organic repost, 0–15% in 2026 guides' },
-    paid30: { label: 'paid ads, 30 days', pct: 25, low: 20, high: 30, note: '20–30% per UGC Bloom, Aug 2026' },
-    paid90: { label: 'paid ads, 90 days', pct: 38, low: 30, high: 45, note: '30–45% per UGC Bloom, Aug 2026' },
-    paid365: { label: 'paid ads, 12 months', pct: 85, low: 70, high: 100, note: '70–100% per UGC Bloom, Aug 2026' },
-    perpetual: { label: 'perpetual, all channels', pct: 225, low: 150, high: 300, note: '150–300% buyout; most creators refuse' }
+    none: { label: 'organic only', q: 'Usage rights — none', pct: 0, low: 0, high: 0, note: 'no reuse beyond your own post' },
+    organic: { label: "brand's own channels, 90 days", q: 'Brand channels, 90 days', pct: 8, low: 0, high: 15, note: 'organic repost, 0–15% in 2026 guides' },
+    paid30: { label: 'paid ads, 30 days', q: 'Paid ads, 30 days', pct: 25, low: 20, high: 30, note: '20–30% per UGC Bloom, Aug 2026' },
+    paid90: { label: 'paid ads, 90 days', q: 'Paid ads, 90 days', pct: 38, low: 30, high: 45, note: '30–45% per UGC Bloom, Aug 2026' },
+    paid365: { label: 'paid ads, 12 months', q: 'Paid ads, 12 months', pct: 85, low: 70, high: 100, note: '70–100% per UGC Bloom, Aug 2026' },
+    perpetual: { label: 'perpetual, all channels', q: 'Perpetual, all channels', pct: 225, low: 150, high: 300, note: '150–300% buyout; most creators refuse' }
   };
 
   var EXCL = {
@@ -287,11 +287,11 @@
     var usage = USAGE[el.usage.value] || USAGE.none;
     var excl = EXCL[el.excl.value] || EXCL.none;
     var addons = [];
-    addons.push({ label: 'Usage rights — ' + usage.label, pct: usage.pct, low: usage.low, high: usage.high, note: usage.note, always: true });
-    addons.push({ label: 'Category exclusivity — ' + excl.label, pct: excl.pct, low: excl.low, high: excl.high, note: excl.pct ? '20–35% / 50–75% / 75–100% by term' : 'no restriction on competing work', always: true });
-    if (el.whitelist.checked) addons.push({ label: WHITELIST.label, pct: WHITELIST.pct, low: WHITELIST.low, high: WHITELIST.high, note: '25–50% per 30 days' });
-    if (el.footage.checked) addons.push({ label: FOOTAGE.label, pct: FOOTAGE.pct, low: FOOTAGE.low, high: FOOTAGE.high, note: '30–50% of the base' });
-    if (el.rush.checked) addons.push({ label: RUSH.label, pct: RUSH.pct, low: RUSH.low, high: RUSH.high, note: '25–50% of the base' });
+    addons.push({ label: 'Usage rights — ' + usage.label, qLabel: usage.q, pct: usage.pct, low: usage.low, high: usage.high, note: usage.note, always: true });
+    addons.push({ label: 'Category exclusivity — ' + excl.label, qLabel: 'Exclusivity — ' + excl.label, pct: excl.pct, low: excl.low, high: excl.high, note: excl.pct ? '20–35% / 50–75% / 75–100% by term' : 'no restriction on competing work', always: true });
+    if (el.whitelist.checked) addons.push({ label: WHITELIST.label, qLabel: 'Whitelisting / Spark Ads', pct: WHITELIST.pct, low: WHITELIST.low, high: WHITELIST.high, note: '25–50% per 30 days' });
+    if (el.footage.checked) addons.push({ label: FOOTAGE.label, qLabel: FOOTAGE.label, pct: FOOTAGE.pct, low: FOOTAGE.low, high: FOOTAGE.high, note: '30–50% of the base' });
+    if (el.rush.checked) addons.push({ label: RUSH.label, qLabel: RUSH.label, pct: RUSH.pct, low: RUSH.low, high: RUSH.high, note: '25–50% of the base' });
 
     addons.forEach(function (a) {
       a.amount = { low: subtotal.low * a.low / 100, mid: subtotal.mid * a.pct / 100, high: subtotal.high * a.high / 100 };
@@ -507,7 +507,8 @@
     function line(label, value) {
       var v = String(value);
       var room = W - v.length;
-      lines.push(padRight(label.length > room - 1 ? label.slice(0, room - 1) + '…' : label, room) + v);
+      if (label.length > room - 1) label = label.slice(0, Math.max(1, room - 2)) + '… ';
+      lines.push(padRight(label, room) + v);
     }
 
     line('Base fee — 1 ' + p.noun, fmtMoney(r.base.mid));
@@ -515,7 +516,7 @@
       line('Extra ' + (r.posts - 1) + ' @' + (100 - r.bundle) + '%', fmtMoney(r.base.mid * (r.postsMult - 1)));
     }
     r.addons.forEach(function (a) {
-      line(a.label, a.pct === 0 ? 'included' : fmtSignedMoney(a.amount.mid));
+      line(a.qLabel || a.label, a.pct === 0 ? 'included' : fmtSignedMoney(a.amount.mid));
     });
     lines.push(new Array(W + 1).join('-'));
     line('Creator fee', fmtMoney(r.creator.mid));
