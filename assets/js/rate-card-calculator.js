@@ -315,11 +315,11 @@
     if (!(followers > 0) || !isFinite(implied) || implied <= 0) {
       verdict = { text: '—', cls: 'na' };
     } else if (implied < cpmRow.q1) {
-      verdict = { text: 'Below the normal zone', cls: 'low' };
+      verdict = { text: 'Below band', cls: 'low' };
     } else if (implied > cpmRow.q3) {
-      verdict = { text: 'Above the normal zone', cls: 'up' };
+      verdict = { text: 'Above band', cls: 'up' };
     } else {
-      verdict = { text: 'Inside the normal zone', cls: 'in' };
+      verdict = { text: 'Inside band', cls: 'in' };
     }
 
     return {
@@ -393,8 +393,8 @@
     els.scaleMax.textContent = fmtUnit(top);
     els.scaleNote.textContent = hasFollowers
       ? 'Green band: the middle half of agreed prices per 1,000 average views for ' + p.name +
-        ' ' + r.tier.label.toLowerCase() + ' creators. The marker is your content fee (' + fmtUnit(r.implied) +
-        ' per 1,000), before add-ons.'
+        ' ' + r.tier.label.toLowerCase() + ' creators; the marker is your content fee (' + fmtUnit(r.implied) +
+        ' per 1,000) before add-ons. The band comes from a median of per-deal ratios, so it does not sit exactly at the tier median divided by typical views.'
       : 'The green band is the middle half of agreed prices per 1,000 average views for this platform and tier.';
 
     // breakdown table
