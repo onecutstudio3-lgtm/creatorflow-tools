@@ -342,6 +342,14 @@ table.data caption { caption-side: top; text-align: left; font-size: .8rem; colo
 }
 .disclaimer { font-size: .78rem; color: var(--ink-faint); margin-top: 8px; max-width: 70ch; }
 
+/* ---------- layout safety ----------
+   A grid or flex item defaults to min-width:auto, so one wide table inside a
+   panel stretches the whole page past the viewport on a phone. Let every
+   item shrink and the table wrapper scroll instead. */
+.tool-shell > *, .card-grid > *, .stat-grid > *, .field-row > *,
+.rc-two-col > *, .er-two-col > *, .two-col > * { min-width: 0; }
+.table-wrap, .output-box, pre { max-width: 100%; }
+
 /* misc */
 .stack-sm > * + * { margin-top: 12px; }
 .mt-0 { margin-top: 0 !important; }

@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4f46e5">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/styles.css?v=4">
+<link rel="stylesheet" href="assets/css/styles.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,6 +73,9 @@
 </script>
 <style>
   /* Page-local styles for the rate card estimator */
+  .tool-shell { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
+  @media (max-width: 900px) { .tool-shell { grid-template-columns: minmax(0, 1fr); } }
+  .rc-two-col > * { min-width: 0; }
   .rc-hero { background: linear-gradient(135deg, #eef2ff, #f5f3ff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; }
   .rc-hero .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
   .rc-hero .v { font-size: 2.5rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
@@ -249,7 +252,7 @@
           <div class="field">
             <label for="rc-agency">Management fee</label>
             <select id="rc-agency">
-              <option value="0" selected>None — you invoice the brand</option>
+              <option value="0" selected>None — you invoice</option>
               <option value="10">10% added</option>
               <option value="15">15% added</option>
               <option value="20">20% added</option>
