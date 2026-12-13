@@ -123,13 +123,21 @@
   .ab-gauge-fill.is-near { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
   .ab-gauge-fill.is-ok { background: linear-gradient(90deg, #34d399, #10b981); }
   .ab-gauge-fill.is-strong { background: linear-gradient(90deg, #10b981, #059669); }
-  .ab-tick { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.9); box-shadow: 0 0 0 .5px rgba(15,23,42,.15); }  .ab-gauge-note { font-size: .78rem; margin-top: 9px; line-height: 1.5; color: var(--ink-faint); }
+  .ab-tick { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(15,23,42,.32); }  .ab-gauge-note { font-size: .78rem; margin-top: 9px; line-height: 1.5; color: var(--ink-faint); }
   .ab-gauge-note.ok { color: var(--green); }
   .ab-gauge-note.warn { color: var(--amber); }
 
   table.ab-table td.ab-pass { color: var(--green); font-weight: 650; }
   table.ab-table td.ab-fail { color: var(--ink-faint); }
   table.ab-table td:last-child, table.ab-table th:last-child { text-align: left; }
+  /* On a phone only the confidence level and the verdict matter, so the two
+     middle columns fold away instead of overflowing. */
+  @media (max-width: 560px) {
+    table.ab-table { min-width: 0; font-size: .84rem; }
+    .ab-table th:nth-child(2), .ab-table td:nth-child(2),
+    .ab-table th:nth-child(3), .ab-table td:nth-child(3) { display: none; }
+    .ab-table th, .ab-table td { padding: 8px 10px; }
+  }
 
   .ab-need { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: baseline; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; }
   .ab-need .n { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
