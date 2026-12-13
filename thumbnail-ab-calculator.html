@@ -130,6 +130,9 @@
   table.ab-table td.ab-pass { color: var(--green); font-weight: 650; }
   table.ab-table td.ab-fail { color: var(--ink-faint); }
   #ab-st-p { white-space: nowrap; }
+  /* At 12px the “cl” pair collides into a “d” on some subpixel offsets;
+     a touch of tracking keeps the sub-labels readable. */
+  .stat .s { letter-spacing: .02em; }
   table.ab-table td:last-child, table.ab-table th:last-child { text-align: left; }
   /* On a phone only the confidence level and the verdict matter, so the two
      middle columns fold away instead of overflowing. */
