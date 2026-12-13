@@ -123,10 +123,7 @@
   .ab-gauge-fill.is-near { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
   .ab-gauge-fill.is-ok { background: linear-gradient(90deg, #34d399, #10b981); }
   .ab-gauge-fill.is-strong { background: linear-gradient(90deg, #10b981, #059669); }
-  .ab-gauge-ticks { position: relative; height: 14px; margin-top: 3px; }
-  .ab-gauge-ticks span { position: absolute; transform: translateX(-50%); font-size: .68rem; color: var(--ink-faint); }
-  .ab-gauge-ticks span::before { content: ""; position: absolute; left: 50%; top: -4px; width: 1px; height: 3px; background: var(--line-strong); }
-  .ab-gauge-note { font-size: .78rem; margin-top: 9px; line-height: 1.5; color: var(--ink-faint); }
+  .ab-tick { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.9); box-shadow: 0 0 0 .5px rgba(15,23,42,.15); }  .ab-gauge-note { font-size: .78rem; margin-top: 9px; line-height: 1.5; color: var(--ink-faint); }
   .ab-gauge-note.ok { color: var(--green); }
   .ab-gauge-note.warn { color: var(--amber); }
 
@@ -277,9 +274,14 @@
 
         <div class="ab-gauge">
           <div class="ab-gauge-top"><span class="name">Confidence that the CTRs differ</span><span class="val" id="ab-gauge-val">—</span></div>
-          <div class="ab-gauge-track"><div class="ab-gauge-fill" id="ab-gauge-fill"></div></div>
-          <div class="ab-gauge-ticks"><span style="left:90%">90%</span><span style="left:95%">95%</span><span style="left:99%">99%</span></div>
+          <div class="ab-gauge-track">
+            <div class="ab-gauge-fill" id="ab-gauge-fill"></div>
+            <span class="ab-tick" style="left:90%"></span>
+            <span class="ab-tick" style="left:95%"></span>
+            <span class="ab-tick" style="left:99%"></span>
+          </div>
           <p class="ab-gauge-note" id="ab-gauge-note">Confidence that the two CTRs really differ, not that they happened to on this sample.</p>
+          <p class="ab-hint" style="margin-top:4px;">The three marks on the bar are 90%, 95% and 99% confidence.</p>
         </div>
 
         <div class="stat-grid">
@@ -578,6 +580,6 @@
   </div>
 </footer>
 <script src="assets/js/common.js?v=7"></script>
-<script src="assets/js/thumbnail-ab-calculator.js?v=1"></script>
+<script src="assets/js/thumbnail-ab-calculator.js?v=2"></script>
 </body>
 </html>

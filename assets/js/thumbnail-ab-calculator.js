@@ -203,7 +203,7 @@
       var shortA = nReq - A.imp;
       var shortB = nReq - B.imp;
       $('ab-need').textContent = group(nReq);
-      $('ab-need-note').textContent = 'impressions per variant for a ' + pct(liftAbs * 100, 1) + ' lift at ' + conf + '% confidence and 80% power. ' +
+      $('ab-need-note').textContent = 'impressions per variant for a lift of ' + pct(liftAbs * 100, 1) + ' at ' + conf + '% confidence and 80% power. ' +
         (shortA <= 0 && shortB <= 0
           ? 'Both variants already have that many — the ceiling is the test, not the traffic.'
           : 'That is ' + (shortA > 0 ? '≈' + group(shortA) + ' more for A' : 'enough for A') + ' and ' + (shortB > 0 ? '≈' + group(shortB) + ' more for B' : 'enough for B') + '.');
@@ -320,6 +320,8 @@
 
   function loadSample() {
     if (mode !== 'clicks') switchMode('clicks');
+    conf = 95;
+    $('ab-conf').value = '95';
     $('ab-imp-A').value = SAMPLE.impA;
     $('ab-clk-A').value = SAMPLE.clkA;
     $('ab-imp-B').value = SAMPLE.impB;
