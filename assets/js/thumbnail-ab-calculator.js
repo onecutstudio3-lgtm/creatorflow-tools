@@ -40,6 +40,11 @@
     return 'p = ' + p.toFixed(4);
   }
 
+  function pShort(p) {
+    if (!isFinite(p)) return '—';
+    return p < 0.0001 ? '<0.0001' : p.toFixed(4);
+  }
+
   // Standard normal CDF (Abramowitz & Stegun 7.1.26, error < 1.5e-7)
   function normalCdf(z) {
     var t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
@@ -166,7 +171,7 @@
     $('ab-hero-value').textContent = (lift >= 0 ? '+' : '−') + Math.abs(lift * 100).toFixed(1) + '%';
     $('ab-hero-basis').textContent = 'B vs A';
     $('ab-hero-sub').textContent = pct(pA * 100) + ' → ' + pct(pB * 100) + ' on ' + group(A.imp) + ' and ' + group(B.imp) + ' impressions.';
-    $('ab-st-p').textContent = pText(pval);
+    $('ab-st-p').textContent = pShort(pval);
 
     // verdict at the chosen level
     var need = Z[conf];
