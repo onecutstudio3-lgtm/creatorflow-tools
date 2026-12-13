@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thumbnail CTR &amp; A/B Test Significance Calculator — CreatorFlow Tools</title>
+<meta name="description" content="Compare two thumbnail or title variants: CTR, percent lift, two-proportion z-test, p-value and the impressions a conclusive test needs. Free, client-side.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/thumbnail-ab-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Thumbnail CTR &amp; A/B Test Significance Calculator — CreatorFlow Tools">
+<meta property="og:description" content="Variant A vs variant B: CTR, relative lift, z-score, p-value and the sample size a thumbnail test actually needs before you call a winner.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/thumbnail-ab-calculator.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=5">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Thumbnail CTR & A/B Test Significance Calculator",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/thumbnail-ab-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Compare two thumbnail or title variants by CTR, relative lift and a two-proportion z-test, and work out how many impressions a statistically conclusive test needs."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many impressions does a thumbnail A/B test need?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on the size of the lift you want to detect. At 95% confidence and 80% power, a baseline CTR of 4% needs about 39,500 impressions per variant to detect a 10% relative lift (4.00% to 4.40%), about 10,300 to detect 20%, and about 6,700 to detect 25%. Halve the lift you are chasing and the required sample roughly quadruples, which is why most small channels cannot resolve a 5% improvement." }
+    },
+    {
+      "@type": "Question",
+      "name": "What p-value means a thumbnail test is conclusive?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The p-value is the chance of seeing a gap at least as large as yours if the two thumbnails were equally appealing. By convention, under 0.05 (95% confidence) counts as significant, under 0.01 as strong, and under 0.10 as suggestive only. A significant result is not proof that the thumbnail is better in general; it says this test, on this audience, at this time, is unlikely to be noise." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a higher CTR always the better thumbnail?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. CTR measures the click, not what happened after it. YouTube's own A/B test tool declares a winner by watch time share, not click-through rate, because a thumbnail that wins clicks and then loses viewers damages the video's performance. Judge a thumbnail on CTR and retention together, and be suspicious of a big CTR gain paired with a drop in average view duration." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does YouTube Test & Compare say Inconclusive?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Usually not enough impressions, or thumbnails that are too similar for the difference to be measurable. YouTube runs the test for a few days or up to two weeks and looks at watch time share; if no option clearly wins, it keeps the first one you uploaded. Its help page lists both causes directly: minimal differences between the options, and too few impressions." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I A/B test thumbnails on Shorts?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not on YouTube at the moment. YouTube's title and thumbnail A/B test is unavailable for Shorts, scheduled live streams and Premieres, and is limited to desktop YouTube Studio. Uploads up to three minutes long that are square or taller count as Shorts, so the shape of the video decides whether the test is offered." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does checking the results every day break the test?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It can. Every extra look raises the chance of catching a random swing and stopping on it, so a result that would be 5% likely in a single planned look becomes far more likely across twenty daily checks. Decide the sample size first, run the test to that point, then read it once. If you must peek, treat the verdict as provisional until the planned amount of data is in." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is anything I type sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Both numbers stay in your browser, the arithmetic runs locally, and closing the tab clears everything. There is no account, no upload and no tracking script on this page." }
+    }
+  ]
+}
+</script>
+<style>
+  /* Page-local styles for the thumbnail A/B calculator */
+  .tool-shell { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+  @media (max-width: 900px) { .tool-shell { grid-template-columns: minmax(0, 1fr); } }
+  .ab-two-col > *, .ab-variants > * { min-width: 0; }
+  /* Elements toggled with the hidden attribute: display rules such as
+     .notice { display:flex } would otherwise keep them on screen. */
+  [hidden] { display: none !important; }
+
+  .ab-mode { display: inline-flex; padding: 3px; gap: 3px; background: #f1f5f9; border: 1px solid var(--line); border-radius: 999px; }
+  .ab-mode .chip { border: 1px solid transparent; background: transparent; padding: 5px 12px; }
+  .ab-mode .chip.is-active { background: #fff; border-color: var(--line-strong); color: var(--brand-dark); box-shadow: 0 1px 2px rgba(15,23,42,.06); }
+  .ab-hint { font-size: .78rem; color: var(--ink-faint); margin: 8px 0 0; }
+
+  .ab-variants { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .ab-variants { grid-template-columns: 1fr; } }
+  .ab-var { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #f8fafc; }
+  .ab-var.is-b { background: #f5f6ff; border-color: #dcd9fe; }
+  .ab-var h3 { margin: 0 0 10px; font-size: .92rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ab-var h3 small { font-size: .7rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); }
+  .ab-var .field { margin-bottom: 10px; }
+  .ab-var .field:last-child { margin-bottom: 0; }
+  .ab-var input { background: #fff; }
+
+  .ab-verdict { font-size: .74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--line); white-space: nowrap; }
+  .ab-verdict.ok { color: var(--green); border-color: #a7f3d0; background: var(--green-soft); }
+  .ab-verdict.warn { color: var(--amber); border-color: #fde68a; background: var(--amber-soft); }
+  .ab-verdict.na { color: var(--ink-faint); }
+
+  .ab-hero { background: linear-gradient(135deg, #eef2ff, #f5f3ff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; }
+  .ab-hero .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .ab-hero .v { font-size: 2.6rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .ab-hero .v small { font-size: .9rem; font-weight: 650; color: var(--ink-faint); margin-left: .4em; letter-spacing: 0; }
+  .ab-hero .s { font-size: .84rem; color: var(--ink-soft); }
+
+  .ab-bars { margin: 16px 0 6px; }
+  .ab-bar-row { display: grid; grid-template-columns: 66px 1fr auto; gap: 10px; align-items: center; margin-bottom: 8px; font-size: .82rem; }
+  .ab-bar-row .n { font-weight: 650; color: var(--ink-soft); }
+  .ab-bar-row .d { font-variant-numeric: tabular-nums; color: var(--ink-faint); font-size: .78rem; white-space: nowrap; }
+  .ab-bar-track { height: 12px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
+  .ab-bar-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #94a3b8, #64748b); transition: width .2s ease; }
+  .ab-bar-row.is-b .ab-bar-fill { background: linear-gradient(90deg, #6366f1, #4f46e5); }
+
+  .ab-gauge { margin: 16px 0 4px; }
+  .ab-gauge-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: .85rem; margin-bottom: 6px; }
+  .ab-gauge-top .name { font-weight: 650; color: var(--ink-soft); }
+  .ab-gauge-top .val { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
+  .ab-gauge-track { position: relative; height: 12px; border-radius: 999px; background: #eef2f7; overflow: hidden; }
+  .ab-gauge-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #fb7185, #ef4444); transition: width .25s ease, background .25s ease; }
+  .ab-gauge-fill.is-near { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+  .ab-gauge-fill.is-ok { background: linear-gradient(90deg, #34d399, #10b981); }
+  .ab-gauge-fill.is-strong { background: linear-gradient(90deg, #10b981, #059669); }
+  .ab-gauge-ticks { position: relative; height: 14px; margin-top: 3px; }
+  .ab-gauge-ticks span { position: absolute; transform: translateX(-50%); font-size: .68rem; color: var(--ink-faint); }
+  .ab-gauge-ticks span::before { content: ""; position: absolute; left: 50%; top: -4px; width: 1px; height: 3px; background: var(--line-strong); }
+  .ab-gauge-note { font-size: .78rem; margin-top: 9px; line-height: 1.5; color: var(--ink-faint); }
+  .ab-gauge-note.ok { color: var(--green); }
+  .ab-gauge-note.warn { color: var(--amber); }
+
+  table.ab-table td.ab-pass { color: var(--green); font-weight: 650; }
+  table.ab-table td.ab-fail { color: var(--ink-faint); }
+  table.ab-table td:last-child, table.ab-table th:last-child { text-align: left; }
+
+  .ab-need { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: baseline; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; }
+  .ab-need .n { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .ab-need p { font-size: .8rem; color: var(--ink-faint); margin: 0; line-height: 1.5; }
+
+  .ab-summary { background: #0b1220; color: #e2e8f0; border-radius: 12px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; line-height: 1.6; white-space: pre-wrap; overflow-x: auto; margin: 0; }
+
+  .ab-two-col { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .ab-two-col { grid-template-columns: 1fr; } }
+  .ab-planner-out { display: grid; gap: 10px; margin-bottom: 14px; }
+  .ab-planner-out .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 8px; }
+  .ab-planner-out .row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .ab-planner-out .k { font-size: .82rem; color: var(--ink-soft); font-weight: 600; }
+  .ab-planner-out .v { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  table.ab-ref td:first-child { font-weight: 600; }
+  @media (max-width: 560px) {
+    table.ab-ref { min-width: 460px; font-size: .82rem; }
+    table.ab-ref th, table.ab-ref td { padding: 8px 8px; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Scripts</a>
+      <a href="rpm-calculator.html">RPM</a>
+      <a href="utm-builder.html">UTM</a>
+      <a href="aspect-ratio.html">Aspect</a>
+      <a href="video-bitrate-calculator.html">Bitrate</a>
+      <a href="youtube-title-checker.html">Titles</a>
+      <a href="engagement-rate-calculator.html">Engagement</a>
+      <a href="caption-length-checker.html">Captions</a>
+      <a href="rate-card-calculator.html">Rate Card</a>
+      <a href="thumbnail-ab-calculator.html">CTR Test</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Thumbnail A/B Test</p>
+    <h1>Thumbnail CTR &amp; A/B Test Significance Calculator</h1>
+    <p>Two thumbnails, two click rates, and a gap that might be real or might be a Tuesday. Put the impressions and clicks from both variants in and this page gives you the CTR, the relative lift, a two-proportion z-test with its p-value, and the number of impressions a conclusive answer would actually take.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="panel" aria-labelledby="inputs-h">
+        <div class="panel-title">
+          <h2 id="inputs-h">The test so far</h2>
+          <span class="badge gray">Thumbnail or title</span>
+        </div>
+
+        <div class="field">
+          <span class="label" id="mode-label">Enter impressions and</span>
+          <div class="chips ab-mode" role="group" aria-labelledby="mode-label">
+            <button type="button" class="chip is-active" data-mode="clicks" aria-pressed="true">Clicks</button>
+            <button type="button" class="chip" data-mode="ctr" aria-pressed="false">CTR %</button>
+          </div>
+          <p class="ab-hint" id="ab-mode-hint">Clicks are what Analytics counts from thumbnail impressions. CTR is calculated for you.</p>
+        </div>
+
+        <div class="ab-variants">
+          <div class="ab-var">
+            <h3>Variant A <small>control</small></h3>
+            <div class="field">
+              <label for="ab-imp-A">Impressions</label>
+              <input id="ab-imp-A" type="text" inputmode="numeric" placeholder="18,420" autocomplete="off">
+            </div>
+            <div class="field" id="ab-field-clk-A">
+              <label for="ab-clk-A">Clicks</label>
+              <input id="ab-clk-A" type="text" inputmode="numeric" placeholder="812" autocomplete="off">
+            </div>
+            <div class="field" id="ab-field-ctr-A" hidden>
+              <label for="ab-ctr-A">CTR (%)</label>
+              <input id="ab-ctr-A" type="text" inputmode="decimal" placeholder="4.41" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="ab-var is-b">
+            <h3>Variant B <small>challenger</small></h3>
+            <div class="field">
+              <label for="ab-imp-B">Impressions</label>
+              <input id="ab-imp-B" type="text" inputmode="numeric" placeholder="18,050" autocomplete="off">
+            </div>
+            <div class="field" id="ab-field-clk-B">
+              <label for="ab-clk-B">Clicks</label>
+              <input id="ab-clk-B" type="text" inputmode="numeric" placeholder="856" autocomplete="off">
+            </div>
+            <div class="field" id="ab-field-ctr-B" hidden>
+              <label for="ab-ctr-B">CTR (%)</label>
+              <input id="ab-ctr-B" type="text" inputmode="decimal" placeholder="4.74" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <label for="ab-conf">Call a winner at</label>
+          <select id="ab-conf">
+            <option value="90">90% confidence — exploratory</option>
+            <option value="95" selected>95% confidence — the usual standard</option>
+            <option value="99">99% confidence — strong claim</option>
+          </select>
+          <p class="ab-hint">The level changes the verdict, not the numbers. At 95%, a gap is called when the p-value is under 0.05.</p>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="copy-btn">Copy result</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sample-btn">Load a sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="clear-btn">Clear</button>
+        </div>
+        <div class="notice error mt-4" id="ab-invalid" hidden></div>
+      </section>
+
+      <section class="panel" aria-labelledby="results-h">
+        <div class="panel-title">
+          <h2 id="results-h">Is the difference real?</h2>
+          <span class="badge gray">Two-proportion z-test</span>
+        </div>
+
+        <div class="ab-hero" aria-live="polite">
+          <div class="k"><span>Lift of B over A</span><span class="ab-verdict na" id="ab-hero-verdict">Waiting for data</span></div>
+          <div class="v"><span id="ab-hero-value">—</span><small id="ab-hero-basis">B vs A</small></div>
+          <div class="s" id="ab-hero-sub">Enter impressions and clicks for both variants to see the lift and whether it is real.</div>
+        </div>
+
+        <div class="ab-bars">
+          <div class="ab-bar-row">
+            <span class="n">Variant A</span>
+            <div class="ab-bar-track"><div class="ab-bar-fill" id="ab-bar-a"></div></div>
+            <span class="d" id="ab-bar-a-val">—</span>
+          </div>
+          <div class="ab-bar-row is-b">
+            <span class="n">Variant B</span>
+            <div class="ab-bar-track"><div class="ab-bar-fill" id="ab-bar-b"></div></div>
+            <span class="d" id="ab-bar-b-val">—</span>
+          </div>
+        </div>
+
+        <div class="ab-gauge">
+          <div class="ab-gauge-top"><span class="name">Confidence that the CTRs differ</span><span class="val" id="ab-gauge-val">—</span></div>
+          <div class="ab-gauge-track"><div class="ab-gauge-fill" id="ab-gauge-fill"></div></div>
+          <div class="ab-gauge-ticks"><span style="left:90%">90%</span><span style="left:95%">95%</span><span style="left:99%">99%</span></div>
+          <p class="ab-gauge-note" id="ab-gauge-note">Confidence that the two CTRs really differ, not that they happened to on this sample.</p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="k">CTR · A</div>
+            <div class="v" id="ab-st-ctra">—</div>
+            <div class="s">clicks ÷ impressions</div>
+          </div>
+          <div class="stat">
+            <div class="k">CTR · B</div>
+            <div class="v" id="ab-st-ctrb">—</div>
+            <div class="s">clicks ÷ impressions</div>
+          </div>
+          <div class="stat">
+            <div class="k">Gap</div>
+            <div class="v" id="ab-st-gap">—</div>
+            <div class="s" id="ab-st-gap-sub">relative lift</div>
+          </div>
+          <div class="stat accent">
+            <div class="k">p-value</div>
+            <div class="v" id="ab-st-p">—</div>
+            <div class="s">chance of a gap this big by luck</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table class="data ab-table">
+            <caption>What each confidence level demands of this test.</caption>
+            <thead>
+              <tr><th scope="col">Confidence</th><th scope="col">p needed</th><th scope="col">|z| needed</th><th scope="col">This test</th></tr>
+            </thead>
+            <tbody>
+              <tr id="ab-row-90"><td>90%</td><td>&lt; 0.10</td><td>1.65</td><td>—</td></tr>
+              <tr id="ab-row-95"><td>95%</td><td>&lt; 0.05</td><td>1.96</td><td>—</td></tr>
+              <tr id="ab-row-99"><td>99%</td><td>&lt; 0.01</td><td>2.58</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ab-need">
+          <span class="n" id="ab-need">—</span>
+          <p id="ab-need-note">Fill both variants to see how much more data a conclusion would take.</p>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="panel-title" style="margin-bottom:8px;">
+            <h3 style="font-size:.95rem;margin:0;">Result to paste</h3>
+            <button class="btn btn-ghost btn-sm" type="button" id="copy-btn-2">Copy</button>
+          </div>
+          <pre class="ab-summary" id="ab-summary">Enter a test to generate the summary.</pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:24px;">
+    <div class="wrap">
+      <div class="ab-two-col">
+        <div class="panel">
+          <div class="panel-title">
+            <h2 style="font-size:1.05rem;">Plan the test before you run it</h2>
+            <span class="badge green">95% · 80% default</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pl-base">Baseline CTR (%)</label>
+              <input id="pl-base" type="text" inputmode="decimal" placeholder="4" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="pl-lift">Smallest lift worth finding</label>
+              <input id="pl-lift" type="text" inputmode="decimal" placeholder="10" autocomplete="off">
+            </div>
+          </div>
+          <p class="ab-hint" style="margin-top:-6px;margin-bottom:14px;">Lift is relative: 10% on a 4.00% CTR means 4.40%. Bigger lifts need far less traffic.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="pl-conf">Confidence</label>
+              <select id="pl-conf">
+                <option value="90">90%</option>
+                <option value="95" selected>95%</option>
+                <option value="99">99%</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pl-power">Power</label>
+              <select id="pl-power">
+                <option value="80" selected>80% — standard</option>
+                <option value="90">90% — stricter</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pl-daily">This video’s impressions per day <span class="muted" style="font-weight:400;">(optional)</span></label>
+            <input id="pl-daily" type="text" inputmode="numeric" placeholder="2,500" autocomplete="off">
+          </div>
+
+          <div class="ab-planner-out">
+            <div class="row"><span class="k">Impressions per variant</span><span class="v" id="pl-out">—</span></div>
+            <div class="row"><span class="k">Clicks per variant</span><span class="v" id="pl-out-clicks">—</span></div>
+            <div class="row"><span class="k">Time at that traffic</span><span class="v" id="pl-out-days">—</span></div>
+          </div>
+          <p class="ab-hint" id="pl-note">Enter a baseline CTR such as 4 and a target lift such as 10.</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="mt-0" style="font-size:1.05rem;">Impressions a conclusive test needs</h2>
+          <p class="small muted" style="margin-bottom:12px;">Per variant, 95% confidence and 80% power, split evenly between two thumbnails. A concurrent test on a video with 2,500 impressions a day takes about 32 days to resolve a 10% lift from a 4% baseline.</p>
+          <div class="table-wrap">
+            <table class="data ab-ref">
+              <caption>Read a row as: “my CTR is 4% and I want to prove a 20% lift”, and the cell is 10,314 impressions per variant.</caption>
+              <thead>
+                <tr><th scope="col">Baseline CTR</th><th scope="col">+5%</th><th scope="col">+10%</th><th scope="col">+20%</th><th scope="col">+25%</th><th scope="col">+50%</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1%</td><td>637,008</td><td>163,092</td><td>42,691</td><td>27,935</td><td>7,747</td></tr>
+                <tr><td>2%</td><td>315,204</td><td>80,679</td><td>21,106</td><td>13,807</td><td>3,823</td></tr>
+                <tr><td>3%</td><td>207,936</td><td>53,208</td><td>13,911</td><td>9,097</td><td>2,515</td></tr>
+                <tr><td>4%</td><td>154,302</td><td>39,473</td><td>10,314</td><td>6,743</td><td>1,861</td></tr>
+                <tr><td>5%</td><td>122,121</td><td>31,231</td><td>8,155</td><td>5,330</td><td>1,468</td></tr>
+                <tr><td>6%</td><td>100,668</td><td>25,737</td><td>6,717</td><td>4,388</td><td>1,207</td></tr>
+                <tr><td>8%</td><td>73,851</td><td>18,869</td><td>4,918</td><td>3,211</td><td>880</td></tr>
+                <tr><td>10%</td><td>57,760</td><td>14,749</td><td>3,839</td><td>2,504</td><td>683</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ab-hint">Halve the lift and the sample roughly quadruples — that is why a 5% improvement is out of reach for most small channels, and why the honest advice is to test a visibly different thumbnail, not a tweak.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">What a thumbnail test is really deciding</h2>
+      <p class="muted small" style="max-width:74ch;">Two numbers from YouTube’s own documentation explain most of the confusion around thumbnail testing.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <caption>Sources: YouTube Help, “A/B test titles &amp; thumbnails” and “Impressions &amp; click-through-rate FAQs”, read December 2026.</caption>
+          <thead>
+            <tr><th scope="col">What people assume</th><th scope="col">What YouTube actually does</th><th scope="col">What it means for your test</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>The winner is the thumbnail with the highest CTR</td><td style="white-space:normal;text-align:left;">Test &amp; Compare declares a winner by <strong>watch time share</strong>, and says plainly that it optimises for watch time over click-through rate</td><td style="white-space:normal;text-align:left;">A CTR win with a retention loss is not a win. Check average view duration alongside this page.</td></tr>
+            <tr><td>You can test up to two thumbnails</td><td style="white-space:normal;text-align:left;">Up to <strong>three</strong> titles, thumbnails, or title-and-thumbnail pairs; desktop Studio only; not available for Shorts</td><td style="white-space:normal;text-align:left;">A three-way test splits traffic three ways, so each variant reaches significance slower.</td></tr>
+            <tr><td>The test runs until it is decided</td><td style="white-space:normal;text-align:left;">It finishes within <strong>two weeks</strong>, and may come back “Performed same” or “Inconclusive”</td><td style="white-space:normal;text-align:left;">If two weeks is not enough traffic for the lift you want, no tool can rescue that test.</td></tr>
+            <tr><td>A good CTR is above 10%</td><td style="white-space:normal;text-align:left;">Half of all channels and videos sit between <strong>2% and 10%</strong>; it varies by placement, audience and traffic source</td><td style="white-space:normal;text-align:left;">Compare your two variants with each other, not with a number someone posted about a different channel.</td></tr>
+            <tr><td>Impressions are views</td><td style="white-space:normal;text-align:left;">An impression is a thumbnail counted as seen; external websites and end screens are not included</td><td style="white-space:normal;text-align:left;">A shift in where the impressions came from can move CTR with no thumbnail change at all.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>How to read a thumbnail test without fooling yourself</h2>
+
+      <p>A thumbnail test looks like simple arithmetic: two images, two click rates, keep the bigger one. The trap is that click rates wobble. Put two identical thumbnails on 5,000 impressions each and one will usually beat the other by a few tenths of a percentage point, purely because clicks arrive unevenly. The question this page answers is whether the gap you are looking at is bigger than that noise.</p>
+
+      <p>The arithmetic is a two-proportion z-test. It compares the share of clicks in each variant against the spread you would expect if the two thumbnails appealed to exactly the same audience, and reports a p-value: the chance of seeing a gap at least this large when there is no real difference. Under 0.05 is the usual line for “probably real”, under 0.01 is strong, and anything above 0.10 is a coin toss dressed up as a result. The confidence bar above turns that into a percentage, with the three conventional thresholds marked.</p>
+
+      <h3>Three habits that decide whether the test means anything</h3>
+      <p><strong>Fix the sample before you look.</strong> Checking the numbers every hour and stopping the moment they turn green is the most common way to produce a confident, wrong answer: each extra look is another chance to catch a random swing. Decide the impressions from the planner, run to that point, read once.</p>
+
+      <p><strong>Run the variants at the same time.</strong> Swapping thumbnails a week apart compares two different audiences, not two images — the first days of a video skew towards subscribers and the later days towards recommendations. A sequential test will happily show a lift that is really a change in who was watching.</p>
+
+      <p><strong>Change one thing.</strong> A face versus no face, a number versus no number, one colour against another. Two thumbnails that differ in five ways can win without telling you which of the five did it. And test an older video first; a new upload has too little traffic and too much at stake.</p>
+
+      <div class="callout">
+        <p><strong>The order that works:</strong> plan impressions → run two clearly different thumbnails concurrently → read the result once, after the planned volume → check watch time and average view duration before you keep the winner → then change a single variable for the next test.</p>
+      </div>
+
+      <p>One caveat worth repeating: CTR is a diagnostic, not a verdict. YouTube’s own test picks by watch time share, because a thumbnail that wins clicks and then loses viewers costs the video its recommendations. The number on this page tells you whether a click-rate difference is real; whether it was worth having is decided one screen later, by retention.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How many impressions does a thumbnail A/B test need?</summary>
+          <p>It depends on the lift you want to detect. At 95% confidence and 80% power, a 4% baseline CTR needs about 39,500 impressions per variant to detect a 10% relative lift (4.00% to 4.40%), roughly 10,300 to detect 20% and 6,700 to detect 25%. Halving the lift roughly quadruples the sample, which is why a 5% improvement is out of reach for most small channels.</p>
+        </details>
+        <details>
+          <summary>What p-value means a test is conclusive?</summary>
+          <p>The p-value is the chance of seeing a gap at least this large if the two thumbnails were equally appealing. By convention under 0.05 (95% confidence) counts as significant, under 0.01 as strong, and under 0.10 as suggestive only. A significant result says this test, on this audience, in this period, is unlikely to be noise — not that the thumbnail is better in general.</p>
+        </details>
+        <details>
+          <summary>Is a higher CTR always the better thumbnail?</summary>
+          <p>No. CTR measures the click, not what happened afterwards. YouTube declares a winner by watch time share precisely because a thumbnail that wins clicks and then loses viewers damages the video. A large CTR gain paired with a drop in average view duration is a warning, not a result.</p>
+        </details>
+        <details>
+          <summary>Why does YouTube Test &amp; Compare say “Inconclusive”?</summary>
+          <p>Usually too few impressions, or thumbnails too similar for the difference to be measurable. YouTube runs the test for a few days or up to two weeks and looks at watch time share; if no option clearly wins, it keeps the first one you uploaded. Both causes are listed on YouTube’s own help page.</p>
+        </details>
+        <details>
+          <summary>Can I A/B test thumbnails on Shorts?</summary>
+          <p>Not on YouTube at the moment. The title and thumbnail A/B test is unavailable for Shorts, scheduled live streams and Premieres, and runs only in desktop YouTube Studio. Uploads up to three minutes long that are square or taller count as Shorts, so the video’s shape decides whether the test is offered at all.</p>
+        </details>
+        <details>
+          <summary>Does checking the results every day break the test?</summary>
+          <p>It can. Every extra look is another chance to catch a random swing and stop on it, so a result that is 5% likely in one planned look becomes far more likely across twenty daily checks. Decide the sample first, run to it, then read once. If you peek, treat the verdict as provisional.</p>
+        </details>
+        <details>
+          <summary>Is anything I type sent anywhere?</summary>
+          <p>No. The numbers stay in your browser, the arithmetic runs locally, and closing the tab clears everything. There is no account, no upload and no tracking script on this page.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">From a thumbnail test to a video that holds</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>YouTube Title &amp; Description Checker</h3>
+            <p>A thumbnail and a title are tested together. Check the title’s length and see exactly where search, the home feed and the sidebar cut it off.</p>
+            <a class="card-link" href="youtube-title-checker.html">Check a title <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>RPM &amp; Revenue Estimator</h3>
+            <p>A CTR gain is only worth money if the extra views arrive. Translate impressions and CTR into views, then into ad revenue.</p>
+            <a class="card-link" href="rpm-calculator.html">Estimate revenue <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Engagement Rate Calculator</h3>
+            <p>The click was the promise. Measure whether the people who arrived actually engaged, by followers and by reach.</p>
+            <a class="card-link" href="engagement-rate-calculator.html">Measure a post <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Rate Card &amp; Brand Deal Estimator</h3>
+            <p>A thumbnail that reliably lifts CTR is a number you can put in front of a brand. Price the sponsored post it earns you.</p>
+            <a class="card-link" href="rate-card-calculator.html">Price a deal <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-titles-40-character-rule.html" target="_blank" rel="noopener">YouTube Shorts titles: the 40-character rule that decides the swipe ↗</a> — what the title has to do before the thumbnail gets a chance.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-safe-zone-pixel-map.html" target="_blank" rel="noopener">YouTube Shorts safe zones: the 9:16 pixel map ↗</a> — where text survives the interface, thumbnail and in-feed alike.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-10m-view-rule-2027.html" target="_blank" rel="noopener">YouTube Shorts monetization: the 10M-view rule from February 2027 ↗</a> — what an extra point of CTR is actually worth in ad revenue.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/creator-brand-deal-rates-2026.html" target="_blank" rel="noopener">Creator brand deal rates in 2026 ↗</a> — the fees behind the rate card, and why engaged viewers pay better than raw views.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-export-settings.html" target="_blank" rel="noopener">YouTube Shorts export settings ↗</a> — the frame that keeps a thumbnail from looking soft in the feed.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="video-bitrate-calculator.html">Video File Size &amp; Bitrate Estimator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+          <li><a href="engagement-rate-calculator.html">Engagement Rate Calculator</a></li>
+          <li><a href="caption-length-checker.html">Caption Length Checker</a></li>
+          <li><a href="rate-card-calculator.html">Rate Card &amp; Brand Deal Estimator</a></li>
+          <li><a href="thumbnail-ab-calculator.html">Thumbnail CTR &amp; A/B Test Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, ByteDance, Instagram or Meta. Platform behaviour described here is a summary of published help pages and can change.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/thumbnail-ab-calculator.js?v=1"></script>
+</body>
+</html>

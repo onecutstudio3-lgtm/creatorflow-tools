@@ -17,6 +17,7 @@ Free, client-side web tools for short-form video creators, published as a static
 | `engagement-rate-calculator.html` | Engagement rate calculator — by followers and by reach for Instagram, TikTok and YouTube, per-post averages, platform and follower-tier benchmarks, copyable summary. |
 | `caption-length-checker.html` | Social caption length & line-break checker — hard limits for eight platforms, what the feed shows before “more”, hashtag and mention counts, X weighted counting, and one-click spacing and hashtag-block fixes. |
 | `rate-card-calculator.html` | Creator rate card & brand deal fee estimator — base fee by platform, follower tier and average views from 2026 benchmark data, add-ons for usage rights, exclusivity, whitelisting, footage and rush, management fee, and a copyable quote. |
+| `thumbnail-ab-calculator.html` | Thumbnail CTR & A/B test significance calculator — CTR and relative lift for two variants, a two-proportion z-test with p-value and 90/95/99 thresholds, the impressions a conclusive test needs, and a sample-size planner with a reference table. |
 
 Supporting pages: `about.html`, `contact.html`, `privacy.html` (AdSense-ready), `terms.html`, `404.html`, `sitemap.xml`, `robots.txt`.
 
