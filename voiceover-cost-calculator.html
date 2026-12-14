@@ -146,9 +146,13 @@
   .vo-check { display: flex; align-items: flex-start; gap: 8px; font-size: .84rem; color: var(--ink-soft); font-weight: 600; margin: 14px 0 8px; }
   .vo-check input { width: auto; margin-top: 3px; }
 
+  /* The rate table has long source notes, so let those cells wrap instead of
+     pushing the table past its wrapper on a desktop. */
+  table.vo-ref th, table.vo-ref td { white-space: normal; vertical-align: top; }
+  table.vo-ref td:first-child { font-weight: 600; }
   @media (max-width: 560px) {
-    table.vo-ref { min-width: 0; font-size: .82rem; }
-    table.vo-ref th, table.vo-ref td { white-space: normal; padding: 8px 9px; }
+    table.vo-ref { min-width: 620px; font-size: .8rem; }
+    table.vo-ref th, table.vo-ref td { padding: 8px 9px; }
   }
 </style>
 </head>
@@ -177,7 +181,7 @@
   <div class="wrap tool-head">
     <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Voiceover &amp; Podcast</p>
     <h1>Voiceover &amp; Podcast Recording Time, Cost &amp; File Size Estimator</h1>
-    <p>A 1,800-word script is twelve minutes of finished audio at 150 words a minute — but it is twenty-four minutes in the booth, half an hour of editing, a $400-plus quote, and a file whose size depends entirely on how you export it. Put the script in and this page gives you all four numbers at once.</p>
+    <p>A 1,800-word script is twelve minutes of finished audio at 150 words a minute — but it is twenty-four minutes in the booth, another eighteen editing, a $700-plus quote, and a file whose size depends entirely on how you export it. Put the script in and this page gives you all four numbers at once.</p>
   </div>
 
   <div class="wrap">
@@ -656,6 +660,6 @@
   </div>
 </footer>
 <script src="assets/js/common.js?v=7"></script>
-<script src="assets/js/voiceover-cost-calculator.js?v=1"></script>
+<script src="assets/js/voiceover-cost-calculator.js?v=2"></script>
 </body>
 </html>

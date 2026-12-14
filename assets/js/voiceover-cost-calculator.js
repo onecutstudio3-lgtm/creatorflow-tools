@@ -272,8 +272,9 @@
     var seconds = minutes * 60;
     var mb = f.bps * seconds / 8 / 1e6;
     var mbHour = f.bps * 3600 / 8 / 1e6;
+    var sub = f.name.indexOf('kbps') === -1 ? f.name + ' · ' + group(Math.round(f.bps / 1000)) + ' kbps' : f.name;
     $('vo-size').textContent = mbSize(mb);
-    $('vo-size-sub').textContent = f.name + ' · ' + group(Math.round(f.bps / 1000)) + ' kbps';
+    $('vo-size-sub').textContent = sub;
     $('vo-size-hour').textContent = mbSize(mbHour) + ' per finished hour';
     $('vo-size-note').textContent = f.note;
   }
@@ -429,8 +430,8 @@
       $('vo-rate-high').value = String(b.high);
       $('vo-edit-on').checked = !b.editingOff;
     }
-    var s = readSession();
-    if (!s.empty && s.goodSpeed) renderCost(s);
+    // A new rate basis changes the quote and the summary together.
+    renderSession();
   }
 
   /* ---------- sample / clear ---------- */
@@ -462,7 +463,7 @@
     ['vo-words', 'vo-min', 'vo-sec', 'vo-studio', 'vo-usage'].forEach(function (id) { $(id).value = ''; });
     $('vo-wpm').value = '150';
     $('vo-record').value = '2';
-    $('vo-edit').value = '3';
+    $('vo-edit').value = '1.5';
     $('vo-edit-on').checked = true;
     $('vo-basis').value = 'narration';
     $('vo-format').value = 'mp3-192';
