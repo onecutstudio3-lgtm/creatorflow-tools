@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voiceover &amp; Podcast Cost, Recording Time &amp; File Size Estimator — CreatorFlow Tools</title>
+<meta name="description" content="Turn a script into finished runtime, booth and edit hours, a voiceover or podcast quote from 2026 rate guides, and the delivery file size. Free, client-side.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/voiceover-cost-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Voiceover &amp; Podcast Cost, Recording Time &amp; File Size Estimator — CreatorFlow Tools">
+<meta property="og:description" content="A script in; finished runtime, booth and editing hours, a Low / Suggested / High quote and the delivery file size out.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/voiceover-cost-calculator.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=5">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Voiceover & Podcast Recording Time, Cost & File Size Estimator",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/voiceover-cost-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Estimate finished runtime from a script and a speaking speed, the booth and editing hours behind it, a voiceover or podcast quote from published 2026 rate guides, and the delivery file size for a chosen audio format."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long does a 1,000-word script take to read?",
+      "acceptedAnswer": { "@type": "Answer", "text": "About 6 minutes 40 seconds at 150 words per minute, which is the usual narration pace. Reading it takes roughly twice the finished length in the booth once you allow for retakes, so around 13 minutes of recording, plus editing. At 120 words per minute the same script runs 8:20; at 180 it runs 5:33." }
+    },
+    {
+      "@type": "Question",
+      "name": "What words per minute should voiceover be read at?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Most narration lands between 130 and 160 words per minute, and 150 is the figure most rate guides and script timers assume. Audiobook work is slightly slower and steadier: ACX reckons a finished hour of audiobook holds about 9,300 words, which works out at roughly 155 words per minute. A deliberate corporate read can drop to about 100." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a finished minute in voiceover pricing?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A finished minute is one minute of delivered, edited audio, not one minute of the session. A ten-minute e-learning module is ten finished minutes even if it took ninety minutes to record. Because the unit ignores how long the work took, per-minute and per-finished-hour rates look high next to an hourly wage — and per-word pricing is often used instead for e-learning and medical scripts." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a 90-second voiceover cost $350 or more?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because short scripts are quoted as a bracket, not multiplied down. The GVAA rate guide prices one to two minutes of corporate narration at $350–$450 flat, and e-learning carries a $350–$450 minimum, because a short job still needs the same setup, script review, direction and second take as a long one. This page applies that floor, so a 90-second script lands on the minimum rather than at 1.5 minutes times the per-minute rate." }
+    },
+    {
+      "@type": "Question",
+      "name": "How big is an hour of audio?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is bitrate times time, so it is exact. One hour of 24-bit 48 kHz stereo WAV is about 1.04 GB; the same hour as 320 kbps MP3 is 144 MB, as 192 kbps MP3 86 MB, as 128 kbps MP3 58 MB, and as 96 kbps mono MP3 43 MB. Speech gains almost nothing above 128 kbps, which is why podcast hosts re-encode it far lower than the master." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I deliver a WAV or an MP3?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Deliver what the buyer specifies and keep the WAV. ACX asks for MP3 at 192 kbps or higher at a constant bitrate, 44.1 kHz, between −23 and −18 dB RMS with peaks under −3 dB and a noise floor no higher than −60 dB. Podcast hosts accept WAV but most re-encode spoken word to 96 kbps mono anyway, so an MP3 at 96–128 kbps is a perfectly good delivery file. You cannot go back up from a lossy file, so the WAV master stays." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does podcast editing cost?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A standard edit takes about three hours per hour of runtime, a basic cut about two, and full production about six. At the $45–$75 an hour most working editors charge, a 60-minute episode is $135–$225 for a standard edit, and published per-episode medians sit near $110. Senior editors and narrative shows run to $75–$120 an hour and beyond." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is anything I type sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The script length, rates and formats stay in your browser, the arithmetic runs locally, and closing the tab clears everything. There is no account, no upload and no tracking script on this page." }
+    }
+  ]
+}
+</script>
+<style>
+  /* Page-local styles for the voiceover estimator */
+  .vo-shell { grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); }
+  @media (max-width: 900px) { .vo-shell { grid-template-columns: minmax(0, 1fr); } }
+  .vo-shell > *, .vo-cost-grid > * { min-width: 0; }
+  [hidden] { display: none !important; }
+
+  .vo-mode { display: inline-flex; padding: 3px; gap: 3px; background: #f1f5f9; border: 1px solid var(--line); border-radius: 999px; }
+  .vo-mode .chip { border: 1px solid transparent; background: transparent; padding: 5px 12px; }
+  .vo-mode .chip.is-active { background: #fff; border-color: var(--line-strong); color: var(--brand-dark); box-shadow: 0 1px 2px rgba(15,23,42,.06); }
+  .vo-hint { font-size: .78rem; color: var(--ink-faint); margin: 8px 0 0; line-height: 1.5; }
+
+  .vo-inline { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+  @media (max-width: 480px) { .vo-inline { grid-template-columns: 1fr; } }
+  .vo-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .vo-two { grid-template-columns: 1fr; } }
+  .vo-minsec { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .vo-hero { background: linear-gradient(135deg, #eef2ff, #f5f3ff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; }
+  .vo-hero .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .vo-hero .v { font-size: 2.7rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .vo-hero .s { font-size: .82rem; color: var(--ink-soft); line-height: 1.5; }
+
+  .vo-split { margin: 16px 0 4px; }
+  .vo-split-top { display: flex; justify-content: space-between; gap: 10px; font-size: .78rem; color: var(--ink-faint); margin-bottom: 6px; }
+  .vo-split-track { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #eef2f7; }
+  .vo-split-track i { display: block; height: 100%; transition: width .2s ease; }
+  .vo-split-booth { background: linear-gradient(90deg, #6366f1, #4f46e5); }
+  .vo-split-edit { background: linear-gradient(90deg, #22d3ee, #0891b2); }
+
+  .vo-size-box { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; padding: 14px; }
+  .vo-size-box .k { font-size: .74rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); }
+  .vo-size-box .v { font-size: 1.5rem; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin: 2px 0 0; }
+  .vo-size-box .s { font-size: .8rem; color: var(--ink-soft); }
+  .vo-size-box p { font-size: .78rem; color: var(--ink-faint); margin: 8px 0 0; line-height: 1.5; }
+
+  .vo-summary { background: #0b1220; color: #e2e8f0; border-radius: 12px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .76rem; line-height: 1.6; white-space: pre-wrap; overflow-x: auto; margin: 0; }
+
+  .vo-cost-grid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 18px; align-items: start; }
+  @media (max-width: 860px) { .vo-cost-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .vo-rates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .vo-rates .field { margin-bottom: 0; }
+  .vo-rates label { font-size: .74rem; }
+  .vo-rate-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .vo-rate-head .label { font-size: .84rem; font-weight: 650; color: var(--ink-soft); }
+  .vo-rate-head .unit { font-size: .74rem; color: var(--ink-faint); }
+
+  table.vo-quote td, table.vo-quote th { white-space: nowrap; }
+  table.vo-quote tfoot td { font-weight: 700; background: #f8fafc; border-top: 2px solid var(--line); }
+  table.vo-quote tfoot td:first-child { font-weight: 700; }
+  .vo-range { display: none; font-size: .72rem; font-weight: 500; color: var(--ink-faint); }
+  /* On a phone the three-column quote cannot fit; keep the line and the
+     suggested figure, and print the low–high range under the line name. */
+  @media (max-width: 560px) {
+    table.vo-quote { min-width: 0; font-size: .86rem; }
+    table.vo-quote th:nth-child(2), table.vo-quote td:nth-child(2),
+    table.vo-quote th:nth-child(4), table.vo-quote td:nth-child(4) { display: none; }
+    table.vo-quote th, table.vo-quote td { padding: 9px 10px; }
+    .vo-range { display: block; }
+  }
+
+  .vo-permin { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; flex-wrap: wrap; }
+  .vo-permin .k { font-size: .82rem; font-weight: 600; color: var(--ink-soft); }
+  .vo-permin .v { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .vo-note { font-size: .78rem; color: var(--ink-faint); margin: 10px 0 0; line-height: 1.55; }
+  .vo-check { display: flex; align-items: flex-start; gap: 8px; font-size: .84rem; color: var(--ink-soft); font-weight: 600; margin: 14px 0 8px; }
+  .vo-check input { width: auto; margin-top: 3px; }
+
+  @media (max-width: 560px) {
+    table.vo-ref { min-width: 0; font-size: .82rem; }
+    table.vo-ref th, table.vo-ref td { white-space: normal; padding: 8px 9px; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Scripts</a>
+      <a href="rpm-calculator.html">RPM</a>
+      <a href="utm-builder.html">UTM</a>
+      <a href="aspect-ratio.html">Aspect</a>
+      <a href="video-bitrate-calculator.html">Bitrate</a>
+      <a href="youtube-title-checker.html">Titles</a>
+      <a href="engagement-rate-calculator.html">Engagement</a>
+      <a href="caption-length-checker.html">Captions</a>
+      <a href="rate-card-calculator.html">Rate Card</a>
+      <a href="thumbnail-ab-calculator.html">CTR Test</a>
+      <a href="voiceover-cost-calculator.html">Voiceover</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Voiceover &amp; Podcast</p>
+    <h1>Voiceover &amp; Podcast Recording Time, Cost &amp; File Size Estimator</h1>
+    <p>A 1,800-word script is twelve minutes of finished audio at 150 words a minute — but it is twenty-four minutes in the booth, half an hour of editing, a $400-plus quote, and a file whose size depends entirely on how you export it. Put the script in and this page gives you all four numbers at once.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell vo-shell">
+      <section class="panel" aria-labelledby="inputs-h">
+        <div class="panel-title">
+          <h2 id="inputs-h">The script and the session</h2>
+          <span class="badge gray">Words → finished audio</span>
+        </div>
+
+        <div class="field">
+          <span class="label" id="vo-mode-label">What do you have?</span>
+          <div class="chips vo-mode" role="group" aria-labelledby="vo-mode-label">
+            <button type="button" class="chip is-active" data-vo-mode="words" aria-pressed="true">Script words</button>
+            <button type="button" class="chip" data-vo-mode="length" aria-pressed="false">Target length</button>
+          </div>
+          <p class="vo-hint" id="vo-mode-hint">Paste the script into a word counter first — this page needs the count, not the text. 150 words per minute is an unhurried read.</p>
+        </div>
+
+        <div class="field" id="vo-field-words">
+          <label for="vo-words">Words in the script</label>
+          <input id="vo-words" type="text" inputmode="numeric" placeholder="1,800" autocomplete="off">
+        </div>
+
+        <div class="field" id="vo-field-length" hidden>
+          <span class="label">Finished length you have to fill</span>
+          <div class="vo-minsec">
+            <div>
+              <label for="vo-min">Minutes</label>
+              <input id="vo-min" type="text" inputmode="numeric" placeholder="12" autocomplete="off">
+            </div>
+            <div>
+              <label for="vo-sec">Seconds</label>
+              <input id="vo-sec" type="text" inputmode="numeric" placeholder="00" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="vo-wpm">Speaking speed (words per minute)</label>
+          <input id="vo-wpm" type="text" inputmode="numeric" value="150" autocomplete="off">
+          <div class="chips">
+            <button type="button" class="chip" data-wpm="120">Slow · 120</button>
+            <button type="button" class="chip" data-wpm="140">Conversational · 140</button>
+            <button type="button" class="chip is-active" data-wpm="150">Narration · 150</button>
+            <button type="button" class="chip" data-wpm="155">Audiobook · 155</button>
+            <button type="button" class="chip" data-wpm="165">Energetic · 165</button>
+          </div>
+          <p class="vo-hint">ACX reckons a finished audiobook hour holds about 9,300 words — roughly 155 a minute. Most narration sits between 130 and 160.</p>
+        </div>
+
+        <div class="field">
+          <label for="vo-record">Retake factor — minutes recorded per finished minute</label>
+          <input id="vo-record" type="text" inputmode="decimal" value="2" autocomplete="off">
+          <div class="chips">
+            <button type="button" class="chip" data-rec="1.5">Tight · 1.5×</button>
+            <button type="button" class="chip is-active" data-rec="2">Standard · 2×</button>
+            <button type="button" class="chip" data-rec="3">Heavy · 3×</button>
+          </div>
+          <p class="vo-hint">ACX puts booth time at about two hours per finished hour, plus retakes; new narrators take five to seven.</p>
+        </div>
+
+        <div class="field">
+          <label for="vo-edit">Editing and post, hours per finished hour</label>
+          <select id="vo-edit">
+            <option value="0">None — raw read, edited live</option>
+            <option value="1.5" selected>Light — 1.5 h (a clean single-voice read)</option>
+            <option value="3">Standard — 3 h (interview podcast, one host)</option>
+            <option value="6">Full production — 6 h (music, sound design, multitrack)</option>
+          </select>
+          <p class="vo-hint">Podcast editors quote a basic cut at about two hours per hour of runtime, a standard edit three, and full production six. ACX adds about three hours of editing and 1.2 hours of quality checking to every finished audiobook hour.</p>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="vo-copy">Copy estimate</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="vo-sample">Load a sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="vo-clear">Clear</button>
+        </div>
+        <div class="notice error mt-4" id="vo-invalid" hidden></div>
+      </section>
+
+      <section class="panel" aria-labelledby="results-h">
+        <div class="panel-title">
+          <h2 id="results-h">What it takes</h2>
+          <span class="badge gray">Time and delivery size</span>
+        </div>
+
+        <div class="vo-hero" aria-live="polite">
+          <div class="k"><span>Finished running time</span><span class="badge">mm:ss</span></div>
+          <div class="v" id="vo-hero">—</div>
+          <div class="s" id="vo-hero-sub">Enter a word count, or a target length, to see the finished runtime and the hours behind it.</div>
+        </div>
+
+        <div class="stat-grid" style="margin-top:14px;">
+          <div class="stat">
+            <div class="k">Words</div>
+            <div class="v" id="vo-st-words">—</div>
+            <div class="s">at that speed</div>
+          </div>
+          <div class="stat">
+            <div class="k">Booth time</div>
+            <div class="v" id="vo-st-booth">—</div>
+            <div class="s">recording, takes included</div>
+          </div>
+          <div class="stat">
+            <div class="k">Editing</div>
+            <div class="v" id="vo-st-edit">—</div>
+            <div class="s">cut, clean, mix</div>
+          </div>
+          <div class="stat accent">
+            <div class="k">Total work</div>
+            <div class="v" id="vo-st-total">—</div>
+            <div class="s">booth + edit</div>
+          </div>
+        </div>
+
+        <div class="vo-split">
+          <div class="vo-split-top"><span id="vo-bar-booth-lbl">Booth —</span><span id="vo-bar-edit-lbl">Edit —</span></div>
+          <div class="vo-split-track">
+            <i class="vo-split-booth" id="vo-bar-booth" style="width:0%"></i>
+            <i class="vo-split-edit" id="vo-bar-edit" style="width:0%"></i>
+          </div>
+        </div>
+
+        <div class="vo-size-box">
+          <div class="field" style="margin-bottom:8px;">
+            <label for="vo-format">Delivery format</label>
+            <select id="vo-format">
+              <option value="wav24-48-st">WAV 24-bit / 48 kHz · stereo master</option>
+              <option value="wav24-48-mo">WAV 24-bit / 48 kHz · mono master</option>
+              <option value="wav16-44-st">WAV 16-bit / 44.1 kHz · stereo</option>
+              <option value="wav16-44-mo">WAV 16-bit / 44.1 kHz · mono</option>
+              <option value="mp3-320">MP3 320 kbps</option>
+              <option value="mp3-192" selected>MP3 192 kbps · ACX minimum</option>
+              <option value="mp3-128">MP3 128 kbps · podcast stereo</option>
+              <option value="mp3-96-mo">MP3 96 kbps mono · speech</option>
+            </select>
+          </div>
+          <div class="k">File size at this runtime</div>
+          <div class="v" id="vo-size">—</div>
+          <div class="s" id="vo-size-sub">Pick a format to see the delivery size.</div>
+          <p id="vo-size-note">Bitrate × time, so it is exact.</p>
+          <p class="small muted" style="margin:4px 0 0;"><span id="vo-size-hour">—</span></p>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="panel-title" style="margin-bottom:8px;">
+            <h3 style="font-size:.95rem;margin:0;">Result to paste</h3>
+            <button class="btn btn-ghost btn-sm" type="button" id="vo-copy-2">Copy</button>
+          </div>
+          <pre class="vo-summary" id="vo-summary">Enter a script to generate the estimate.</pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:26px;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker small" style="color:var(--brand);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;">The quote</span>
+        <h2 class="mt-2">What the job should cost</h2>
+        <p>Start from a published rate for the kind of work, then add the hours and the extras. Every number on the left is editable — the three columns are just low, suggested and high.</p>
+      </div>
+
+      <div class="vo-cost-grid">
+        <div class="panel">
+          <div class="panel-title">
+            <h2 style="font-size:1.05rem;">Rates</h2>
+            <span class="badge green">GVAA · Sept 2026</span>
+          </div>
+
+          <div class="field">
+            <label for="vo-basis">What is being priced</label>
+            <select id="vo-basis">
+              <option value="narration" selected>Corporate narration, non-broadcast</option>
+              <option value="elearning">E-learning module</option>
+              <option value="medical">Medical / technical narration</option>
+              <option value="audiobook">Audiobook narration, per finished hour</option>
+              <option value="retail">Audiobook, retail-ready all-in</option>
+              <option value="word">Per word (e-learning / medical)</option>
+              <option value="hour">Session talent or engineer, per hour</option>
+              <option value="flat">Flat project fee</option>
+            </select>
+          </div>
+
+          <div class="vo-rate-head">
+            <span class="label">Talent rate</span>
+            <span class="unit" id="vo-rate-unit">per finished minute</span>
+          </div>
+          <div class="vo-rates" style="margin-bottom:14px;">
+            <div class="field">
+              <label for="vo-rate-low">Low</label>
+              <input id="vo-rate-low" type="text" inputmode="decimal" value="33" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="vo-rate-mid">Suggested</label>
+              <input id="vo-rate-mid" type="text" inputmode="decimal" value="36.5" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="vo-rate-high">High</label>
+              <input id="vo-rate-high" type="text" inputmode="decimal" value="40" autocomplete="off">
+            </div>
+          </div>
+          <p class="vo-hint" style="margin-top:-6px;">Billed on <span id="vo-units">—</span>. Up to 20 minutes, corporate and medical narration are quoted in length brackets, and the bracket overrides any lower per-minute figure.</p>
+
+          <label class="vo-check" for="vo-edit-on">
+            <input id="vo-edit-on" type="checkbox" checked>
+            <span>Editing is billed separately, at the hourly rates below</span>
+          </label>
+          <div class="vo-rates">
+            <div class="field">
+              <label for="vo-edit-low">Low $/h</label>
+              <input id="vo-edit-low" type="text" inputmode="decimal" value="45" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="vo-edit-mid">Mid $/h</label>
+              <input id="vo-edit-mid" type="text" inputmode="decimal" value="60" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="vo-edit-high">High $/h</label>
+              <input id="vo-edit-high" type="text" inputmode="decimal" value="100" autocomplete="off">
+            </div>
+          </div>
+          <p class="vo-hint">Most working podcast editors sit at $45–$75 an hour; senior and narrative work runs $75–$120, and AIR's 2025 guide puts engineers and mixing at $75–$200. Many narrators fold basic editing into the per-finished-hour rate, so untick the box when it is included.</p>
+
+          <div class="vo-inline" style="margin-top:14px;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="vo-studio">Studio or engineer ($ per studio hour)</label>
+              <input id="vo-studio" type="text" inputmode="decimal" placeholder="0" autocomplete="off">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="vo-usage">Usage / licensing ($)</label>
+              <input id="vo-usage" type="text" inputmode="decimal" placeholder="0" autocomplete="off">
+            </div>
+          </div>
+          <p class="vo-hint">A home booth is 0. For non-broadcast work a usage fee is often folded into the project price; television, radio or paid-media usage is priced separately and can dwarf the session fee.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <h2 style="font-size:1.05rem;">The quote</h2>
+            <span class="badge gray">Low · Suggested · High</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data vo-quote">
+              <caption>Hours come from the session above. A minimum project fee applies to some job types, so short scripts stop scaling down.</caption>
+              <thead>
+                <tr><th scope="col">Line</th><th scope="col">Low</th><th scope="col">Suggested</th><th scope="col">High</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Voice talent <span class="vo-range" id="vo-r-talent">—</span></td>
+                  <td id="vo-c-talent-low">—</td><td id="vo-c-talent-mid">—</td><td id="vo-c-talent-high">—</td>
+                </tr>
+                <tr>
+                  <td>Editing <span class="vo-range" id="vo-r-edit">—</span></td>
+                  <td id="vo-c-edit-low">—</td><td id="vo-c-edit-mid">—</td><td id="vo-c-edit-high">—</td>
+                </tr>
+                <tr>
+                  <td>Studio / engineer <span class="vo-range" id="vo-r-studio">—</span></td>
+                  <td id="vo-c-studio-low">—</td><td id="vo-c-studio-mid">—</td><td id="vo-c-studio-high">—</td>
+                </tr>
+                <tr>
+                  <td>Usage / licensing <span class="vo-range" id="vo-r-usage">—</span></td>
+                  <td id="vo-c-usage-low">—</td><td id="vo-c-usage-mid">—</td><td id="vo-c-usage-high">—</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>Total <span class="vo-range" id="vo-r-total">—</span></td>
+                  <td id="vo-c-total-low">—</td><td id="vo-c-total-mid">—</td><td id="vo-c-total-high">—</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="vo-permin">
+            <span class="k">Suggested cost per finished minute</span>
+            <span class="v" id="vo-c-permin">—</span>
+          </div>
+
+          <p class="vo-note" id="vo-c-note">Fill in the script to price the job.</p>
+
+          <p class="vo-note" style="margin-top:12px;">These are non-union US and Canada benchmarks, not a market price in every country, and not a substitute for a quote from the person doing the work. Union work adds health and pension contributions on top.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">The numbers behind the estimate</h2>
+      <p class="muted small" style="max-width:74ch;">Two things decide a voice or podcast quote: the unit it is priced in, and the hours nobody sees. Both are published; neither is obvious from a rate card.</p>
+
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table class="data vo-ref">
+          <caption>Sources: GVAA rate guide, September 2026 update (as published by Voice Crafters, read December 2026); ACX help on pay for production and mastering; 2026 podcast editing and audiobook production rate reports.</caption>
+          <thead>
+            <tr><th scope="col">Work</th><th scope="col">Priced per</th><th scope="col">2026 range</th><th scope="col">Why it is priced that way</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Corporate / explainer narration</td><td>finished minute, or a flat bracket</td><td>$33–$40 per finished minute over 20 min; $350–$450 flat for 1–2 min</td><td style="white-space:normal;text-align:left;">Short scripts are bracketed so setup and a second take are covered.</td></tr>
+            <tr><td>E-learning module</td><td>finished minute or word</td><td>$30–$55 per finished minute; $1,500–$2,000 per finished hour; $0.25–$0.50 per word; $350–$450 minimum</td><td style="white-space:normal;text-align:left;">Corporate, scripted, often revised module by module.</td></tr>
+            <tr><td>Medical / technical</td><td>finished minute</td><td>$35–$50 per finished minute; $2,200–$2,800 per finished hour</td><td style="white-space:normal;text-align:left;">Drug names and clinical terms need preparation and accuracy checks.</td></tr>
+            <tr><td>Audiobook narration</td><td>finished hour (PFH)</td><td>$150–$300 non-union working rate; $250 is the ACX threshold for SAG-AFTRA contributions</td><td style="white-space:normal;text-align:left;">One finished hour is about 9,300 words and 4–6 hours of work.</td></tr>
+            <tr><td>Audiobook, retail-ready</td><td>finished hour, all in</td><td>around $400; editing $90–$150 and proofing $30–$75 per finished hour if billed apart</td><td style="white-space:normal;text-align:left;">Narration, edit, proof and mastering priced as one deliverable.</td></tr>
+            <tr><td>Podcast editing</td><td>hour of runtime, or hour worked</td><td>2 h (basic) / 3 h (standard) / 6 h (full) per hour of audio; $45–$75 an hour → $135–$225 for a 60-minute standard edit</td><td style="white-space:normal;text-align:left;">Number of open microphones moves the price more than runtime.</td></tr>
+            <tr><td>Engineer / mixing</td><td>hour</td><td>$75–$200 an hour (AIR 2025 rate guide)</td><td style="white-space:normal;text-align:left;">Craft rate for professional narrative and public-media work.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data vo-ref">
+          <caption>A file size is bitrate × time, so these are exact for constant bitrate. Decimal megabytes; a gigabyte here is 1,000 MB.</caption>
+          <thead>
+            <tr><th scope="col">Format</th><th scope="col">Bitrate / spec</th><th scope="col">MB per finished hour</th><th scope="col">Where it belongs</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>WAV 24-bit / 48 kHz stereo</td><td>2,304 kbps</td><td>1,037 MB</td><td style="white-space:normal;text-align:left;">The master you keep and back up</td></tr>
+            <tr><td>WAV 24-bit / 48 kHz mono</td><td>1,152 kbps</td><td>518 MB</td><td style="white-space:normal;text-align:left;">Single voice, lossless working master</td></tr>
+            <tr><td>WAV 16-bit / 44.1 kHz stereo</td><td>1,411 kbps</td><td>635 MB</td><td style="white-space:normal;text-align:left;">CD-format master</td></tr>
+            <tr><td>MP3 320 kbps</td><td>320 kbps</td><td>144 MB</td><td style="white-space:normal;text-align:left;">Music beds, audio drama</td></tr>
+            <tr><td>MP3 192 kbps</td><td>192 kbps</td><td>86 MB</td><td style="white-space:normal;text-align:left;">ACX audiobook delivery minimum</td></tr>
+            <tr><td>MP3 128 kbps</td><td>128 kbps</td><td>58 MB</td><td style="white-space:normal;text-align:left;">Podcast stereo delivery</td></tr>
+            <tr><td>MP3 96 kbps mono</td><td>96 kbps</td><td>43 MB</td><td style="white-space:normal;text-align:left;">Spoken-word podcast, what many hosts re-encode to</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>A finished minute is not a minute of work</h2>
+
+      <p>Every voiceover quote mixes up two numbers, and that is where arguments start. A finished minute is one minute of delivered, edited audio — not a minute of recording, studio time, or anybody’s afternoon. A ten-minute module is ten finished minutes whether it took forty minutes to record or two hours, and at $30–$55 a minute that is a $300–$550 job. The same script narrated for an audiobook is priced per finished <em>hour</em>, and the same session hired by the hour is a third number again — $75–$200 an hour for an engineer. Before comparing quotes, ask which unit each is priced in.</p>
+
+      <p>The second surprise is the floor. Short scripts are bracketed, not multiplied down: a one-to-two minute corporate read is quoted at $350–$450 flat, and e-learning carries a $350–$450 minimum. A forty-second script needs the same setup, review, direction and second take as a five-minute one, so it does not become a $22 job. This page applies that floor, which is why 90 seconds can cost the same as two.</p>
+
+      <h3>The hours behind the minute</h3>
+      <p>ACX’s arithmetic is the least flattering: about two hours in the booth, three hours of editing and 1.2 hours of quality checking per finished hour — 6.2 hours of work, and beginners spend five to seven. Podcast editing works the same way: a basic cut is about two hours per hour of runtime, a standard edit three, full production six. Multiply that by an hourly rate and the $135–$225 quote for a standard 60-minute episode stops looking arbitrary. It is three hours at $45–$75.</p>
+
+      <h3>File size is the one number you can verify</h3>
+      <p>Bitrate times time: one hour of 24-bit 48 kHz stereo WAV is 1.04 GB, while the same hour is 86 MB at 192 kbps MP3, 58 MB at 128 kbps and 43 MB at 96 kbps mono. Deliver what the platform asks for — ACX wants 192 kbps or higher, and most podcast hosts re-encode speech to 96 kbps mono anyway — and keep the master, because you cannot go back up from a lossy file.</p>
+
+      <div class="callout">
+        <p><strong>The order that works:</strong> count the words → pick the speed you will actually read at → multiply the finished length by your real retake factor for booth time, and by 2, 3 or 6 for editing → price the unit the buyer uses, then apply the minimum → add editing if it is not included, plus studio and any usage fee → state what the number includes, the revisions and the delivery format. A quote that names all five does not get renegotiated after delivery.</p>
+      </div>
+
+      <p>One caveat: these are non-union benchmark ranges for the US and Canada, not a price list. A narrator in another market, a portfolio-building first job, or an agency with its own studio will sit outside them, and union work adds health and pension contributions. Use the range to recognise a fair quote and to price your own work, not to tell anyone what their time is worth.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How long does a 1,000-word script take to read?</summary>
+          <p>About 6 minutes 40 seconds at 150 words per minute. Reading it takes roughly twice the finished length in the booth once retakes are allowed for — around 13 minutes — plus editing. At 120 words per minute the same script runs 8:20; at 180 it runs 5:33.</p>
+        </details>
+        <details>
+          <summary>What words per minute should voiceover be read at?</summary>
+          <p>Most narration lands between 130 and 160, and 150 is the figure most script timers assume. Audiobooks are a little steadier: ACX reckons a finished hour holds about 9,300 words, roughly 155 a minute. A deliberate corporate read can drop to about 100.</p>
+        </details>
+        <details>
+          <summary>What is a finished minute?</summary>
+          <p>One minute of delivered, edited audio — not one minute of the session. A ten-minute module is ten finished minutes even if it took ninety minutes to record. That is why per-minute rates look high next to an hourly wage, and why per-word pricing is common for e-learning.</p>
+        </details>
+        <details>
+          <summary>Why does a 90-second voiceover cost $350 or more?</summary>
+          <p>Because short scripts are bracketed. The GVAA guide prices one to two minutes of corporate narration at $350–$450 flat and sets a $350–$450 minimum for e-learning, since setup, direction and a second take cost the same on a short job. This page applies the floor, so a 90-second script lands on the minimum instead of at 1.5 × the per-minute rate.</p>
+        </details>
+        <details>
+          <summary>How big is an hour of audio?</summary>
+          <p>An hour of 24-bit 48 kHz stereo WAV is about 1.04 GB; as MP3 it is 144 MB at 320 kbps, 86 MB at 192 kbps, 58 MB at 128 kbps and 43 MB at 96 kbps mono. Speech gains almost nothing above 128 kbps.</p>
+        </details>
+        <details>
+          <summary>Should I deliver a WAV or an MP3?</summary>
+          <p>Deliver what the buyer specifies and keep the WAV. ACX asks for MP3 at 192 kbps or higher, constant bitrate, 44.1 kHz, between −23 and −18 dB RMS with peaks under −3 dB and a noise floor no higher than −60 dB. Podcast hosts accept WAV but usually re-encode speech to 96 kbps mono, so a 96–128 kbps MP3 is a perfectly good delivery.</p>
+        </details>
+        <details>
+          <summary>How much does podcast editing cost?</summary>
+          <p>A standard edit is about three hours per hour of runtime, a basic cut two, full production six. At $45–$75 an hour a 60-minute standard edit is $135–$225, and published per-episode medians sit near $110. Senior editors and narrative shows run $75–$120 an hour and up.</p>
+        </details>
+        <details>
+          <summary>Is anything I type sent anywhere?</summary>
+          <p>No. The script length and rates stay in your browser, the arithmetic runs locally, and closing the tab clears everything. No account, no upload, no tracking script.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">From a script count to a finished file</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>Short-Form Script Timer &amp; Word Counter</h3>
+            <p>Once you have a runtime, check whether the script fits 15, 30 or 60 seconds at three speaking speeds before you record anything.</p>
+            <a class="card-link" href="script-timer.html">Time a script <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Video File Size &amp; Bitrate Estimator</h3>
+            <p>The same bitrate arithmetic for video: file size, upload time, and the highest bitrate that still fits a Discord, email or WhatsApp limit.</p>
+            <a class="card-link" href="video-bitrate-calculator.html">Plan an export <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Creator Rate Card &amp; Brand Deal Estimator</h3>
+            <p>If the voiceover is only one line item in a sponsored video, price the whole deal — usage, exclusivity and all — on this page instead.</p>
+            <a class="card-link" href="rate-card-calculator.html">Price a deal <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Engagement Rate Calculator</h3>
+            <p>A podcast clip is only worth producing if it travels. Measure whether the posts built around it actually landed with the audience.</p>
+            <a class="card-link" href="engagement-rate-calculator.html">Measure a post <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/elevenlabs-vs-submagic-short-form-workflow.html" target="_blank" rel="noopener">ElevenLabs vs Submagic: a 25-minute short-form workflow ↗</a> — what AI voice actually costs per script, against a human read priced on this page.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/how-long-should-a-youtube-short-be.html" target="_blank" rel="noopener">How long should a YouTube Short be? ↗</a> — runtime budgets counted in words at 150 words per minute.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-export-settings.html" target="_blank" rel="noopener">YouTube Shorts export settings ↗</a> — the audio bitrate and loudness targets on the other side of the export.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/creator-brand-deal-rates-2026.html" target="_blank" rel="noopener">Creator brand deal rates in 2026 ↗</a> — what usage rights are worth when a brand wants the recording for its own ads.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="video-bitrate-calculator.html">Video File Size &amp; Bitrate Estimator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+          <li><a href="engagement-rate-calculator.html">Engagement Rate Calculator</a></li>
+          <li><a href="caption-length-checker.html">Caption Length Checker</a></li>
+          <li><a href="rate-card-calculator.html">Rate Card &amp; Brand Deal Estimator</a></li>
+          <li><a href="thumbnail-ab-calculator.html">Thumbnail CTR &amp; A/B Test Calculator</a></li>
+          <li><a href="voiceover-cost-calculator.html">Voiceover &amp; Podcast Estimator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, ByteDance, Instagram, Meta, ACX, Audible or the GVAA. Rate figures are published benchmarks and can change.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/voiceover-cost-calculator.js?v=1"></script>
+</body>
+</html>
