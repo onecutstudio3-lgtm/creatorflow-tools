@@ -345,9 +345,15 @@
     $('vo-c-permin').textContent = s.minutes > 0 ? money(c.total_mid / s.minutes) : '—';
 
     var u = c.basis.unit;
-    var shown = u === 'flat' ? 'one project' :
-      group(u === 'word' ? Math.round(c.units) : (u === 'fh' || u === 'hour' ? c.units : Math.round(c.units)), u === 'fh' || u === 'hour' ? 2 : 0) + ' ' +
-      (u === 'min' ? 'finished minutes' : u === 'word' ? 'words' : u === 'fh' ? 'finished hours' : 'studio hours');
+    var unitWords = { min: 'finished minute', word: 'word', fh: 'finished hour', hour: 'studio hour' };
+    var shown;
+    if (u === 'flat') {
+      shown = 'one project';
+    } else {
+      var digits = (u === 'fh' || u === 'hour') ? 2 : 0;
+      var n = (u === 'fh' || u === 'hour') ? c.units : Math.round(c.units);
+      shown = group(n, digits) + ' ' + (n === 1 ? unitWords[u] : unitWords[u] + 's');
+    }
 
     var note = c.basis.note;
     if (c.floorBound) {
@@ -357,6 +363,9 @@
     $('vo-c-note').textContent = note;
     $('vo-units').textContent = shown;
     $('vo-rate-unit').textContent = c.basis.unitLabel;
+    $('vo-bracket-hint').textContent = c.basis.steps
+      ? ' Up to 20 minutes, this job is quoted in length brackets, and the bracket overrides any lower per-minute figure.'
+      : '';
   }
 
   /* ---------- summary ---------- */
