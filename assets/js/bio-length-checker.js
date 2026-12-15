@@ -156,6 +156,7 @@
     if (encoder) return Array.from(encoder.encode(text)).length;
     return text.length;
   }
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
   function fieldCount(text, field) {
     return (field && field.count === 'grapheme') ? graphemes(text) : codePoints(text);
   }
@@ -180,10 +181,10 @@
   }
 
   function statusOf(m) {
-    if (m.byteLimit && m.bytesOver > 0) return { cls: 'over', text: 'Over the byte cap by ' + m.bytesOver };
-    if (m.over > 0) return { cls: 'over', text: 'Over by ' + m.over };
-    if (m.ratio >= 0.9) return { cls: 'warn', text: 'Near the limit · ' + m.left + ' left' };
-    return { cls: 'ok', text: 'Fits · ' + m.left + ' left' };
+    if (m.byteLimit && m.bytesOver > 0) return { cls: 'over', text: 'Over the byte cap by ' + fmt(m.bytesOver) };
+    if (m.over > 0) return { cls: 'over', text: 'Over by ' + fmt(m.over) };
+    if (m.ratio >= 0.9) return { cls: 'warn', text: 'Near the limit · ' + fmt(m.left) + ' left' };
+    return { cls: 'ok', text: 'Fits · ' + fmt(m.left) + ' left' };
   }
 
   var state = { plat: 'instagram', sync: true, bio: {}, name: {}, user: {}, lastTrim: null };
@@ -207,9 +208,8 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
-    el.bioLabel.textContent = p.bio.limit >= 1000
-      ? p.bio.limit.toLocaleString('en-US') + ' characters'
-      : 'up to ' + p.bio.limit + ' characters';
+    var unitWord = p.bio.count === 'grapheme' ? 'graphemes' : 'characters';
+    el.bioLabel.textContent = (p.bio.limit >= 1000 ? fmt(p.bio.limit) : 'up to ' + fmt(p.bio.limit)) + ' ' + unitWord;
     el.bioRule.textContent = p.bio.rule;
     el.bioVisible.textContent = p.bio.visible + ' ' + p.links + '.';
 
@@ -247,19 +247,19 @@
   function setCounter(node, m, unit) {
     if (!m.used) {
       node.className = 'bio-count';
-      node.innerHTML = '<span class="used">0 / ' + m.limit + (unit ? ' ' + unit : '') + '</span><span class="bio-muted">nothing typed</span>';
+      node.innerHTML = '<span class="used">0 / ' + fmt(m.limit) + (unit ? ' ' + unit : '') + '</span><span class="bio-muted">nothing typed</span>';
       return;
     }
     var st = statusOf(m);
     node.className = 'bio-count is-' + st.cls;
-    node.innerHTML = '<span class="used">' + m.used + ' / ' + m.limit + (unit ? ' ' + unit : '') + '</span><span>' + st.text + '</span>';
+    node.innerHTML = '<span class="used">' + fmt(m.used) + ' / ' + fmt(m.limit) + (unit ? ' ' + unit : '') + '</span><span>' + st.text + '</span>';
   }
 
   function renderCounters() {
     var p = current();
     var bio = state.bio[state.plat] || '';
     var mb = measure(bio, p.bio);
-    setCounter(el.bioCount, mb);
+    setCounter(el.bioCount, mb, p.bio.count === 'grapheme' ? 'graphemes' : '');
     paintGauge(el.bioGauge, mb);
     el.bytesRow.hidden = !p.bio.byteLimit;
     if (p.bio.byteLimit) {
@@ -327,11 +327,17 @@
       var over = rows.filter(function (r) { return r.m.over > 0; });
       el.heroBadge.hidden = false;
       el.heroBadge.textContent = worst.p.label + ' · ' + worst.p.bio.limit;
-      if (over.length === 0) {
+      var filled = rows.filter(function (r) { return !r.empty; });
+      if (over.length === 0 && filled.length < 8) {
+        el.heroK.textContent = 'Filled so far';
+        el.heroV.textContent = filled.length + ' of 8';
+        el.heroSub.textContent = 'The tightest filled profile is ' + worst.p.label + ' with ' + fmt(worst.m.left)
+          + ' to spare. Switch the same-bio option back on to check all eight at once.';
+      } else if (over.length === 0) {
         el.heroK.textContent = 'Fits all eight';
         el.heroV.textContent = 'Yes';
         el.heroSub.textContent = 'The smallest spare is on ' + worst.p.label + ': '
-          + worst.m.left + ' characters left. ' + (worst.m.ratio >= 0.9 ? 'That one is nearly full, so do not add anything else.' : 'Nothing needs cutting.');
+          + fmt(worst.m.left) + ' characters left. ' + (worst.m.ratio >= 0.9 ? 'That one is nearly full, so do not add anything else.' : 'Nothing needs cutting.');
       } else {
         el.heroK.textContent = over.length === 1 ? 'Over on one profile' : 'Over on ' + over.length + ' of 8';
         el.heroV.textContent = worst.m.byteLimit && worst.m.bytesOver ? worst.m.bytesOver + ' bytes over'
@@ -364,20 +370,20 @@
     }
     var lines = ['CreatorFlow profile check — ' + p.label, ''];
     var mb = measure(bio, p.bio);
-    lines.push('Bio: ' + mb.used + ' / ' + p.bio.limit + (p.bio.byteLimit ? ' (' + mb.bytes + ' bytes)' : '') + ' — ' + statusOf(mb).text);
+    lines.push('Bio: ' + fmt(mb.used) + ' / ' + fmt(p.bio.limit) + (p.bio.byteLimit ? ' (' + fmt(mb.bytes) + ' bytes)' : '') + ' — ' + statusOf(mb).text);
     if (p.name) {
       var mn = measure(state.name[state.plat] || '', p.name);
-      lines.push(p.name.label + ': ' + mn.used + ' / ' + p.name.limit + ' — ' + statusOf(mn).text);
+      lines.push(p.name.label + ': ' + fmt(mn.used) + ' / ' + fmt(p.name.limit) + ' — ' + statusOf(mn).text);
     }
     if (p.user) {
       var mu = measure(state.user[state.plat] || '', p.user);
-      lines.push(p.user.label + ': ' + mu.used + ' / ' + p.user.limit);
+      lines.push(p.user.label + ': ' + fmt(mu.used) + ' / ' + fmt(p.user.limit));
     }
     lines.push('');
     lines.push('On all eight profiles:');
     rows.forEach(function (r) {
       if (r.empty) { lines.push('- ' + r.p.label + ': —'); return; }
-      lines.push('- ' + r.p.label + ' (' + r.p.bio.limit + '): ' + r.m.used + ' · ' + r.st.text);
+      lines.push('- ' + r.p.label + ' (' + fmt(r.p.bio.limit) + '): ' + fmt(r.m.used) + ' · ' + r.st.text);
     });
     return lines.join('\n');
   }
