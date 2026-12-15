@@ -127,8 +127,16 @@
     table.bio-fit th:nth-child(3), table.bio-fit td:nth-child(3) { display: none; }
     table.bio-fit { font-size: .84rem; }
     table.bio-fit th, table.bio-fit td { padding: 8px 9px; }
-    table.bio-ref { min-width: 640px; font-size: .8rem; }
+    /* Usernames are already checked in the panel above, so on a phone the
+       reference table can drop that column and wrap the source note instead
+       of scrolling sideways. */
+    table.bio-ref { min-width: 0; font-size: .8rem; }
+    table.bio-ref th:nth-child(4), table.bio-ref td:nth-child(4) { display: none; }
     table.bio-ref th, table.bio-ref td { padding: 8px 9px; }
+  }
+  @media (max-width: 480px) {
+    .panel-title { flex-wrap: wrap; }
+    .panel-title h2 { flex: 1 1 100%; }
   }
 </style>
 </head>
@@ -244,7 +252,7 @@
         </div>
 
         <div class="chips mt-4" id="bio-trims" hidden></div>
-        <p class="bio-hint" style="margin-top:10px;">Trim cuts at the last whole word inside the limit and drops trailing punctuation. Undo puts the original back.</p>
+        <p class="bio-hint" id="bio-trim-hint" style="margin-top:10px;" hidden>Trim cuts at the last whole word inside the limit and drops trailing punctuation. Undo puts the original back.</p>
 
         <div style="margin-top:18px;">
           <div class="panel-title" style="margin-bottom:8px;">
@@ -500,6 +508,6 @@
   </div>
 </footer>
 <script src="assets/js/common.js?v=7"></script>
-<script src="assets/js/bio-length-checker.js?v=3"></script>
+<script src="assets/js/bio-length-checker.js?v=4"></script>
 </body>
 </html>

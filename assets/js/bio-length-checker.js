@@ -358,6 +358,7 @@
     if (state.lastTrim) chips.push('<button type="button" class="chip" data-undo="1">Undo trim</button>');
     el.trims.innerHTML = chips.join('');
     el.trims.hidden = chips.length === 0;
+    if (el.trimHint) el.trimHint.hidden = chips.length === 0;
 
     el.summary.textContent = buildReport(rows);
   }
@@ -409,7 +410,7 @@
   var SAMPLE = {
     bio: 'Short-form video for local shops · 300+ Reels edited for cafés and salons · Book a free 15-min call ↓',
     name: 'One Cut Studio · Reels',
-    user: 'one.cutstudio'
+    user: 'onecutstudio'
   };
 
   function setAllBio(text) {
@@ -443,6 +444,7 @@
     el.heroSub = $('#bio-hero-sub');
     el.heroBadge = $('#bio-hero-badge');
     el.trims = $('#bio-trims');
+    el.trimHint = $('#bio-trim-hint');
     el.summary = $('#bio-summary');
     el.sync = $('#bio-sync');
 
