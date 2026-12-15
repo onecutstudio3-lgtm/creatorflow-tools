@@ -131,10 +131,11 @@
     /* Usernames are already checked in the panel above, and the source note
        cannot wrap into a narrow column without leaving tall empty rows. On a
        phone keep the three number columns and print the sources underneath. */
-    table.bio-ref { min-width: 0; font-size: .8rem; }
+    table.bio-ref { min-width: 0; width: 100%; font-size: .78rem; }
     table.bio-ref th:nth-child(4), table.bio-ref td:nth-child(4),
     table.bio-ref th:nth-child(5), table.bio-ref td:nth-child(5) { display: none; }
-    table.bio-ref th, table.bio-ref td { padding: 8px 9px; }
+    table.bio-ref th, table.bio-ref td { padding: 8px 6px; }
+    table.bio-ref th:first-child, table.bio-ref td:first-child { padding-left: 9px; }
     .bio-ref-note { display: block; }
   }
   @media (max-width: 480px) {
