@@ -118,6 +118,7 @@
 
   table.bio-ref th, table.bio-ref td { white-space: normal; vertical-align: top; text-align: left; }
   table.bio-ref td:nth-child(2), table.bio-ref td:nth-child(3), table.bio-ref td:nth-child(4) { white-space: nowrap; }
+  .bio-ref-note { display: none; font-size: .78rem; color: var(--ink-faint); margin: 10px 0 0; line-height: 1.55; }
   .bio-tag { display: inline-block; font-size: .64rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; vertical-align: 1px; margin-left: 4px; }
   .bio-tag.pub { background: var(--green-soft); color: var(--green); }
   .bio-tag.rep { background: #f1f5f9; color: var(--ink-faint); }
@@ -127,12 +128,14 @@
     table.bio-fit th:nth-child(3), table.bio-fit td:nth-child(3) { display: none; }
     table.bio-fit { font-size: .84rem; }
     table.bio-fit th, table.bio-fit td { padding: 8px 9px; }
-    /* Usernames are already checked in the panel above, so on a phone the
-       reference table can drop that column and wrap the source note instead
-       of scrolling sideways. */
+    /* Usernames are already checked in the panel above, and the source note
+       cannot wrap into a narrow column without leaving tall empty rows. On a
+       phone keep the three number columns and print the sources underneath. */
     table.bio-ref { min-width: 0; font-size: .8rem; }
-    table.bio-ref th:nth-child(4), table.bio-ref td:nth-child(4) { display: none; }
+    table.bio-ref th:nth-child(4), table.bio-ref td:nth-child(4),
+    table.bio-ref th:nth-child(5), table.bio-ref td:nth-child(5) { display: none; }
     table.bio-ref th, table.bio-ref td { padding: 8px 9px; }
+    .bio-ref-note { display: block; }
   }
   @media (max-width: 480px) {
     .panel-title { flex-wrap: wrap; }
@@ -336,6 +339,8 @@
           </tbody>
         </table>
       </div>
+
+      <p class="bio-ref-note">Sources for the table above: Instagram Help Center (bio and links), TikTok Help Center (bio, nickname, username), X Help Center (profile, username rules), YouTube Help and the YouTube Data API channels resource, the LinkedIn Talent Blog (27 February 2025), Instagram Help Center's Threads profile page, the AT Protocol <code>app.bsky.actor.profile</code> lexicon, and Pinterest Help Center. Read in December 2026.</p>
 
       <div class="table-wrap">
         <table class="data bio-ref">
