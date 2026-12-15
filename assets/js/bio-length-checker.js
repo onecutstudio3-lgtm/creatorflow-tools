@@ -393,6 +393,7 @@
     while (cut && trailing.indexOf(cut.slice(-1)) !== -1) cut = cut.slice(0, -1);
     while (cut && '.,;:!?'.indexOf(cut.slice(-1)) !== -1) cut = cut.slice(0, -1);
     return cut.trim();
+  }
 
   function copyText(text, btn, fallback) {
     if (!text) return;
