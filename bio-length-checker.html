@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Bio &amp; Profile Field Length Checker — CreatorFlow Tools</title>
+<meta name="description" content="Check one bio against the profile limits on Instagram, TikTok, X, YouTube, LinkedIn, Threads, Bluesky and Pinterest — then trim it to fit every one of them. Free.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/bio-length-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Social Bio &amp; Profile Field Length Checker — CreatorFlow Tools">
+<meta property="og:description" content="80 characters on TikTok, 150 on Instagram, 160 on X, 500 on Pinterest: check a bio, display name and username against every published profile limit, then trim it to fit.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/bio-length-checker.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Social Bio & Profile Field Length Checker",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/bio-length-checker.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Count a bio, display name and username against the published profile limits on Instagram, TikTok, X, YouTube, LinkedIn, Threads, Bluesky and Pinterest, see which profiles accept one bio, and trim it to the tightest limit."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the TikTok bio character limit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "80 characters. TikTok's Help Center article on changing your bio says \"Bios cannot exceed 80 characters\". A Creator Academy page on personalising your profile says 160, so plan for 80 and both are satisfied. The nickname is separate: 30 characters, changeable once every 7 days, and the username is 2 to 24 characters, changeable once every 30 days." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Instagram bio character limit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "150 characters, stated in Instagram's Help Center. Links added in Edit profile are not part of that 150: Instagram documents a separate field that holds up to five websites. The name and username fields are reported at 30 characters each, but Instagram publishes no length for either." }
+    },
+    {
+      "@type": "Question",
+      "name": "How long can an X bio be?",
+      "acceptedAnswer": { "@type": "Answer", "text": "160 characters, per X Help's profile customisation page. The display name can run to 50 characters and the username to 15, using letters, numbers and underscores only. X publishes no separate counting rule for emoji in the bio, so the 160 is counted character by character." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my bio cut off when it is under the character limit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because the limit and the visible space are different numbers. Pinterest shows roughly 140 characters of a 500-character bio, LinkedIn shows the opening lines of About before \"See more\", and YouTube folds the channel description. None of those cut points are published, so treat them as observations and check on the device your audience uses." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do emoji and line breaks count as characters?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes on every platform here. A line break takes one character of the bio, and an emoji can take several code points even though it looks like a single glyph: the family emoji is seven. Bluesky adds a second ceiling, because its profile record caps the bio at 256 graphemes and 2,560 bytes, so an emoji or Korean bio can hit the byte limit while the character count still looks fine." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the same bio on every platform?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, if the first line works in 80 characters, which is TikTok's published limit and the tightest of the eight. Write the promise there, then add a sentence only on the profiles that allow more. This page's trim buttons cut at the last whole word inside a limit and Undo restores the original." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the LinkedIn headline and About limit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The headline holds 220 characters and the About section 2,600, both published by LinkedIn's Talent Blog rather than its Help Center. Around 60 to 80 characters of the headline appear in search results and about 300 of the About section before \"See more\", but those cut points are reported, not published." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is anything I type sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The bio, name and username stay in your browser, the counting runs locally, and closing the tab clears everything. There is no account, no upload and no tracking script on this page." }
+    }
+  ]
+}
+</script>
+<style>
+  /* Page-local styles for the bio & profile field checker */
+  .bio-shell { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); }
+  @media (max-width: 900px) { .bio-shell { grid-template-columns: minmax(0, 1fr); } }
+  .bio-shell > * { min-width: 0; }
+  [hidden] { display: none !important; }
+
+  .bio-plats .chip { font-size: .8rem; padding: 5px 10px; }
+  .bio-sync { display: flex; align-items: flex-start; gap: 8px; font-size: .84rem; font-weight: 600; color: var(--ink-soft); margin: 0 0 16px; cursor: pointer; }
+  .bio-sync input { width: auto; margin-top: 3px; }
+  .bio-cap { font-size: .74rem; font-weight: 600; color: var(--ink-faint); }
+
+  .bio-count { display: flex; justify-content: space-between; gap: 10px; font-size: .78rem; color: var(--ink-faint); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .bio-count .used { font-weight: 650; color: var(--ink-soft); }
+  .bio-count.is-ok span:last-child { color: var(--green); }
+  .bio-count.is-warn span:last-child { color: var(--amber); font-weight: 600; }
+  .bio-count.is-over span:last-child { color: var(--red); font-weight: 650; }
+
+  .bio-gauge { margin-top: 7px; }
+  .bio-bytes { font-size: .76rem; color: var(--ink-faint); margin: 6px 0 0; font-variant-numeric: tabular-nums; }
+  .bio-bytes.is-over { color: var(--red); font-weight: 650; }
+  .bio-hint { font-size: .78rem; color: var(--ink-faint); margin: 8px 0 0; line-height: 1.55; }
+  .bio-warn-line { font-size: .78rem; color: var(--red); margin: 6px 0 0; line-height: 1.5; font-weight: 600; }
+
+  .bio-hero { background: linear-gradient(135deg, #eef2ff, #ecfeff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 16px 18px; }
+  .bio-hero .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .bio-hero .v { font-size: 2rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.15; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .bio-hero .s { font-size: .82rem; color: var(--ink-soft); line-height: 1.55; }
+
+  table.bio-fit { min-width: 0; }
+  table.bio-fit th, table.bio-fit td { white-space: nowrap; }
+  table.bio-fit tbody tr.is-current td { background: #f5f3ff; }
+  table.bio-fit tbody tr.is-current td:first-child { font-weight: 700; color: var(--brand-dark); }
+  .bio-ok { color: var(--green); font-weight: 650; }
+  .bio-warn { color: var(--amber); font-weight: 650; }
+  .bio-over { color: var(--red); font-weight: 650; }
+  .bio-muted { color: var(--ink-faint); }
+
+  .bio-summary { background: #0b1220; color: #e2e8f0; border-radius: 12px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .76rem; line-height: 1.6; white-space: pre-wrap; overflow-x: auto; margin: 0; }
+
+  table.bio-ref th, table.bio-ref td { white-space: normal; vertical-align: top; text-align: left; }
+  table.bio-ref td:nth-child(2), table.bio-ref td:nth-child(3), table.bio-ref td:nth-child(4) { white-space: nowrap; }
+  .bio-tag { display: inline-block; font-size: .64rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; vertical-align: 1px; margin-left: 4px; }
+  .bio-tag.pub { background: var(--green-soft); color: var(--green); }
+  .bio-tag.rep { background: #f1f5f9; color: var(--ink-faint); }
+  @media (max-width: 560px) {
+    /* The status column already says what is left, so the used count can go on
+       a phone and the table stays inside the viewport. */
+    table.bio-fit th:nth-child(3), table.bio-fit td:nth-child(3) { display: none; }
+    table.bio-fit { font-size: .84rem; }
+    table.bio-fit th, table.bio-fit td { padding: 8px 9px; }
+    table.bio-ref { min-width: 640px; font-size: .8rem; }
+    table.bio-ref th, table.bio-ref td { padding: 8px 9px; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Scripts</a>
+      <a href="rpm-calculator.html">RPM</a>
+      <a href="utm-builder.html">UTM</a>
+      <a href="aspect-ratio.html">Aspect</a>
+      <a href="video-bitrate-calculator.html">Bitrate</a>
+      <a href="youtube-title-checker.html">Titles</a>
+      <a href="engagement-rate-calculator.html">Engagement</a>
+      <a href="caption-length-checker.html">Captions</a>
+      <a href="rate-card-calculator.html">Rate Card</a>
+      <a href="thumbnail-ab-calculator.html">CTR Test</a>
+      <a href="voiceover-cost-calculator.html">Voiceover</a>
+      <a href="bio-length-checker.html">Profile</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Bio &amp; Profile Fields</p>
+    <h1>Social Bio &amp; Profile Field Length Checker</h1>
+    <p>TikTok gives a bio 80 characters. Instagram 150, X 160, Pinterest 500, a LinkedIn About section 2,600 that shows about a tenth of it before “see more”. Write the bio once here and you can see which of the eight profiles accept it, which one is over, and how many characters to cut so all of them do.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell bio-shell">
+      <section class="panel" aria-labelledby="inputs-h">
+        <div class="panel-title">
+          <h2 id="inputs-h">Your profile text</h2>
+          <span class="badge gray">One box · eight platforms</span>
+        </div>
+
+        <div class="field">
+          <span class="label" id="bio-plat-label">Which profile are you writing?</span>
+          <div class="chips bio-plats" role="group" aria-labelledby="bio-plat-label">
+            <button type="button" class="chip is-active" data-plat="instagram" aria-pressed="true">Instagram</button>
+            <button type="button" class="chip" data-plat="tiktok" aria-pressed="false">TikTok</button>
+            <button type="button" class="chip" data-plat="x" aria-pressed="false">X</button>
+            <button type="button" class="chip" data-plat="youtube" aria-pressed="false">YouTube</button>
+            <button type="button" class="chip" data-plat="linkedin" aria-pressed="false">LinkedIn</button>
+            <button type="button" class="chip" data-plat="threads" aria-pressed="false">Threads</button>
+            <button type="button" class="chip" data-plat="bluesky" aria-pressed="false">Bluesky</button>
+            <button type="button" class="chip" data-plat="pinterest" aria-pressed="false">Pinterest</button>
+          </div>
+        </div>
+
+        <label class="bio-sync" for="bio-sync">
+          <input type="checkbox" id="bio-sync" checked>
+          <span>Use the same bio on every platform</span>
+        </label>
+
+        <div class="field">
+          <label for="bio-text">Bio <span class="bio-cap" id="bio-limit">up to 150 characters</span></label>
+          <textarea id="bio-text" rows="5" placeholder="What you do, who you do it for, and one reason to tap the link." autocomplete="off"></textarea>
+          <div class="bio-count" id="bio-count">0 / 150</div>
+          <div class="bio-gauge" id="bio-gauge"><div class="gauge-track"><div class="gauge-fill"></div></div></div>
+          <p class="bio-bytes" id="bio-bytes" hidden></p>
+          <p class="bio-hint" id="bio-rule"></p>
+          <p class="bio-hint" id="bio-visible"></p>
+        </div>
+
+        <div class="field" id="bio-name-field">
+          <label for="bio-name" id="bio-name-label">Display name <span class="bio-cap">30</span></label>
+          <input id="bio-name" type="text" placeholder="Plain text, keyword first" autocomplete="off">
+          <div class="bio-count" id="bio-name-count">0 / 30</div>
+          <div class="bio-gauge" id="bio-name-gauge"><div class="gauge-track"><div class="gauge-fill"></div></div></div>
+          <p class="bio-hint" id="bio-name-hint"></p>
+        </div>
+
+        <div class="field" id="bio-user-field">
+          <label for="bio-user" id="bio-user-label">Username <span class="bio-cap">30</span></label>
+          <input id="bio-user" type="text" placeholder="one.cutstudio" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <div class="bio-count" id="bio-user-count">0 / 30</div>
+          <div class="bio-gauge" id="bio-user-gauge"><div class="gauge-track"><div class="gauge-fill"></div></div></div>
+          <p class="bio-hint" id="bio-user-hint"></p>
+          <p class="bio-warn-line" id="bio-user-notice" hidden></p>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="bio-copy">Copy bio</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="bio-sample">Load a sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="bio-clear">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="fit-h">
+        <div class="panel-title">
+          <h2 id="fit-h">Does it fit everywhere?</h2>
+          <span class="badge gray">Live check</span>
+        </div>
+
+        <div class="bio-hero" aria-live="polite">
+          <div class="k"><span id="bio-hero-k">Tightest profile</span><span class="badge" id="bio-hero-badge" hidden>—</span></div>
+          <div class="v" id="bio-hero-v">—</div>
+          <div class="s" id="bio-hero-sub">Write a bio on the left and this table fills in: which of the eight profiles accept it, and by how much the tightest one is over.</div>
+        </div>
+
+        <div class="table-wrap mt-4">
+          <table class="data bio-fit">
+            <thead>
+              <tr><th scope="col">Profile</th><th scope="col">Limit</th><th scope="col">Used</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody id="bio-fit-body"></tbody>
+          </table>
+        </div>
+
+        <div class="chips mt-4" id="bio-trims" hidden></div>
+        <p class="bio-hint" style="margin-top:10px;">Trim cuts at the last whole word inside the limit and drops trailing punctuation. Undo puts the original back.</p>
+
+        <div style="margin-top:18px;">
+          <div class="panel-title" style="margin-bottom:8px;">
+            <h3 style="font-size:.95rem;margin:0;">Result to paste</h3>
+            <button class="btn btn-ghost btn-sm" type="button" id="bio-copy-2">Copy report</button>
+          </div>
+          <pre class="bio-summary" id="bio-summary">Fill in a bio to get a report.</pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:26px;">
+    <div class="wrap">
+      <h2 class="mt-0">Every profile limit, and who publishes it</h2>
+      <p class="muted small" style="max-width:74ch;">“Published” means the number appears on the platform’s own help page, developer reference, or — for LinkedIn — its Talent Blog. “Reported” means the platform publishes no number at all and the figure is what guides and counters agree on; the field in the app is then the final authority. Everything below was re-read in December 2026.</p>
+
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table class="data bio-ref">
+          <caption>Bio and About limits, name fields, usernames and where each figure comes from.</caption>
+          <thead>
+            <tr><th scope="col">Platform</th><th scope="col">Bio / About</th><th scope="col">Name field</th><th scope="col">Username</th><th scope="col">What the platform publishes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Instagram</td>
+              <td>150 <span class="bio-tag pub">Published</span></td>
+              <td>30 <span class="bio-tag rep">Reported</span></td>
+              <td>30 <span class="bio-tag rep">Reported</span></td>
+              <td>Help Center: “You can write a bio of up to 150 characters.” Up to five links in a separate field. No published length for the name or username.</td>
+            </tr>
+            <tr>
+              <td>TikTok</td>
+              <td>80 <span class="bio-tag pub">Published</span></td>
+              <td>30 <span class="bio-tag pub">Published</span></td>
+              <td>2–24 <span class="bio-tag pub">Published</span></td>
+              <td>Help Center: “Bios cannot exceed 80 characters”; nickname 30, changeable every 7 days; username 2–24, changeable every 30 days. A Creator Academy page says 160 for the bio.</td>
+            </tr>
+            <tr>
+              <td>X</td>
+              <td>160 <span class="bio-tag pub">Published</span></td>
+              <td>50 <span class="bio-tag pub">Published</span></td>
+              <td>5–15 <span class="bio-tag pub">Published</span></td>
+              <td>Help Center: bio maximum 160 characters; the display name can be up to 50 and the username more than 4 and up to 15, letters, numbers and underscores only.</td>
+            </tr>
+            <tr>
+              <td>YouTube</td>
+              <td>1,000 <span class="bio-tag pub">Published</span></td>
+              <td>100 <span class="bio-tag rep">Reported</span></td>
+              <td>3–30 <span class="bio-tag pub">Published</span></td>
+              <td>Data API: channel description 1,000 characters, channel title 30. Help: handle 3–30 characters (Han and Hangul 1–10). Guides report 100 for the channel name.</td>
+            </tr>
+            <tr>
+              <td>LinkedIn</td>
+              <td>2,600 <span class="bio-tag pub">Published</span></td>
+              <td>220 <span class="bio-tag pub">Published</span></td>
+              <td>—</td>
+              <td>Talent Blog: About section “2,600 characters max”, headline “220 characters”. The Help pages describe both fields and print no number.</td>
+            </tr>
+            <tr>
+              <td>Threads</td>
+              <td>150 <span class="bio-tag rep">Reported</span></td>
+              <td>30 <span class="bio-tag rep">Reported</span></td>
+              <td>—</td>
+              <td>Meta publishes no bio length, and no name length. Up to five links in the bio is documented; 150 and 30 are working caps from guides and counters.</td>
+            </tr>
+            <tr>
+              <td>Bluesky</td>
+              <td>256 <span class="bio-tag pub">Published</span></td>
+              <td>64 <span class="bio-tag pub">Published</span></td>
+              <td>—</td>
+              <td>AT Protocol lexicon: profile description 256 graphemes and 2,560 bytes; display name 64 graphemes and 640 bytes. Handles are domains and are checked separately.</td>
+            </tr>
+            <tr>
+              <td>Pinterest</td>
+              <td>500 <span class="bio-tag pub">Published</span></td>
+              <td>65 <span class="bio-tag rep">Reported</span></td>
+              <td>3–30 <span class="bio-tag pub">Published</span></td>
+              <td>Help Center: “Enter your bio (up to 500 characters)”; username 3–30 characters, letters, numbers and underscores. No published name length.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data bio-ref">
+          <caption>Where the text stops being visible, even when it is inside the limit. These are observed cut points, not platform rules.</caption>
+          <thead>
+            <tr><th scope="col">Profile</th><th scope="col">Shows about</th><th scope="col">What happens to the rest</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Instagram bio</td><td>all 150</td><td>The whole bio is on the profile, including line breaks; extra blank lines are squashed.</td></tr>
+            <tr><td>TikTok bio</td><td>all 80</td><td>The whole bio is on the profile and in the feed card.</td></tr>
+            <tr><td>X bio</td><td>all 160</td><td>The whole bio shows; the website field is a separate line.</td></tr>
+            <tr><td>YouTube channel description</td><td>1–2 lines</td><td>The description is folded on the channel page; the rest opens on tap.</td></tr>
+            <tr><td>LinkedIn About</td><td>about 300</td><td>“See more” opens the rest. The headline shows about 60–80 characters in search results.</td></tr>
+            <tr><td>Threads bio</td><td>all of it</td><td>Links sit in their own row, up to five.</td></tr>
+            <tr><td>Bluesky bio</td><td>all of it</td><td>The byte cap can cut a long emoji or non-Latin bio before 256 graphemes.</td></tr>
+            <tr><td>Pinterest About</td><td>about 140</td><td>The profile cuts the bio and keeps the rest behind the profile view.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>A bio is a search result, a promise and a form field</h2>
+
+      <p>One small block of text does three jobs. The name field decides whether you appear when somebody searches your niche, the username decides whether people can find and tag you, and the bio decides whether they follow. Platforms size all three very differently, which is why text that reads comfortably on Pinterest is cut in half on TikTok.</p>
+
+      <p>The tightest published limit here is 80 characters on TikTok. Instagram gives the bio 150, X 160, Pinterest 500, a YouTube channel description 1,000 and a LinkedIn About section 2,600. If the first sentence still makes sense at 80, one line works everywhere and you add a second only where there is room.</p>
+
+      <h3>The numbers look generous until you subtract</h3>
+      <p>Instagram’s 150 does not include the links added in Edit profile — up to five sit in their own field — and X keeps the website separate too, so a raw URL wastes characters. Line breaks count, and so does every emoji: a family emoji is seven code points that look like one glyph. This page counts characters one by one and, on Bluesky, bytes as well. The AT Protocol caps a bio at 256 graphemes and 2,560 bytes, so an emoji-heavy or Korean bio can hit the byte ceiling while the character count still looks comfortable.</p>
+
+      <h3>What “published” and “reported” mean here</h3>
+      <p>Instagram publishes 150 but prints no length for the name or username; guides agree on 30 for both. LinkedIn publishes 220 and 2,600 on its Talent Blog, not in Help. Meta publishes nothing at all for the Threads bio, so 150 is a working cap. Each number in the table is tagged, so you know which ones are the platform’s own words. When a field refuses text this page says fits, the app wins — limits change quietly.</p>
+
+      <h3>A bio that fits everywhere</h3>
+      <p>One line for who you help, one proof line, one call to action, and the link in the field rather than in the text. If the counter says TikTok is over, trim there instead of rewriting — the trim buttons cut at the last whole word and Undo restores the original.</p>
+
+      <div class="callout">
+        <p><strong>The order that works:</strong> niche in the display name → promise inside 80 characters → URL in the link field → handle checked against the character rules → trim to the tightest limit, not the longest.</p>
+      </div>
+
+      <p>One caveat: limits are not reach. A bio that fits says nothing about whether the profile converts, and the visible cut points above are observations rather than published rules, so check the profile on a phone.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What is the TikTok bio character limit?</summary>
+          <p>80 characters. TikTok’s Help Center article on changing your bio says “Bios cannot exceed 80 characters”. A Creator Academy page on personalising your profile says 160, so plan for 80 and both are satisfied. The nickname is separate — 30 characters, changeable once every 7 days — and the username is 2 to 24 characters, changeable once every 30 days.</p>
+        </details>
+        <details>
+          <summary>What is the Instagram bio character limit?</summary>
+          <p>150 characters, stated in Instagram’s Help Center. Links added in Edit profile are not part of that 150: Instagram documents a separate field that holds up to five websites. The name and username fields are reported at 30 characters each, but Instagram publishes no length for either.</p>
+        </details>
+        <details>
+          <summary>How long can an X bio be?</summary>
+          <p>160 characters, per X Help’s profile customisation page. The display name can run to 50 characters and the username to 15, using letters, numbers and underscores only. X publishes no separate counting rule for emoji in the bio, so the 160 is counted character by character here.</p>
+        </details>
+        <details>
+          <summary>Why is my bio cut off when it is under the character limit?</summary>
+          <p>Because the limit and the visible space are different numbers. Pinterest shows roughly 140 characters of a 500-character bio, LinkedIn shows the opening lines of About before “See more”, and YouTube folds the channel description. None of those cut points are published, so treat them as observations and check on the device your audience uses.</p>
+        </details>
+        <details>
+          <summary>Do emoji and line breaks count as characters?</summary>
+          <p>Yes on every platform here. A line break takes one character, and an emoji can take several code points even though it looks like a single glyph: the family emoji is seven. Bluesky adds a second ceiling, because its profile record caps the bio at 256 graphemes and 2,560 bytes — an emoji or Korean bio can hit the byte limit while the character count still looks fine.</p>
+        </details>
+        <details>
+          <summary>Can I use the same bio on every platform?</summary>
+          <p>Yes, if the first line works in 80 characters, the tightest of the eight. Write the promise there, then add a sentence only on the profiles that allow more. The trim buttons on this page cut at the last whole word inside a limit, and Undo restores the original.</p>
+        </details>
+        <details>
+          <summary>What is the LinkedIn headline and About limit?</summary>
+          <p>The headline holds 220 characters and the About section 2,600, both published by LinkedIn’s Talent Blog rather than its Help Center. Around 60 to 80 characters of the headline appear in search results, and about 300 of the About section before “See more”, but those cut points are reported, not published.</p>
+        </details>
+        <details>
+          <summary>Is anything I type sent anywhere?</summary>
+          <p>No. The bio, name and username stay in your browser, the counting runs locally, and closing the tab clears everything. There is no account, no upload and no tracking script on this page.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">From the profile to the post</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>Social Caption Length &amp; Line-Break Checker</h3>
+            <p>The bio gets them to the profile; the caption gets them to act. Check a caption against eight platform limits and see where the feed folds it.</p>
+            <a class="card-link" href="caption-length-checker.html">Check a caption <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Campaign &amp; Affiliate UTM Link Builder</h3>
+            <p>The one link in your bio is the link you will want to measure. Tag it properly before you paste it into the profile.</p>
+            <a class="card-link" href="utm-builder.html">Build a link <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>YouTube Title &amp; Description Length Checker</h3>
+            <p>The channel description here is 1,000 characters; the video description is 5,000. Measure the pixel width and see where a title is cut in search.</p>
+            <a class="card-link" href="youtube-title-checker.html">Check a title <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Engagement Rate Calculator</h3>
+            <p>A short bio that fits everywhere is only half the job. Check whether the posts it sends people to actually land.</p>
+            <a class="card-link" href="engagement-rate-calculator.html">Measure a post <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-dubbing-youtube-shorts-cost.html" target="_blank" rel="noopener">AI dubbing for YouTube Shorts: what it really costs in 2026 ↗</a> — the three kinds of dubbing and what each one does to your reach in other languages.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-retention-stayed-to-watch.html" target="_blank" rel="noopener">YouTube Shorts retention: how to read “Stayed to watch” ↗</a> — why the profile line and first frame decide whether the view counts.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/creator-brand-deal-rates-2026.html" target="_blank" rel="noopener">Creator brand deal rates in 2026 ↗</a> — the figures behind a “work with brands” line in the bio.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-export-settings.html" target="_blank" rel="noopener">YouTube Shorts export settings ↗</a> — the file that has to match the profile you are publishing to.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="video-bitrate-calculator.html">Video File Size &amp; Bitrate Estimator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+          <li><a href="engagement-rate-calculator.html">Engagement Rate Calculator</a></li>
+          <li><a href="caption-length-checker.html">Caption Length Checker</a></li>
+          <li><a href="rate-card-calculator.html">Rate Card &amp; Brand Deal Estimator</a></li>
+          <li><a href="thumbnail-ab-calculator.html">Thumbnail CTR &amp; A/B Test Calculator</a></li>
+          <li><a href="voiceover-cost-calculator.html">Voiceover &amp; Podcast Estimator</a></li>
+          <li><a href="bio-length-checker.html">Bio &amp; Profile Field Checker</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, ByteDance, Instagram, Meta, X, LinkedIn, Pinterest or Bluesky. Limits are published or reported benchmarks and can change without notice.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/bio-length-checker.js?v=1"></script>
+</body>
+</html>

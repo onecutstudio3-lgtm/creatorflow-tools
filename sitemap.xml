@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://onecutstudio3-lgtm.github.io/creatorflow-tools/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -73,8 +73,14 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://onecutstudio3-lgtm.github.io/creatorflow-tools/bio-length-checker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://onecutstudio3-lgtm.github.io/creatorflow-tools/about.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>

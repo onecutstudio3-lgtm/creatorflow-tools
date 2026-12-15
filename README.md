@@ -19,6 +19,7 @@ Free, client-side web tools for short-form video creators, published as a static
 | `rate-card-calculator.html` | Creator rate card & brand deal fee estimator — base fee by platform, follower tier and average views from 2026 benchmark data, add-ons for usage rights, exclusivity, whitelisting, footage and rush, management fee, and a copyable quote. |
 | `thumbnail-ab-calculator.html` | Thumbnail CTR & A/B test significance calculator — CTR and relative lift for two variants, a two-proportion z-test with p-value and 90/95/99 thresholds, the impressions a conclusive test needs, and a sample-size planner with a reference table. |
 | `voiceover-cost-calculator.html` | Voiceover & podcast recording time, cost and file size estimator — words to finished runtime at a chosen speaking speed, booth and editing hours from retake and edit factors, a Low / Suggested / High quote from the GVAA rate guide (Sept 2026) and 2026 podcast and audiobook editing ranges, and exact delivery file sizes per audio format. |
+| `bio-length-checker.html` | Social bio & profile field length checker — one bio counted against the published profile limits on Instagram, TikTok, X, YouTube, LinkedIn, Threads, Bluesky and Pinterest, an over/under table for all eight, display name and username counters with character rules, word-safe trim and one-step undo, and a source table marking every figure as published or reported. |
 
 Supporting pages: `about.html`, `contact.html`, `privacy.html` (AdSense-ready), `terms.html`, `404.html`, `sitemap.xml`, `robots.txt`.
 
