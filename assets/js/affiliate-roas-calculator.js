@@ -52,7 +52,7 @@
 
   function pct(n) {
     if (!isFinite(n)) return '—';
-    return group(n, Math.abs(n) < 1 ? 2 : 1) + '%';
+    return group(n, Math.abs(n) < 1 ? 2 : 1).replace('-', '−') + '%';
   }
 
   function int(n) {
@@ -224,13 +224,13 @@
 
     /* volumes */
     $('roas-sec2-title').textContent = 'Commission at different monthly sales';
-    $('roas-sec2-head').innerHTML = '<th scope="col">Sales / mo</th><th scope="col">Commission</th><th scope="col">Clicks needed</th><th scope="col">Break-even ad budget</th>';
+    $('roas-sec2-head').innerHTML = '<th scope="col">Sales / mo</th><th scope="col">Commission</th><th scope="col">Clicks needed</th>';
     var volumes = [10, 50, 100, 250, 500, 1000];
     var vbody = '';
     volumes.forEach(function (v) {
       var comm = isFinite(exp) ? money(v * exp) : '—';
       var need = (isFinite(cr) && cr > 0) ? int(v / (cr / 100)) : '—';
-      vbody += '<tr><td>' + int(v) + '</td><td class="num">' + comm + '</td><td class="num">' + need + '</td><td class="num">' + comm + '</td></tr>';
+      vbody += '<tr><td>' + int(v) + '</td><td class="num">' + comm + '</td><td class="num">' + need + '</td></tr>';
     });
     $('roas-sec2-body').innerHTML = vbody;
 
@@ -340,9 +340,9 @@
     $('roas-st2-v').textContent = pct(margin);
     $('roas-st2-s').textContent = 'profit before ads ÷ order value';
 
-    $('roas-st3-k').textContent = 'Max cost per sale';
-    $('roas-st3-v').textContent = money(profitBefore > 0 ? profitBefore : NaN);
-    $('roas-st3-s').textContent = 'the most one order can cost in ads';
+    $('roas-st3-k').textContent = 'Cost per order';
+    $('roas-st3-v').textContent = (isFinite(aov) && isFinite(profitBefore)) ? money(aov - profitBefore) : '—';
+    $('roas-st3-s').textContent = 'product, shipping, fees & commission';
 
     $('roas-st4-k').textContent = 'Max cost per click';
     $('roas-st4-v').textContent = moneySmall(beCpc);
