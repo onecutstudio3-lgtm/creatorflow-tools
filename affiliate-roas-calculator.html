@@ -118,7 +118,8 @@
     table.roas-ref { min-width: 0; font-size: .8rem; }
     table.roas-ref th, table.roas-ref td { padding: 8px 8px; }
     .roas-ref-note { display: block; }
-    table.roas-tbl th, table.roas-tbl td { padding: 8px 8px; font-size: .82rem; }
+    table.roas-tbl th { white-space: normal; }
+    table.roas-tbl th, table.roas-tbl td { padding: 8px 6px; font-size: .82rem; }
     .panel-title { flex-wrap: wrap; }
   }
 </style>
@@ -427,13 +428,20 @@
       <p class="roas-ref-note">Source: Triple Whale, “What is a good ROAS?”, data for 1 October 2025 – 30 September 2026 (updated 26 October 2026). Overall brand median 2.22×; channel medians Snapchat 4.06×, Google 3.18×, Amazon 3.04×, Meta 1.88×, TikTok 1.47×.</p>
 
       <h3 style="margin-top:26px;">Break-even ROAS by margin before ad spend</h3>
-      <div class="table-wrap" style="margin-bottom:10px;">
+      <div class="table-wrap" style="margin-bottom:10px;max-width:520px;">
         <table class="data roas-margin">
+          <caption>Break-even ROAS = 1 ÷ margin before ad spend. Find your margin in the left column.</caption>
           <thead>
-            <tr><th scope="col">Margin before ads</th><th scope="col">20%</th><th scope="col">30%</th><th scope="col">40%</th><th scope="col">50%</th><th scope="col">60%</th><th scope="col">70%</th><th scope="col">80%</th></tr>
+            <tr><th scope="col">Margin before ads</th><th scope="col">Break-even ROAS</th><th scope="col">Max ad spend per $100 of sales</th></tr>
           </thead>
           <tbody>
-            <tr><td>Break-even ROAS</td><td>5.00×</td><td>3.33×</td><td>2.50×</td><td>2.00×</td><td>1.67×</td><td>1.43×</td><td>1.25×</td></tr>
+            <tr><td>20%</td><td>5.00×</td><td>$20.00</td></tr>
+            <tr><td>30%</td><td>3.33×</td><td>$30.00</td></tr>
+            <tr><td>40%</td><td>2.50×</td><td>$40.00</td></tr>
+            <tr><td>50%</td><td>2.00×</td><td>$50.00</td></tr>
+            <tr><td>60%</td><td>1.67×</td><td>$60.00</td></tr>
+            <tr><td>70%</td><td>1.43×</td><td>$70.00</td></tr>
+            <tr><td>80%</td><td>1.25×</td><td>$80.00</td></tr>
           </tbody>
         </table>
       </div>
