@@ -113,7 +113,7 @@
       if (isFinite(flat) && flat < 0) errors.push('Flat commission cannot be negative.');
       if (isFinite(flat) && flat >= 0) {
         gross = flat;
-        commDesc = 'flat ' + money(flat) + ' per sale';
+        commDesc = 'flat ' + money(flat) + ' commission';
       }
     }
 
@@ -136,7 +136,7 @@
       $('roas-hero-v').textContent = money(exp);
       $('roas-hero-badge').hidden = false;
       $('roas-hero-badge').textContent = approval < 100 ? group(approval, approval % 1 ? 1 : 0) + '% approval' : 'per approved sale';
-      var sub = commDesc + (commType === 'pct' ? ' = ' + money(gross) : '');
+      var sub = commType === 'pct' ? (commDesc + ' = ' + money(gross)) : (commDesc + ' per sale');
       if (approval < 100) sub += ' · after ' + group(approval, approval % 1 ? 1 : 0) + '% approval = ' + money(exp);
       if (isFinite(epc)) sub += ' · at ' + pct(cr) + ' conversion that is ' + moneySmall(epc) + ' per click';
       $('roas-hero-sub').textContent = sub + '.';
