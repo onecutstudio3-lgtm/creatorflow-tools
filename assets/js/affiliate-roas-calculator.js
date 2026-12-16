@@ -117,6 +117,10 @@
       }
     }
 
+    // Out-of-range entries stay flagged in the notice; blank the results
+    // rather than showing a number built on an impossible rate.
+    if (errors.length) { price = NaN; gross = NaN; approval = NaN; cr = NaN; cpc = NaN; clicks = NaN; goal = NaN; }
+
     var exp = (isFinite(gross) && isFinite(approval)) ? gross * approval / 100 : NaN;
     var epc = (isFinite(exp) && isFinite(cr)) ? exp * cr / 100 : NaN; // = break-even CPC
     var beRoas = (isFinite(exp) && exp > 0 && isFinite(price) && price > 0) ? price / exp : NaN;
@@ -132,7 +136,7 @@
       $('roas-hero-v').textContent = money(exp);
       $('roas-hero-badge').hidden = false;
       $('roas-hero-badge').textContent = approval < 100 ? group(approval, approval % 1 ? 1 : 0) + '% approval' : 'per approved sale';
-      var sub = commDesc + ' = ' + money(gross);
+      var sub = commDesc + (commType === 'pct' ? ' = ' + money(gross) : '');
       if (approval < 100) sub += ' · after ' + group(approval, approval % 1 ? 1 : 0) + '% approval = ' + money(exp);
       if (isFinite(epc)) sub += ' · at ' + pct(cr) + ' conversion that is ' + moneySmall(epc) + ' per click';
       $('roas-hero-sub').textContent = sub + '.';
@@ -236,7 +240,7 @@
 
     /* summary */
     lastSummary = summaryAffiliate({
-      price: price, gross: gross, commDesc: commDesc, approval: approval, exp: exp, epc: epc, cr: cr,
+      price: price, gross: gross, commDesc: commDesc, commType: commType, approval: approval, exp: exp, epc: epc, cr: cr,
       beRoas: beRoas, beCr: beCr, salesGoal: salesGoal, clicksGoal: clicksGoal, goal: goal,
       hasScenario: hasScenario, clicks: clicks, cpc: cpc, sales: sales, commissionTotal: commissionTotal,
       adSpend: adSpend, netProfit: netProfit, roi: roi, roasSale: roasSale, roasComm: roasComm
@@ -252,7 +256,7 @@
   function summaryAffiliate(d) {
     var lines = ['Affiliate commission & break-even ROAS'];
     if (isFinite(d.exp)) {
-      var l1 = 'Offer: ' + (isFinite(d.price) ? money(d.price) + ' sale' : '—') + ' · ' + d.commDesc + ' = ' + money(d.gross);
+      var l1 = 'Offer: ' + (isFinite(d.price) ? money(d.price) + ' sale' : '—') + ' · ' + d.commDesc + (d.commType === 'pct' ? ' = ' + money(d.gross) : '');
       if (isFinite(d.approval) && d.approval < 100) l1 += ' · ' + group(d.approval, d.approval % 1 ? 1 : 0) + '% approval = ' + money(d.exp);
       lines.push(l1 + ' per approved sale');
       lines.push('EPC / break-even CPC: ' + moneySmall(d.epc) + (isFinite(d.beCr) ? ' · break-even CR ' + pct(d.beCr) : ''));
@@ -296,6 +300,8 @@
     if (isFinite(comm) && comm > 100) errors.push('Partner commission must be between 0 and 100%.');
     if (isFinite(feePct) && feePct > 100) errors.push('Payment fee % must be between 0 and 100%.');
     if (isFinite(target) && target > 100) errors.push('Target margin must be between 0 and 100%.');
+
+    if (errors.length) { aov = NaN; }
 
     var cogsV = isFinite(cogs) ? cogs : 0;
     var shipV = isFinite(ship) ? ship : 0;
