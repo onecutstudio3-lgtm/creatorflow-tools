@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliate Commission &amp; Break-Even ROAS Calculator — CreatorFlow Tools</title>
+<meta name="description" content="Find the commission per sale, earnings per click and break-even CPC of an affiliate offer — or the break-even ROAS and max CPA for your own product. Free.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/affiliate-roas-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Affiliate Commission &amp; Break-Even ROAS Calculator — CreatorFlow Tools">
+<meta property="og:description" content="A 30% commission on a $97 sale is $29.10 — or $26.19 after approval. Get commission per sale, earnings per click, break-even CPC and break-even ROAS for your own product.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/affiliate-roas-calculator.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Affiliate Commission & Break-Even ROAS Calculator",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/affiliate-roas-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Turn a sale price, commission rate, approval rate and conversion rate into commission per sale, earnings per click, break-even CPC and break-even ROAS — or work out the break-even ROAS, max cost per sale and target ROAS for your own product after product cost, shipping, payment fees and partner commission."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is break-even ROAS and how do you calculate it?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Break-even ROAS is 1 ÷ your margin before ad spend, where margin is what is left of the order value after product cost, shipping, payment fees and any partner commission. If $36.82 of a $65 order is left before ads (56.6%), break-even ROAS is 65 ÷ 36.82 = 1.77×. Below that figure you lose money on every sale; above it you keep the difference." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good ROAS in 2026?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on your margin, not on an industry average. For context, brands on Triple Whale had a median ROAS of 2.22 for the 12 months to September 2026 — Google Ads 3.18, Amazon 3.04, Meta 1.88 and TikTok 1.47. A 2.2× is profitable on a 70% margin and a loss on a 20% margin, so compare your ROAS with your own break-even number first." }
+    },
+    {
+      "@type": "Question",
+      "name": "What ROAS do I need as an affiliate paid 30%?",
+      "acceptedAnswer": { "@type": "Answer", "text": "3.33× on the sale value, which is 1 ÷ 0.30. If a $97 product pays 30%, commission is $29.10 and you can spend at most $29.10 of ad money per sale. With a 90% approval rate that falls to $26.19 and the requirement rises to 3.70×. Some affiliate dashboards call the commission itself the revenue — then the break-even line is a ROAS of 1.00 on commission." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is earnings per click (EPC) and what is a break-even CPC?",
+      "acceptedAnswer": { "@type": "Answer", "text": "EPC is the average commission one click earns: commission per sale × conversion rate. A $26.19 commission converting at 2% returns $0.524 per click. That is also the highest cost per click that breaks even; the most you can bid for profit is lower." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate affiliate commission on a sale?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Multiply the sale price by the commission rate, or take the flat bounty. A 30% rate on $97 is $29.10. Then allow for the share of orders that are cancelled, returned or reversed by the network — the approval rate — to get the commission you can actually count on. Some programs also cap commission per product or per category." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should break-even ROAS include shipping and payment fees?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Those costs come out of the same order value before any ad money is spent. Card processing in the US is commonly 2.9% + $0.30 per successful domestic payment (Stripe, December 2026), and the 30-cent part hurts small orders more: on a $10 order it is 5.9% of the sale on its own." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do returns change the numbers?",
+      "acceptedAnswer": { "@type": "Answer", "text": "NRF and Happy Returns estimate 19.3% of online sales were returned in 2025. Networks typically reverse or never pay commission on returned orders, and the merchant carries the shipping both ways. Putting a realistic approval rate into the affiliate side lowers commission per sale, EPC and break-even CPC together." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The price, rates and traffic numbers stay in your browser, the arithmetic runs on the page and closing the tab clears everything. There is no account, no upload and no tracking script." }
+    }
+  ]
+}
+</script>
+<style>
+  /* Page-local styles for the affiliate commission & ROAS calculator */
+  .roas-shell { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); }
+  @media (max-width: 900px) { .roas-shell { grid-template-columns: minmax(0, 1fr); } }
+  .roas-shell > * { min-width: 0; }
+  [hidden] { display: none !important; }
+
+  .roas-mode { display: inline-flex; padding: 3px; gap: 3px; background: #f1f5f9; border: 1px solid var(--line); border-radius: 999px; flex-wrap: wrap; }
+  .roas-mode .chip { border: 1px solid transparent; background: transparent; padding: 5px 12px; }
+  .roas-mode .chip.is-active { background: #fff; border-color: var(--line-strong); color: var(--brand-dark); box-shadow: 0 1px 2px rgba(15, 23, 42, .06); }
+  .roas-hint { font-size: .78rem; color: var(--ink-faint); margin: 8px 0 0; line-height: 1.5; }
+  .roas-sub { font-size: .78rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); margin: 20px 0 8px; }
+
+  .roas-hero { background: linear-gradient(135deg, #eef2ff, #ecfeff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; }
+  .roas-hero .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .roas-hero .v { font-size: 2.5rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .roas-hero .s { font-size: .82rem; color: var(--ink-soft); line-height: 1.5; }
+
+  table.roas-tbl { min-width: 0; width: 100%; }
+  table.roas-tbl th, table.roas-tbl td { white-space: nowrap; padding: 8px 11px; }
+  table.roas-tbl td:first-child { white-space: normal; }
+  table.roas-tbl tbody tr.is-current td { background: #f5f3ff; }
+  table.roas-tbl tbody tr.is-current td:first-child { font-weight: 700; color: var(--brand-dark); }
+  .roas-pos { color: var(--green); font-weight: 650; }
+  .roas-neg { color: var(--red); font-weight: 650; }
+
+  .roas-target { font-size: .82rem; font-weight: 600; color: var(--brand-dark); background: var(--brand-soft); border: 1px solid #ddd6fe; border-radius: 10px; padding: 9px 12px; margin: 12px 0 0; }
+
+  .roas-summary { background: #0b1220; color: #e2e8f0; border-radius: 12px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .76rem; line-height: 1.6; white-space: pre-wrap; overflow-x: auto; margin: 0; }
+
+  table.roas-ref th, table.roas-ref td { white-space: normal; vertical-align: top; text-align: left; }
+  table.roas-ref td:nth-child(2), table.roas-ref td:nth-child(3) { white-space: nowrap; }
+  table.roas-ref td:first-child { font-weight: 600; }
+  .roas-ref-note { display: none; font-size: .78rem; color: var(--ink-faint); margin: 10px 0 0; line-height: 1.55; }
+  table.roas-margin { min-width: 0; width: 100%; }
+  table.roas-margin td, table.roas-margin th { white-space: nowrap; }
+  @media (max-width: 560px) {
+    /* Drop the "where it comes from" column on a phone and print the sources
+       underneath, so the reference tables stay inside the viewport. */
+    table.roas-ref th:nth-child(3), table.roas-ref td:nth-child(3) { display: none; }
+    table.roas-ref { min-width: 0; font-size: .8rem; }
+    table.roas-ref th, table.roas-ref td { padding: 8px 8px; }
+    .roas-ref-note { display: block; }
+    table.roas-tbl th, table.roas-tbl td { padding: 8px 8px; font-size: .82rem; }
+    .panel-title { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Scripts</a>
+      <a href="rpm-calculator.html">RPM</a>
+      <a href="utm-builder.html">UTM</a>
+      <a href="aspect-ratio.html">Aspect</a>
+      <a href="video-bitrate-calculator.html">Bitrate</a>
+      <a href="youtube-title-checker.html">Titles</a>
+      <a href="engagement-rate-calculator.html">Engagement</a>
+      <a href="caption-length-checker.html">Captions</a>
+      <a href="rate-card-calculator.html">Rate Card</a>
+      <a href="thumbnail-ab-calculator.html">CTR Test</a>
+      <a href="voiceover-cost-calculator.html">Voiceover</a>
+      <a href="bio-length-checker.html">Profile</a>
+      <a href="affiliate-roas-calculator.html">ROAS</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Affiliate &amp; ROAS</p>
+    <h1>Affiliate Commission &amp; Break-Even ROAS Calculator</h1>
+    <p>A 30% commission on a $97 sale looks like $29.10. After a 90% approval rate it is $26.19, and at a 2% conversion rate that is 52 cents a click — the most you can pay for traffic and still break even. Enter the offer to see commission per sale, earnings per click and break-even ROAS; switch to the seller side and it works out the ROAS your own product needs.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell roas-shell">
+      <section class="panel" aria-labelledby="inputs-h">
+        <div class="panel-title">
+          <h2 id="inputs-h">Your numbers</h2>
+          <span class="badge gray" id="roas-backend">Affiliate side</span>
+        </div>
+
+        <div class="field">
+          <span class="label" id="roas-mode-label">Which side of the deal are you on?</span>
+          <div class="roas-mode" role="group" aria-labelledby="roas-mode-label">
+            <button type="button" class="chip is-active" data-roas-mode="affiliate" aria-pressed="true">I earn the commission</button>
+            <button type="button" class="chip" data-roas-mode="merchant" aria-pressed="false">I sell my own product</button>
+          </div>
+          <p class="roas-hint" id="roas-mode-hint">You promote someone else’s product and earn a commission on each approved sale. Everything stays in your browser.</p>
+        </div>
+
+        <!-- Affiliate side -->
+        <div id="af-fields">
+          <div class="field">
+            <label for="af-price">Sale price / average order value ($)</label>
+            <input id="af-price" type="text" inputmode="decimal" placeholder="97" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <span class="label" id="af-comm-label">How is the commission paid?</span>
+            <div class="chips" role="group" aria-labelledby="af-comm-label">
+              <button type="button" class="chip is-active" data-comm-type="pct" aria-pressed="true">% of the sale</button>
+              <button type="button" class="chip" data-comm-type="flat" aria-pressed="false">Flat $ per sale</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field" id="af-field-rate">
+              <label for="af-rate">Commission rate (%)</label>
+              <input id="af-rate" type="text" inputmode="decimal" placeholder="30" autocomplete="off">
+            </div>
+            <div class="field" id="af-field-flat" hidden>
+              <label for="af-flat">Flat commission ($ per sale)</label>
+              <input id="af-flat" type="text" inputmode="decimal" placeholder="25" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="af-approval">Approval / confirmed rate (%)</label>
+              <input id="af-approval" type="text" inputmode="decimal" placeholder="100" autocomplete="off">
+            </div>
+          </div>
+          <p class="roas-hint" style="margin:-10px 0 16px;">Share of referred orders that stick after refunds, cancellations and network reversals. Blank counts as 100%.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="af-cr">Conversion rate (%)</label>
+              <input id="af-cr" type="text" inputmode="decimal" placeholder="2" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="af-cpc">Cost per click ($)</label>
+              <input id="af-cpc" type="text" inputmode="decimal" placeholder="0.45" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="af-clicks">Clicks per month</label>
+              <input id="af-clicks" type="text" inputmode="numeric" placeholder="10,000" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="af-goal">Monthly income goal ($)</label>
+              <input id="af-goal" type="text" inputmode="numeric" placeholder="1,000" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <!-- Seller side -->
+        <div id="mr-fields" hidden>
+          <div class="field">
+            <label for="mr-aov">Average order value ($)</label>
+            <input id="mr-aov" type="text" inputmode="decimal" placeholder="65" autocomplete="off">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="mr-cogs">Product cost per order ($)</label>
+              <input id="mr-cogs" type="text" inputmode="decimal" placeholder="20" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="mr-ship">Shipping &amp; fulfillment ($)</label>
+              <input id="mr-ship" type="text" inputmode="decimal" placeholder="6" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="mr-fee-pct">Payment fee (%)</label>
+              <input id="mr-fee-pct" type="text" inputmode="decimal" value="2.9" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="mr-fee-fixed">+ fixed fee per order ($)</label>
+              <input id="mr-fee-fixed" type="text" inputmode="decimal" value="0.30" autocomplete="off">
+            </div>
+          </div>
+          <p class="roas-hint" style="margin:-10px 0 16px;">US domestic card processing is commonly 2.9% + $0.30 per successful payment (Stripe, December 2026). Change it to your processor’s rate.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="mr-comm">Partner / affiliate commission (%)</label>
+              <input id="mr-comm" type="text" inputmode="decimal" placeholder="0" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="mr-cr">Conversion rate (%)</label>
+              <input id="mr-cr" type="text" inputmode="decimal" placeholder="2.5" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="mr-spend">Ad spend per month ($)</label>
+              <input id="mr-spend" type="text" inputmode="numeric" placeholder="3,000" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="mr-roas">ROAS you’re getting (×)</label>
+              <input id="mr-roas" type="text" inputmode="decimal" placeholder="3" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mr-target">Profit margin you want to keep after ads (% of revenue)</label>
+            <input id="mr-target" type="text" inputmode="decimal" placeholder="15" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="roas-copy">Copy summary</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="roas-sample">Load a sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="roas-clear">Clear</button>
+        </div>
+        <div class="notice error mt-4" id="roas-invalid" hidden></div>
+      </section>
+
+      <section class="panel" aria-labelledby="results-h">
+        <div class="panel-title">
+          <h2 id="results-h">What the numbers say</h2>
+          <span class="badge gray">Live</span>
+        </div>
+
+        <div class="roas-hero" aria-live="polite">
+          <div class="k"><span id="roas-hero-k">Commission per sale</span><span class="badge gray" id="roas-hero-badge" hidden>—</span></div>
+          <div class="v" id="roas-hero-v">—</div>
+          <div class="s" id="roas-hero-sub">Enter a sale price and a commission rate (or a flat fee per sale) to see what one sale pays.</div>
+        </div>
+
+        <div class="stat-grid" style="margin-top:14px;">
+          <div class="stat">
+            <div class="k" id="roas-st1-k">Earnings per click</div>
+            <div class="v" id="roas-st1-v">—</div>
+            <div class="s" id="roas-st1-s">commission × conversion rate</div>
+          </div>
+          <div class="stat accent">
+            <div class="k" id="roas-st2-k">Cost per sale</div>
+            <div class="v" id="roas-st2-v">—</div>
+            <div class="s" id="roas-st2-s">cost per click ÷ conversion rate</div>
+          </div>
+          <div class="stat">
+            <div class="k" id="roas-st3-k">Break-even ROAS</div>
+            <div class="v" id="roas-st3-v">—</div>
+            <div class="s" id="roas-st3-s">order value ÷ commission</div>
+          </div>
+          <div class="stat">
+            <div class="k" id="roas-st4-k">Sales for goal</div>
+            <div class="v" id="roas-st4-v">—</div>
+            <div class="s" id="roas-st4-s">monthly income ÷ commission</div>
+          </div>
+        </div>
+
+        <p class="roas-target" id="roas-target" hidden></p>
+        <div class="notice info mt-4" id="roas-verdict" hidden></div>
+
+        <h3 class="roas-sub" id="roas-sec1-title">At your clicks and cost per click</h3>
+        <div class="table-wrap">
+          <table class="data roas-tbl">
+            <thead><tr><th scope="col">Line</th><th scope="col" id="roas-sec1-col">Per month</th></tr></thead>
+            <tbody id="roas-sec1-body"></tbody>
+          </table>
+        </div>
+
+        <h3 class="roas-sub" id="roas-sec2-title">Commission at different monthly sales</h3>
+        <div class="table-wrap">
+          <table class="data roas-tbl">
+            <thead><tr id="roas-sec2-head"></tr></thead>
+            <tbody id="roas-sec2-body"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div class="panel-title" style="margin-bottom:8px;">
+            <h3 style="font-size:.95rem;margin:0;">Result to paste</h3>
+            <button class="btn btn-ghost btn-sm" type="button" id="roas-copy-2">Copy report</button>
+          </div>
+          <pre class="roas-summary" id="roas-summary">Fill in the offer to get a report.</pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:26px;">
+    <div class="wrap">
+      <h2 class="mt-0">The numbers behind the calculator (checked December 2026)</h2>
+      <p class="muted small" style="max-width:74ch;">Commission rates, ROAS medians and conversion rates are published benchmarks, not rules about your business. They are here so the boxes above have a sensible starting point; your own payout reports and order data override every one of them.</p>
+
+      <h3 style="margin-top:26px;">Affiliate commission benchmarks, 2026</h3>
+      <div class="table-wrap" style="margin-bottom:10px;">
+        <table class="data roas-ref">
+          <caption>Median commission by industry segment. Programs that pay a flat bounty are excluded from the rate medians.</caption>
+          <thead>
+            <tr><th scope="col">Program type</th><th scope="col">2026 median</th><th scope="col">Typical payout structure</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Information products &amp; coaching</td><td>30%</td><td>Lifetime recurring</td></tr>
+            <tr><td>Courses &amp; education</td><td>25%</td><td>One-time at sale</td></tr>
+            <tr><td>B2B SaaS</td><td>20%</td><td>Recurring, 12 months</td></tr>
+            <tr><td>B2C SaaS</td><td>15%</td><td>Recurring, 6 months</td></tr>
+            <tr><td>Marketplaces &amp; fintech</td><td>10%</td><td>Tiered by volume</td></tr>
+            <tr><td>E-commerce &amp; physical goods</td><td>8%</td><td>One-time at sale</td></tr>
+            <tr><td>SaaS vendor pages (252 vendors)</td><td>30% recurring median</td><td>28.2% mean; $100 median flat bounty</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="roas-ref-note">Sources: TrackRev affiliate program benchmark dataset, Q2 2026 (cross-source median of Impact, PartnerStack and Awin reports; 412 information-product programmes and 130 e-commerce programmes sampled — <span>trackrev.io</span>). Scoutner SaaS Partner Program Benchmarks 2026, 252 vendor pages read 30 September – 5 October 2026.</p>
+
+      <div class="table-wrap" style="margin:18px 0 10px;">
+        <table class="data roas-ref">
+          <caption>Amazon.com Associates standard commission rates by category — read 16 December 2026.</caption>
+          <thead>
+            <tr><th scope="col">Product category</th><th scope="col">Standard rate</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Luxury Beauty, Luxury Stores Beauty, Amazon Explore</td><td>10%</td></tr>
+            <tr><td>Digital &amp; physical music, Handmade, Digital Videos</td><td>5%</td></tr>
+            <tr><td>Physical books, Kitchen, Automotive</td><td>4.5%</td></tr>
+            <tr><td>Amazon devices (Fire, Kindle, Echo, Ring, Fire TV), apparel, watches, jewelry, luggage, shoes, handbags</td><td>4%</td></tr>
+            <tr><td>Toys, furniture, home, home improvement, lawn &amp; garden, pets, beauty, headphones, sports, outdoors, tools, baby</td><td>3%</td></tr>
+            <tr><td>PC, PC components, DVD &amp; Blu-ray</td><td>2.5%</td></tr>
+            <tr><td>Televisions, digital video games</td><td>2%</td></tr>
+            <tr><td>Grocery, Amazon Fresh, physical video games &amp; consoles, Health &amp; Personal Care</td><td>1%</td></tr>
+            <tr><td>Gift cards, alcohol, wireless plans, restaurant delivery, several services</td><td>0%</td></tr>
+            <tr><td>All other categories</td><td>4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="roas-ref-note">Source: Amazon.com Associates Program Standard Commission Income Statement, table 1, read 16 December 2026. Fine art is capped at $200 per product; account-specific terms can differ — the Associates dashboard is the final word.</p>
+
+      <h3 style="margin-top:26px;">ROAS benchmarks by industry — Google Ads vs Meta vs TikTok</h3>
+      <div class="table-wrap" style="margin-bottom:10px;">
+        <table class="data roas-ref">
+          <caption>Median ROAS for brands on Triple Whale, 1 October 2025 – 30 September 2026. Context, not a target — your margin sets that.</caption>
+          <thead>
+            <tr><th scope="col">Industry</th><th scope="col">Google Ads</th><th scope="col">Meta Ads</th><th scope="col">TikTok Ads</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Apparel and accessories</td><td>3.88×</td><td>2.26×</td><td>2.75×</td></tr>
+            <tr><td>Health and beauty</td><td>2.76×</td><td>1.54×</td><td>0.38×</td></tr>
+            <tr><td>Home and garden</td><td>3.37×</td><td>2.28×</td><td>2.00×</td></tr>
+            <tr><td>Food and beverage</td><td>3.08×</td><td>1.61×</td><td>0.22×</td></tr>
+            <tr><td>Sports and outdoors</td><td>4.24×</td><td>2.37×</td><td>1.46×</td></tr>
+            <tr><td>Health and wellness</td><td>2.03×</td><td>1.44×</td><td>0.34×</td></tr>
+            <tr><td>Consumer electronics</td><td>2.86×</td><td>1.97×</td><td>1.96×</td></tr>
+            <tr><td>Toys, art and collectibles</td><td>3.18×</td><td>1.98×</td><td>1.60×</td></tr>
+            <tr><td>Automotive</td><td>3.98×</td><td>2.75×</td><td>1.66×</td></tr>
+            <tr><td>Baby</td><td>3.55×</td><td>2.27×</td><td>2.01×</td></tr>
+            <tr><td>Lifestyle and boutique</td><td>3.07×</td><td>2.06×</td><td>2.05×</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="roas-ref-note">Source: Triple Whale, “What is a good ROAS?”, data for 1 October 2025 – 30 September 2026 (updated 26 October 2026). Overall brand median 2.22×; channel medians Snapchat 4.06×, Google 3.18×, Amazon 3.04×, Meta 1.88×, TikTok 1.47×.</p>
+
+      <h3 style="margin-top:26px;">Break-even ROAS by margin before ad spend</h3>
+      <div class="table-wrap" style="margin-bottom:10px;">
+        <table class="data roas-margin">
+          <thead>
+            <tr><th scope="col">Margin before ads</th><th scope="col">20%</th><th scope="col">30%</th><th scope="col">40%</th><th scope="col">50%</th><th scope="col">60%</th><th scope="col">70%</th><th scope="col">80%</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Break-even ROAS</td><td>5.00×</td><td>3.33×</td><td>2.50×</td><td>2.00×</td><td>1.67×</td><td>1.43×</td><td>1.25×</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:26px;">Costs and conversion rates to start from</h3>
+      <div class="table-wrap" style="margin-bottom:10px;">
+        <table class="data roas-ref">
+          <caption>Defaults when you have no data of your own yet. All figures re-read in December 2026.</caption>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col">2026 figure</th><th scope="col">Where it comes from</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>US card processing</td><td>2.9% + $0.30</td><td>Stripe pricing, per successful domestic card payment; international cards +1.5%, currency conversion +1%</td></tr>
+            <tr><td>Online returns</td><td>19.3% of online sales (2025)</td><td>NRF / Happy Returns Retail Returns Landscape; all retail 15.8%</td></tr>
+            <tr><td>Returns by category</td><td>Fashion 19.1%, DIY 9.4%, electronics 9.0%, grocery 6.7%, care 5.6%, furniture 5.2%</td><td>ECDB ecommerce return rate benchmarks, September 2026</td></tr>
+            <tr><td>Ecommerce conversion rate</td><td>1.4% median · 1.83% cross-industry</td><td>Littledata (458 Shopify stores, November 2026) · IRP Commerce (October 2026)</td></tr>
+            <tr><td>Conversion by category</td><td>Beauty 2.8%, supplements 2.8%, food 2.1%, fashion 1.1%, home 1.0%, jewelry 0.9%</td><td>Littledata Shopify medians, November 2026</td></tr>
+            <tr><td>ROAS formulas</td><td>Break-even = 1 ÷ margin; target = 1 ÷ (margin − margin kept)</td><td>SolidLabs, November 2026; Google Ads Help defines target ROAS as conversion value per dollar of spend</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="roas-ref-note">Sources: stripe.com/pricing (checked December 2026); NRF &amp; Happy Returns 2025 Retail Returns Landscape; ECDB returns by category (4 September 2026); Littledata Shopify benchmark (458 stores, 90 days to 28 November 2026); IRP Commerce October 2026; SolidLabs “What is a good ROAS?” (17 November 2026); support.google.com/google-ads/answer/6268637.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>Break-even ROAS comes from your margin, not your ad dashboard</h2>
+
+      <p>ROAS is revenue divided by ad spend. A 3× ROAS means every dollar of advertising returned three dollars of sales — before the product, the shipping and the card fee are paid. Break-even ROAS is the smallest return that covers those costs: 1 ÷ margin before ad spend. A store that keeps 50 cents of every dollar before ads must make $2 for every $1 it spends, so its break-even ROAS is 2.00×.</p>
+
+      <p>Adding a profit target raises it. Target ROAS = 1 ÷ (margin before ads − margin kept after ads). On a $65 order with $20 of product, $6 of shipping and 2.9% + $0.30 in card fees, $36.82 is left — 56.6% of the order. Break-even is 1.77×; keeping 15% of revenue after ads takes 2.40×. Nothing in the ad account changes those numbers, which is why two stores with the same ROAS can sit on opposite sides of profit.</p>
+
+      <p>On the affiliate side the commission is the revenue. Commission per sale is the price times the rate, or a flat bounty, reduced by the approval rate the network actually pays. 2026 benchmarks put e-commerce near 8%, courses at 25% and SaaS at 20–30%; Amazon Associates pays 0–10% by category. At 30% the sale value has to reach 3.33× ad spend before the commission covers the ads. Earnings per click is commission per sale × conversion rate, and that is your break-even CPC: $26.19 × 2% = $0.52. Bid more and every click loses money, however generous the rate looks.</p>
+
+      <p>Returns erase commission too. NRF and Happy Returns put online returns at 19.3% of sales in 2025. At that rate a 30% commission behaves like 24%, so put your real approval rate in rather than 100%.</p>
+
+      <p>One warning: benchmarks are context, not goals. Triple Whale’s median ROAS across brands for the year to September 2026 was 2.22×. A 2.2× on a 70% margin is healthy; a 4× on a 20% margin is not.</p>
+
+      <div class="callout">
+        <p><strong>The order that works:</strong> work out profit per order before ads → divide the order value by it for break-even ROAS → subtract the margin you want to keep for the target ROAS → cap your bid at profit per order × conversion rate → check the commission you actually receive, after approval, not the headline rate.</p>
+      </div>
+
+      <p>Every figure here is planning arithmetic from published ranges, not a promise of profit. Your card processor, your returns and your network’s terms are the ones that count.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What is break-even ROAS and how do you calculate it?</summary>
+          <p>Break-even ROAS is 1 ÷ your margin before ad spend, where margin is what is left of the order value after product cost, shipping, payment fees and any partner commission. If $36.82 of a $65 order is left before ads (56.6%), break-even ROAS is 65 ÷ 36.82 = 1.77×. Below that figure you lose money on every sale; above it you keep the difference.</p>
+        </details>
+        <details>
+          <summary>What is a good ROAS in 2026?</summary>
+          <p>It depends on your margin, not on an industry average. For context, brands on Triple Whale had a median ROAS of 2.22 for the 12 months to September 2026 — Google Ads 3.18, Amazon 3.04, Meta 1.88 and TikTok 1.47. A 2.2× is profitable on a 70% margin and a loss on a 20% margin, so compare your ROAS with your own break-even number first.</p>
+        </details>
+        <details>
+          <summary>What ROAS do I need as an affiliate paid 30%?</summary>
+          <p>3.33× on the sale value, which is 1 ÷ 0.30. If a $97 product pays 30%, commission is $29.10 and you can spend at most $29.10 of ad money per sale. With a 90% approval rate that falls to $26.19 and the requirement rises to 3.70×. Some affiliate dashboards call the commission itself the revenue — then the break-even line is a ROAS of 1.00× on commission.</p>
+        </details>
+        <details>
+          <summary>What is earnings per click (EPC) and what is a break-even CPC?</summary>
+          <p>EPC is the average commission one click earns: commission per sale × conversion rate. A $26.19 commission converting at 2% returns $0.524 per click. That is also the highest cost per click that breaks even; the most you can bid for profit is lower.</p>
+        </details>
+        <details>
+          <summary>How do I calculate affiliate commission on a sale?</summary>
+          <p>Multiply the sale price by the commission rate, or take the flat bounty. A 30% rate on $97 is $29.10. Then allow for the share of orders that are cancelled, returned or reversed by the network — the approval rate — to get the commission you can actually count on. Some programs also cap commission per product or per category.</p>
+        </details>
+        <details>
+          <summary>Should break-even ROAS include shipping and payment fees?</summary>
+          <p>Yes. Those costs come out of the same order value before any ad money is spent. Card processing in the US is commonly 2.9% + $0.30 per successful domestic payment (Stripe, December 2026), and the 30-cent part hurts small orders more: on a $10 order it is 5.9% of the sale on its own.</p>
+        </details>
+        <details>
+          <summary>How do returns change the numbers?</summary>
+          <p>NRF and Happy Returns estimate 19.3% of online sales were returned in 2025. Networks typically reverse or never pay commission on returned orders, and the merchant carries the shipping both ways. Putting a realistic approval rate into the affiliate side lowers commission per sale, EPC and break-even CPC together.</p>
+        </details>
+        <details>
+          <summary>Is my data sent anywhere?</summary>
+          <p>No. The price, rates and traffic numbers stay in your browser, the arithmetic runs on the page and closing the tab clears everything. There is no account, no upload and no tracking script.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">From the link to the ledger</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>Campaign &amp; Affiliate UTM Link Builder</h3>
+            <p>Tag the link before you run traffic to it, so the clicks, sales and commission in your report can be traced back to one campaign.</p>
+            <a class="card-link" href="utm-builder.html">Build a link <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Creator Rate Card &amp; Brand Deal Fee Estimator</h3>
+            <p>Pricing a sponsored post rather than a commission? Get a quote from 2026 brand-deal benchmarks, add usage rights and exclusivity, and copy it.</p>
+            <a class="card-link" href="rate-card-calculator.html">Price a deal <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>YouTube / TikTok / Reels RPM &amp; Revenue Estimator</h3>
+            <p>Ad revenue is the other income a creator mixes with affiliate commission. Turn monthly views and an RPM into a day, month and year figure.</p>
+            <a class="card-link" href="rpm-calculator.html">Estimate revenue <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Engagement Rate Calculator</h3>
+            <p>Cheap clicks are only cheap if the audience acts. Check engagement by followers and reach before you scale the spend.</p>
+            <a class="card-link" href="engagement-rate-calculator.html">Measure a post <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/creator-brand-deal-rates-2026.html" target="_blank" rel="noopener">Creator brand deal rates in 2026 ↗</a> — what brands actually paid per collaboration, and what that means for a commission offer.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-music-copyright-creator-pool.html" target="_blank" rel="noopener">YouTube Shorts music copyright in 2026 ↗</a> — how the Creator Pool splits ad money before anyone is paid.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-10m-view-rule-2027.html" target="_blank" rel="noopener">YouTube Shorts monetization: the 10M-view rule ↗</a> — the view threshold that decides who gets paid from February 2027.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-dubbing-youtube-shorts-cost.html" target="_blank" rel="noopener">AI dubbing for YouTube Shorts: what it really costs in 2026 ↗</a> — the three kinds of dubbing and what each one costs.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="video-bitrate-calculator.html">Video File Size &amp; Bitrate Estimator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+          <li><a href="engagement-rate-calculator.html">Engagement Rate Calculator</a></li>
+          <li><a href="caption-length-checker.html">Caption Length Checker</a></li>
+          <li><a href="rate-card-calculator.html">Rate Card &amp; Brand Deal Estimator</a></li>
+          <li><a href="thumbnail-ab-calculator.html">Thumbnail CTR &amp; A/B Test Calculator</a></li>
+          <li><a href="voiceover-cost-calculator.html">Voiceover &amp; Podcast Estimator</a></li>
+          <li><a href="bio-length-checker.html">Bio &amp; Profile Field Checker</a></li>
+          <li><a href="affiliate-roas-calculator.html">Affiliate Commission &amp; ROAS Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, ByteDance, Instagram, Meta, X, LinkedIn, Pinterest, Bluesky, Amazon, Stripe or any affiliate network. Commission rates and benchmarks can change without notice.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/affiliate-roas-calculator.js?v=1"></script>
+</body>
+</html>
