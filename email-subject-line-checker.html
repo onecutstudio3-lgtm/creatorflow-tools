@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Subject Line Length &amp; Inbox Preview Checker — CreatorFlow Tools</title>
+<meta name="description" content="See how much of your email subject and preview text each inbox shows before the cut, which SpamAssassin rules it trips, and how to fix it. Free, no sign-up.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/email-subject-line-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Email Subject Line Length &amp; Inbox Preview Checker — CreatorFlow Tools">
+<meta property="og:description" content="Gmail on Android shows about 33 characters of a subject line. Apple Mail on iPhone about 48. Paste yours and see the cut, the preview text and the spam-rule weight.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/email-subject-line-checker.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Email Subject Line Length & Inbox Preview Checker",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/email-subject-line-checker.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Count an email subject line and preview text, see where the Gmail, Apple Mail and Outlook inboxes cut them in device-tested character counts, check SpamAssassin subject rules and preheader length, and copy a report."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many characters of an email subject line do inboxes actually show?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Device tests in 2026 put the Gmail app on Android at about 33 characters and on iPhone at about 37. Apple Mail on iPhone showed about 48, Gmail in a 1,400-pixel browser window about 88 and Outlook on the web about 51. No mail provider publishes a figure, and the tests differ by a few characters, so treat 33 as the budget that works everywhere and 40 as a comfortable target." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a hard maximum subject line length?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only a technical one. Email standards cap a header line at 998 characters, and every inbox draws far less: around 90 on the widest desktop layout, 33–48 on phones. Writing past 60 characters is not an error, but the end of the line is only seen on a desktop." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a long subject line hurt deliverability?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Length alone is not a spam signal in SpamAssassin's default ruleset — none of its subject rules score a line for being long. What the rules score is wording: “as seen” adds 3.1 points, “your family” 3.0, “at no cost” 2.5, a subject starting with “Buy” 1.5 and an all-capitals subject 0.5 against a threshold of 5.0. Filters at Gmail and Outlook are not published and weigh much more than any single phrase." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is preview text and how long should it be?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Preview text — also called the preheader — is the grey line beside or below the subject in an inbox list. The widely used band is 40–130 characters; phones show less, with Gmail on Android around 36 and Apple Mail on iPhone around 98 across two lines. Writing 40–90 characters keeps the whole line visible almost everywhere, and the first 40 should carry the point." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my preview text repeat my subject instead of what I wrote?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because the inbox had nothing else. If the preheader is empty, several clients pull the first text from the email body — often “View this email in your browser”, a logo's alt text or a greeting. Write a real preheader and hide it in the body with the usual technique (a short span at the top of the email, coloured to match the background and marked aria-hidden), so the inbox has a line to show and the reader does not see it twice." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do emoji count as one character?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For counting, yes — this checker counts code points, so a single emoji is one. On screen an emoji is wider than a letter, so the row fits fewer words, and a sequence with skin tone or a family glyph can be several code points. Some clients and screen readers drop emoji entirely, so never put the only useful word behind one." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a subject that starts with Re: or Fwd: a good idea?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It can raise opens the first time and costs trust afterwards. Standard SpamAssassin rules do not score a fake reply prefix, so the tool only flags it as something to watch. Use it when the email genuinely continues a conversation, not as a trick — and never on a first message to someone who has not written to you." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my subject line sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The subject, preview text and sender name stay in your browser, the counting and the checks run in the page, and closing the tab clears them. There is no account, no upload and no tracking script." }
+    }
+  ]
+}
+</script>
+<style>
+  /* Page-local styles for the email subject line checker */
+  .sl-shell { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); }
+  @media (max-width: 900px) { .sl-shell { grid-template-columns: minmax(0, 1fr); } }
+  .sl-shell > * { min-width: 0; }
+  [hidden] { display: none !important; }
+
+  .sl-hint { font-size: .78rem; color: var(--ink-faint); margin: 6px 0 0; line-height: 1.5; }
+  #sl-subject { min-height: 84px; resize: vertical; font-size: 1rem; line-height: 1.5; }
+  #sl-preheader { min-height: 64px; resize: vertical; }
+
+  .sl-count-row { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 0; font-size: .78rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .sl-count-row strong { color: var(--ink-soft); font-weight: 650; }
+
+  .sl-ruler-wrap { margin: 14px 0 0; }
+  .sl-ruler {
+    min-height: 34px; display: flex; align-items: center;
+    background: linear-gradient(90deg, #eef2ff, #ecfeff); border: 1px dashed #c7d2fe; border-radius: 9px;
+    padding: 7px 10px; font-size: .9rem; color: var(--brand-dark);
+    overflow-wrap: anywhere;
+  }
+  .sl-ruler-fill { font-weight: 650; letter-spacing: .01em; }
+
+  .sl-hero { background: linear-gradient(135deg, #eef2ff, #ecfeff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; }
+  .sl-hero .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .sl-hero .v { font-size: 2.4rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .sl-hero .s { font-size: .84rem; color: var(--ink-soft); line-height: 1.55; overflow-wrap: anywhere; }
+
+  .sl-checks { list-style: none; padding: 0; margin: 10px 0 0; }
+  .sl-checks li { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); margin: 0; }
+  .sl-checks li:last-child { border-bottom: 0; }
+  .sl-check-mark {
+    flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+    font-size: .78rem; font-weight: 800; margin-top: 2px;
+  }
+  .sl-check.is-fix .sl-check-mark { background: var(--red-soft); color: var(--red); }
+  .sl-check.is-watch .sl-check-mark { background: var(--amber-soft); color: var(--amber); }
+  .sl-check.is-pass .sl-check-mark { background: var(--green-soft); color: var(--green); }
+  .sl-check.is-idle .sl-check-mark { background: #f1f5f9; color: var(--ink-faint); }
+  .sl-checks strong { font-size: .88rem; }
+  .sl-checks p { margin: 2px 0 0; font-size: .8rem; color: var(--ink-faint); line-height: 1.5; }
+  .sl-check-status { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-faint); margin-left: 4px; }
+  .sl-check.is-fix .sl-check-status { color: var(--red); }
+
+  .sl-summary { background: #0b1220; color: #e2e8f0; border-radius: 12px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .74rem; line-height: 1.6; white-space: pre-wrap; overflow-x: auto; margin: 0; }
+
+  /* Inbox previews */
+  .sl-inboxes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(268px, 1fr)); }
+  .sl-inbox { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); min-width: 0; }
+  .sl-inbox-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .sl-inbox-name { font-size: .82rem; font-weight: 700; color: var(--ink-soft); }
+  .sl-device { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; }
+  .sl-device.sl-desktop { background: #fff; }
+  .sl-avatar { flex: none; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--brand), var(--cyan)); color: #fff; display: grid; place-items: center; font-size: .8rem; font-weight: 800; }
+  .sl-row { min-width: 0; flex: 1; }
+  .sl-row-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .sl-from { font-size: .8rem; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sl-time { font-size: .7rem; color: var(--ink-faint); flex: none; }
+  .sl-subj { font-size: .86rem; font-weight: 700; color: var(--ink); line-height: 1.35; margin-top: 1px; overflow-wrap: anywhere; }
+  .sl-prev { font-size: .8rem; color: var(--ink-faint); line-height: 1.35; margin-top: 1px; overflow-wrap: anywhere; }
+  .sl-prev-inline { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sl-inbox[data-status="cut"] .sl-subj { color: var(--ink-soft); }
+  .sl-inbox-note { font-size: .74rem; color: var(--ink-faint); line-height: 1.5; margin: 10px 0 0; }
+  .sl-range { color: #94a3b8; }
+
+  /* Template library */
+  .sl-templates { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(232px, 1fr)); }
+  .sl-template {
+    font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    box-shadow: var(--shadow); transition: border-color .14s ease, transform .14s ease;
+  }
+  .sl-template:hover { border-color: #c7d2fe; transform: translateY(-2px); }
+  .sl-template-text { font-size: .92rem; font-weight: 650; color: var(--ink); }
+  .sl-template-meta { font-size: .72rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+
+  table.sl-ref th, table.sl-ref td { white-space: normal; vertical-align: top; text-align: left; }
+  table.sl-ref td.num, table.sl-ref th.num { text-align: right; }
+  table.sl-ref td:first-child { font-weight: 600; }
+  table.sl-ref { min-width: 0; }
+  .sl-src { font-size: .78rem; color: var(--ink-faint); line-height: 1.6; margin: 10px 0 0; }
+  .sl-src code { font-size: .76rem; }
+  @media (max-width: 560px) {
+    table.sl-ref th, table.sl-ref td { padding: 8px 8px; font-size: .82rem; }
+    .sl-hero .v { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Scripts</a>
+      <a href="rpm-calculator.html">RPM</a>
+      <a href="utm-builder.html">UTM</a>
+      <a href="aspect-ratio.html">Aspect</a>
+      <a href="video-bitrate-calculator.html">Bitrate</a>
+      <a href="youtube-title-checker.html">Titles</a>
+      <a href="engagement-rate-calculator.html">Engagement</a>
+      <a href="caption-length-checker.html">Captions</a>
+      <a href="rate-card-calculator.html">Rate Card</a>
+      <a href="thumbnail-ab-calculator.html">CTR Test</a>
+      <a href="voiceover-cost-calculator.html">Voiceover</a>
+      <a href="bio-length-checker.html">Profile</a>
+      <a href="affiliate-roas-calculator.html">ROAS</a>
+      <a href="email-subject-line-checker.html">Subject</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Email subject line</p>
+    <h1>Email Subject Line Length &amp; Inbox Preview Checker</h1>
+    <p>A 92-character subject looks fine in your drafts folder. On a phone the Gmail app shows about 37 characters of it — usually stopping in the middle of the offer. Paste a subject and its preview text to see exactly where four inboxes cut them, how the pair reads side by side, which SpamAssassin subject rules the wording trips, and what to change.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell sl-shell">
+      <section class="panel" aria-labelledby="sl-inputs-h">
+        <div class="panel-title">
+          <h2 id="sl-inputs-h">Your email</h2>
+          <span class="badge gray">Phone-first</span>
+        </div>
+
+        <div class="field">
+          <label for="sl-sender">Sender name</label>
+          <input id="sl-sender" type="text" maxlength="48" placeholder="Northwind Studio" autocomplete="off">
+          <p class="sl-hint">Only used to draw the preview rows. Nothing leaves your browser.</p>
+        </div>
+
+        <div class="field">
+          <label for="sl-subject">Subject line</label>
+          <textarea id="sl-subject" rows="2" placeholder="Your October export is ready — 14 clips" spellcheck="false"></textarea>
+          <p class="sl-count-row">
+            <span><strong id="sl-subject-count">0</strong> characters</span>
+            <span><strong id="sl-subject-words">0</strong> words</span>
+            <span><strong id="sl-subject-emoji">0</strong> emoji</span>
+          </p>
+        </div>
+
+        <div class="sl-ruler-wrap">
+          <div class="sl-ruler" aria-hidden="true"><span class="sl-ruler-fill" id="sl-ruler-fill"></span></div>
+          <p class="sl-hint" id="sl-ruler-note">The first 33 characters are what Gmail on Android shows — the narrowest inbox measured.</p>
+        </div>
+
+        <div class="field mt-4">
+          <label for="sl-preheader">Preview text (preheader)</label>
+          <textarea id="sl-preheader" rows="2" placeholder="Download the folder before Friday and the November batch is on us." spellcheck="false"></textarea>
+          <p class="sl-count-row">
+            <span><strong id="sl-pre-count">0</strong> characters</span>
+            <span><strong id="sl-pre-words">0</strong> words</span>
+            <span>target 40–90</span>
+          </p>
+          <div class="gauge" style="margin:10px 0 0;">
+            <div class="gauge-track"><div class="gauge-fill" id="sl-pre-gauge" style="width:0%"></div></div>
+            <p class="gauge-note" id="sl-pre-note">Aim for 40–90 characters. Empty means the inbox borrows text from your email.</p>
+          </div>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="sl-copy-subject" disabled>Copy subject</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sl-copy-pre" disabled>Copy preview text</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sl-sample">Load a sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sl-clear">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="sl-results-h">
+        <div class="panel-title">
+          <h2 id="sl-results-h">How the subject lands</h2>
+          <span class="badge gray">Live</span>
+        </div>
+
+        <div class="sl-hero" aria-live="polite">
+          <div class="k"><span id="sl-hero-k">Inboxes showing the whole subject</span><span class="badge gray" id="sl-hero-badge" hidden>—</span></div>
+          <div class="v" id="sl-hero-v">—</div>
+          <div class="s" id="sl-hero-sub">Type a subject line to see where each inbox cuts it, and what the preview text does with the space that is left.</div>
+        </div>
+
+        <div class="stat-grid" style="margin-top:14px;">
+          <div class="stat">
+            <div class="k">Characters</div>
+            <div class="v" id="sl-st1-v">—</div>
+            <div class="s" id="sl-st1-s">code points, not bytes</div>
+          </div>
+          <div class="stat">
+            <div class="k">Words</div>
+            <div class="v" id="sl-st2-v">—</div>
+            <div class="s" id="sl-st2-s">about 41 characters is the reported sweet spot</div>
+          </div>
+          <div class="stat accent">
+            <div class="k">Shown in full</div>
+            <div class="v" id="sl-st3-v">—</div>
+            <div class="s" id="sl-st3-s">inboxes that draw every character</div>
+          </div>
+          <div class="stat">
+            <div class="k">To fix</div>
+            <div class="v" id="sl-st4-v">—</div>
+            <div class="s" id="sl-st4-s">changes worth making</div>
+          </div>
+        </div>
+
+        <div class="panel-title" style="margin:18px 0 4px;">
+          <h3 style="font-size:.95rem;margin:0;">Checks</h3>
+          <span class="badge gray" id="sl-checks-badge">Waiting</span>
+        </div>
+        <ul class="sl-checks" id="sl-checks" aria-live="polite"></ul>
+        <div class="notice info mt-4" id="sl-rule-note">The phrase checks use SpamAssassin rule names and default scores. They are one signal among many.</div>
+
+        <div style="margin-top:18px;">
+          <div class="panel-title" style="margin-bottom:8px;">
+            <h3 style="font-size:.95rem;margin:0;">Result to paste</h3>
+            <button class="btn btn-ghost btn-sm" type="button" id="sl-copy-report">Copy report</button>
+          </div>
+          <pre class="sl-summary" id="sl-summary">Type a subject line to get a report.</pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:26px;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="mt-0">The inbox row, drawn to scale</h2>
+        <p>Each card stops the subject and the preview text at the character count that inbox showed in 2026 device tests. Rows are illustrations, not screenshots: your reader's font size, phone width and app version move the cut by a few characters.</p>
+      </div>
+      <div class="sl-inboxes" id="sl-inboxes"></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">Where each inbox cuts (measured 2026)</h2>
+      <p class="muted small" style="max-width:74ch;">Nobody publishes these numbers, so they come from four independent device tests that agree closely. Gmail's apps were tested against IMAP accounts, so the Promotions tab and Google-account layout are not covered; every test used English text in the default font size.</p>
+      <div class="table-wrap">
+        <table class="data sl-ref">
+          <caption>Characters drawn before the app adds “…” — read September–December 2026.</caption>
+          <thead>
+            <tr><th scope="col">Inbox</th><th scope="col" class="num">Subject shown</th><th scope="col" class="num">Preview shown</th><th scope="col">What the test showed</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Gmail app · iPhone</td><td class="num">37 <span class="muted">(32–37)</span></td><td class="num">39 <span class="muted">(35–39)</span></td><td>The bold subject fits fewer letters than the Android row.</td></tr>
+            <tr><td>Gmail app · Android</td><td class="num">33 <span class="muted">(33–41)</span></td><td class="num">36</td><td>Narrowest of the group; one test saw 41 on a wider screen.</td></tr>
+            <tr><td>Apple Mail · iPhone</td><td class="num">48 <span class="muted">(36–48)</span></td><td class="num">98 <span class="muted">(90–110)</span></td><td>Generous on both lines; the preview gets two lines.</td></tr>
+            <tr><td>Outlook app · iPhone</td><td class="num">49 <span class="muted">(38–49)</span></td><td class="num">not measured</td><td>The two tests disagree by 11 characters; treat 38 as the safe figure.</td></tr>
+            <tr><td>Gmail · desktop web</td><td class="num">88 <span class="muted">(60–92)</span></td><td class="num">what the subject leaves</td><td>A 1,400-pixel window showed a whole 92-character subject, leaving 12 characters of preview.</td></tr>
+            <tr><td>Outlook · desktop web</td><td class="num">51 <span class="muted">(50–60)</span></td><td class="num">not measured</td><td>Fits more than Gmail's phone apps, less than Gmail on a laptop.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sl-src">Sources: MailSlurp, “Email subject line length: characters shown by app”, 9 December 2026 (two test emails sent to Gmail, Apple Mail and Outlook on physical iPhones and Android emulators); Truncly, “Email subject line length by inbox”, reviewed 27 September 2026 (390-point phone screens, 1,400-pixel desktop); BuzzStream, “Email subject line length: what the data actually says”, 29 May 2026 (iPhone 14/15/15 Pro, Pixel 7/10, Galaxy S22 Ultra, iPad); EmailToolTester measurements reported by Builderify, 16 November 2026.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">Short subjects that survive the cut</h2>
+      <p class="muted small" style="max-width:70ch;">Every line below fits inside the 33 characters Gmail for Android shows. Press one to load it into the checker and edit it — the character count updates as you type.</p>
+      <div class="sl-templates" id="sl-templates"></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">What the checks are based on</h2>
+      <p class="muted small" style="max-width:74ch;">SpamAssassin is the open-source filter many mail servers still run. Its default ruleset scores a message and marks it spam at 5.0. These are the subject rules this page recognises, with their default scores in the current ruleset. A phrase is never the whole story: Gmail and Outlook score by their own unpublished models, and authentication, complaints and sending history outweigh any word.</p>
+      <div class="table-wrap">
+        <table class="data sl-ref">
+          <caption>SpamAssassin rules and their default score (rules/50_scores.cf, read 17 December 2026).</caption>
+          <thead>
+            <tr><th scope="col">Rule</th><th scope="col" class="num">Score</th><th scope="col">What it matches</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>SUBJ_ALL_CAPS</td><td class="num">0.5</td><td>Subject is in capital letters</td></tr>
+            <tr><td>SUBJ_BUY</td><td class="num">1.498</td><td>Subject line starts with Buy or Buying</td></tr>
+            <tr><td>SUBJ_DOLLARS</td><td class="num">0.1</td><td>Subject starts with a dollar amount</td></tr>
+            <tr><td>SUBJ_AS_SEEN</td><td class="num">3.099</td><td>Subject contains “As Seen”</td></tr>
+            <tr><td>SUBJ_YOUR_FAMILY</td><td class="num">2.999</td><td>Subject contains “Your Family”</td></tr>
+            <tr><td>FS_AT_NO_COST</td><td class="num">2.499</td><td>Subject says “At No Cost”</td></tr>
+            <tr><td>SUBJECT_DIET</td><td class="num">1.563</td><td>Subject talks about losing pounds</td></tr>
+            <tr><td>TVD_PCT_OFF</td><td class="num">1</td><td>A month followed by a “% off” figure</td></tr>
+            <tr><td>PLING_PLING</td><td class="num">0.1</td><td>Subject has lots of exclamation marks</td></tr>
+            <tr><td>PLING_QUERY</td><td class="num">0.1</td><td>Subject has an exclamation mark and a question mark</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sl-src">Sources: Apache SpamAssassin, <code>rules/50_scores.cf</code> (trunk) and the published test list; default spam threshold 5.0. Ruleset version 1938714 as listed by emailvalidation.io, checked 17 December 2026. Subject length is not scored by any default rule — what the subject says is.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>Most of a subject line is never read</h2>
+
+      <p>The number that matters is not the maximum an inbox accepts. It is the point where the row ends. In tests run during 2026, the Gmail app on Android drew about 33 characters of a subject, the Gmail app on iPhone about 37, Apple Mail on iPhone about 48, and Gmail in a laptop window up to 92. A 60-character subject is therefore a 33-character subject for most of your list, and the words you spent an hour choosing can sit past the cut.</p>
+
+      <p>So write the subject twice. Write the full line for the people reading on a desktop, then read only the first 33 characters and ask whether that fragment still makes someone curious. “Your October export is ready — 14 clips” becomes “Your October export is ready — 14”, which survives. “Everything you need for the winter season, now 20% off” becomes “Everything you need for the winte”, which does not. Names, numbers and deadlines belong early, because they are the parts a reader can act on without the rest.</p>
+
+      <p>The preview text is the second half of the pair, and it is usually wasted. Gmail, Apple Mail and Outlook print it in grey beside or under the subject. Apple Mail on iPhone gives it two lines — about 98 characters; Gmail on Android about 36. Writing 40–90 characters keeps the line intact almost everywhere, and 40 is the point below which some clients go back to pulling text from the email body. An empty preheader hands that space to whatever comes first in the HTML — often the “View this email in your browser” link.</p>
+
+      <p>Deliverability is a separate question from length. No default SpamAssassin rule scores a subject for being long; the rules score what it says. “As seen” carries 3.1 points of the 5.0 that marks a message as spam, “your family” 3.0, “at no cost” 2.5, a subject starting with “Buy” 1.5, an all-capitals subject 0.5. Stack two of those and a legitimate campaign is halfway to the threshold before a filtering model at Gmail or Outlook has even looked at it. A stray <code>[Name]</code> is worse: it tells every reader they were a mail merge.</p>
+
+      <p>None of this decides whether an email gets opened. The sender, the timing and how the last five emails treated the reader decide most of it; the subject is the final 33 characters of a longer decision. The honest use of a checker is to remove the failures you can see: a cut in the wrong place, an empty preview line, a phrase that adds points for nothing.</p>
+
+      <div class="callout">
+        <p><strong>The order that works:</strong> write the offer in one short line → check that the first 33 characters still stand alone → add 40–90 characters of preview text that says something the subject could not → remove merge tags and scored phrases → look at the pair again on a narrow screen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How many characters of an email subject line do inboxes actually show?</summary>
+          <p>Device tests in 2026 put the Gmail app on Android at about 33 characters and on iPhone at about 37. Apple Mail on iPhone showed about 48, Gmail in a 1,400-pixel browser window about 88 and Outlook on the web about 51. No mail provider publishes a figure, and the tests differ by a few characters, so treat 33 as the budget that works everywhere and 40 as a comfortable target.</p>
+        </details>
+        <details>
+          <summary>Is there a hard maximum subject line length?</summary>
+          <p>Only a technical one. Email standards cap a header line at 998 characters, and every inbox draws far less: around 90 on the widest desktop layout, 33–48 on phones. Writing past 60 characters is not an error, but the end of the line is only seen on a desktop.</p>
+        </details>
+        <details>
+          <summary>Does a long subject line hurt deliverability?</summary>
+          <p>Length alone is not a spam signal in SpamAssassin's default ruleset — none of its subject rules score a line for being long. What the rules score is wording: “as seen” adds 3.1 points, “your family” 3.0, “at no cost” 2.5, a subject starting with “Buy” 1.5 and an all-capitals subject 0.5 against a threshold of 5.0. Filters at Gmail and Outlook are not published and weigh much more than any single phrase.</p>
+        </details>
+        <details>
+          <summary>What is preview text and how long should it be?</summary>
+          <p>Preview text — also called the preheader — is the grey line beside or below the subject in an inbox list. The widely used band is 40–130 characters; phones show less, with Gmail on Android around 36 and Apple Mail on iPhone around 98 across two lines. Writing 40–90 characters keeps the whole line visible almost everywhere, and the first 40 should carry the point.</p>
+        </details>
+        <details>
+          <summary>Why does my preview text repeat my subject instead of what I wrote?</summary>
+          <p>Because the inbox had nothing else. If the preheader is empty, several clients pull the first text from the email body — often “View this email in your browser”, a logo's alt text or a greeting. Write a real preheader and hide it in the body with the usual technique (a short span at the top of the email, coloured to match the background and marked aria-hidden), so the inbox has a line to show and the reader does not see it twice.</p>
+        </details>
+        <details>
+          <summary>Do emoji count as one character?</summary>
+          <p>For counting, yes — this checker counts code points, so a single emoji is one. On screen an emoji is wider than a letter, so the row fits fewer words, and a sequence with skin tone or a family glyph can be several code points. Some clients and screen readers drop emoji entirely, so never put the only useful word behind one.</p>
+        </details>
+        <details>
+          <summary>Is a subject that starts with Re: or Fwd: a good idea?</summary>
+          <p>It can raise opens the first time and costs trust afterwards. Standard SpamAssassin rules do not score a fake reply prefix, so the tool only flags it as something to watch. Use it when the email genuinely continues a conversation, not as a trick — and never on a first message to someone who has not written to you.</p>
+        </details>
+        <details>
+          <summary>Is my subject line sent anywhere?</summary>
+          <p>No. The subject, preview text and sender name stay in your browser, the counting and the checks run in the page, and closing the tab clears them. There is no account, no upload and no tracking script.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">From the inbox row to the campaign behind it</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>Social Caption Length &amp; Line-Break Checker</h3>
+            <p>The same truncation problem on Instagram, TikTok and X — the fold, the hashtag cap and the spacing fixes, across eight platforms.</p>
+            <a class="card-link" href="caption-length-checker.html">Check a caption <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Campaign &amp; Affiliate UTM Link Builder</h3>
+            <p>Tag the link before it goes into the email, so the clicks the subject earns can be traced to this send and not “direct”.</p>
+            <a class="card-link" href="utm-builder.html">Build a link <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>YouTube Title &amp; Description Length Checker</h3>
+            <p>A video title is truncated by the same arithmetic. Measure pixel width and see exactly where search, home and the sidebar stop.</p>
+            <a class="card-link" href="youtube-title-checker.html">Check a title <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Social Bio &amp; Profile Field Length Checker</h3>
+            <p>The line under the sender name matters too. Check one bio, display name and username against eight platform limits.</p>
+            <a class="card-link" href="bio-length-checker.html">Check a bio <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-retention-stayed-to-watch.html" target="_blank" rel="noopener">YouTube Shorts retention: how to read Stayed to watch ↗</a> — the first seconds of a video and the first 33 characters of a subject are the same job.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/creator-brand-deal-rates-2026.html" target="_blank" rel="noopener">Creator brand deal rates in 2026 ↗</a> — the pitch email that quotes a rate is still an email that has to be opened.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/tiktok-creator-rewards-requirements-rpm.html" target="_blank" rel="noopener">TikTok Creator Rewards in 2026 ↗</a> — what a view pays, for the creator whose list is the other half of the income.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-dubbing-youtube-shorts-cost.html" target="_blank" rel="noopener">AI dubbing for YouTube Shorts: what it really costs in 2026 ↗</a> — the three kinds of dubbing and what each one costs.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="video-bitrate-calculator.html">Video File Size &amp; Bitrate Estimator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+          <li><a href="engagement-rate-calculator.html">Engagement Rate Calculator</a></li>
+          <li><a href="caption-length-checker.html">Caption Length Checker</a></li>
+          <li><a href="rate-card-calculator.html">Rate Card &amp; Brand Deal Estimator</a></li>
+          <li><a href="thumbnail-ab-calculator.html">Thumbnail CTR &amp; A/B Test Calculator</a></li>
+          <li><a href="voiceover-cost-calculator.html">Voiceover &amp; Podcast Estimator</a></li>
+          <li><a href="bio-length-checker.html">Bio &amp; Profile Field Checker</a></li>
+          <li><a href="affiliate-roas-calculator.html">Affiliate Commission &amp; ROAS Calculator</a></li>
+          <li><a href="email-subject-line-checker.html">Email Subject Line Checker</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by Google, Gmail, Apple, Microsoft, Outlook, Yahoo, Apache or SpamAssassin. Truncation points are measurements, not published limits, and change with the app version, screen and font size.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/email-subject-line-checker.js?v=1"></script>
+</body>
+</html>
