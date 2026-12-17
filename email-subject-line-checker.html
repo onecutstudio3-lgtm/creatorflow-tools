@@ -46,7 +46,7 @@
     {
       "@type": "Question",
       "name": "Does a long subject line hurt deliverability?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Length alone is not a spam signal in SpamAssassin's default ruleset — none of its subject rules score a line for being long. What the rules score is wording: “as seen” adds 3.1 points, “your family” 3.0, “at no cost” 2.5, a subject starting with “Buy” 1.5 and an all-capitals subject 0.5 against a threshold of 5.0. Filters at Gmail and Outlook are not published and weigh much more than any single phrase." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Length alone is not a spam signal in SpamAssassin's default ruleset — none of its subject rules score a line for being long. What the rules score is wording: “as seen” adds 2.7–3.1 points, “your family” about 3.0, a subject starting with “Buy” 0.6–1.5, weight-loss wording 0.8–1.9 and an all-capitals subject 0.5 against a threshold of 5.0. Filters at Gmail and Outlook are not published and weigh much more than any single phrase." }
     },
     {
       "@type": "Question",
@@ -348,25 +348,22 @@
       <p class="muted small" style="max-width:74ch;">SpamAssassin is the open-source filter many mail servers still run. Its default ruleset scores a message and marks it spam at 5.0. These are the subject rules this page recognises, with their default scores in the current ruleset. A phrase is never the whole story: Gmail and Outlook score by their own unpublished models, and authentication, complaints and sending history outweigh any word.</p>
       <div class="table-wrap">
         <table class="data sl-ref">
-          <caption>SpamAssassin rules and their default score (rules/50_scores.cf, read 17 December 2026).</caption>
+          <caption>SpamAssassin rules and their default scores (rules/50_scores.cf, read 17 December 2026). Where local, network, Bayes and Bayes+network tests use different scores, the range is shown.</caption>
           <thead>
             <tr><th scope="col">Rule</th><th scope="col" class="num">Score</th><th scope="col">What it matches</th></tr>
           </thead>
           <tbody>
             <tr><td>SUBJ_ALL_CAPS</td><td class="num">0.5</td><td>Subject is in capital letters</td></tr>
-            <tr><td>SUBJ_BUY</td><td class="num">1.498</td><td>Subject line starts with Buy or Buying</td></tr>
+            <tr><td>SUBJ_BUY</td><td class="num">0.6–1.5</td><td>Subject line starts with Buy or Buying</td></tr>
             <tr><td>SUBJ_DOLLARS</td><td class="num">0.1</td><td>Subject starts with a dollar amount</td></tr>
-            <tr><td>SUBJ_AS_SEEN</td><td class="num">3.099</td><td>Subject contains “As Seen”</td></tr>
-            <tr><td>SUBJ_YOUR_FAMILY</td><td class="num">2.999</td><td>Subject contains “Your Family”</td></tr>
-            <tr><td>FS_AT_NO_COST</td><td class="num">2.499</td><td>Subject says “At No Cost”</td></tr>
-            <tr><td>SUBJECT_DIET</td><td class="num">1.563</td><td>Subject talks about losing pounds</td></tr>
-            <tr><td>TVD_PCT_OFF</td><td class="num">1</td><td>A month followed by a “% off” figure</td></tr>
-            <tr><td>PLING_PLING</td><td class="num">0.1</td><td>Subject has lots of exclamation marks</td></tr>
+            <tr><td>SUBJ_AS_SEEN</td><td class="num">2.7–3.1</td><td>Subject contains “As Seen”</td></tr>
+            <tr><td>SUBJ_YOUR_FAMILY</td><td class="num">2.9–3.0</td><td>Subject contains “Your Family”</td></tr>
+            <tr><td>SUBJECT_DIET</td><td class="num">0.8–1.9</td><td>Subject talks about losing pounds</td></tr>
             <tr><td>PLING_QUERY</td><td class="num">0.1</td><td>Subject has an exclamation mark and a question mark</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="sl-src">Sources: Apache SpamAssassin, <code>rules/50_scores.cf</code> (trunk) and the published test list; default spam threshold 5.0. Ruleset version 1938714 as listed by emailvalidation.io, checked 17 December 2026. Subject length is not scored by any default rule — what the subject says is.</p>
+      <p class="sl-src">Sources: Apache SpamAssassin, <code>rules/50_scores.cf</code> and <code>20_head_tests.cf</code> (trunk, read 17 December 2026); default spam threshold 5.0. Only rules still defined in the current ruleset are listed — older subject rules such as FS_AT_NO_COST, TVD_PCT_OFF and PLING_PLING are gone from it and are not scored here. Subject length is not scored by any default rule — what the subject says is.</p>
     </div>
   </section>
 
@@ -381,7 +378,7 @@
 
       <p>The preview text is the second half of the pair, and it is usually wasted. Gmail, Apple Mail and Outlook print it in grey beside or under the subject. Apple Mail on iPhone gives it two lines — about 98 characters; Gmail on Android about 36. Writing 40–90 characters keeps the line intact almost everywhere, and 40 is the point below which some clients go back to pulling text from the email body. An empty preheader hands that space to whatever comes first in the HTML — often the “View this email in your browser” link.</p>
 
-      <p>Deliverability is a separate question from length. No default SpamAssassin rule scores a subject for being long; the rules score what it says. “As seen” carries 3.1 points of the 5.0 that marks a message as spam, “your family” 3.0, “at no cost” 2.5, a subject starting with “Buy” 1.5, an all-capitals subject 0.5. Stack two of those and a legitimate campaign is halfway to the threshold before a filtering model at Gmail or Outlook has even looked at it. A stray <code>[Name]</code> is worse: it tells every reader they were a mail merge.</p>
+      <p>Deliverability is a separate question from length. No default SpamAssassin rule scores a subject for being long; the rules score what it says. “As seen” carries 2.7 to 3.1 points of the 5.0 that marks a message as spam, “your family” about 3.0, a subject that starts with “Buy” up to 1.5, weight-loss wording 0.8 to 1.9, an all-capitals subject 0.5. Stack two of those and a legitimate campaign is halfway to the threshold before Gmail or Outlook's own model looks at it. A stray <code>[Name]</code> is worse: it tells every reader they were a mail merge.</p>
 
       <p>None of this decides whether an email gets opened. The sender, the timing and how the last five emails treated the reader decide most of it; the subject is the final 33 characters of a longer decision. The honest use of a checker is to remove the failures you can see: a cut in the wrong place, an empty preview line, a phrase that adds points for nothing.</p>
 
@@ -405,7 +402,7 @@
         </details>
         <details>
           <summary>Does a long subject line hurt deliverability?</summary>
-          <p>Length alone is not a spam signal in SpamAssassin's default ruleset — none of its subject rules score a line for being long. What the rules score is wording: “as seen” adds 3.1 points, “your family” 3.0, “at no cost” 2.5, a subject starting with “Buy” 1.5 and an all-capitals subject 0.5 against a threshold of 5.0. Filters at Gmail and Outlook are not published and weigh much more than any single phrase.</p>
+          <p>Length alone is not a spam signal in SpamAssassin's default ruleset — none of its subject rules score a line for being long. What the rules score is wording: “as seen” adds 2.7–3.1 points, “your family” about 3.0, a subject starting with “Buy” 0.6–1.5, weight-loss wording 0.8–1.9 and an all-capitals subject 0.5 against a threshold of 5.0. Filters at Gmail and Outlook are not published and weigh much more than any single phrase.</p>
         </details>
         <details>
           <summary>What is preview text and how long should it be?</summary>
@@ -517,6 +514,6 @@
   </div>
 </footer>
 <script src="assets/js/common.js?v=7"></script>
-<script src="assets/js/email-subject-line-checker.js?v=4"></script>
+<script src="assets/js/email-subject-line-checker.js?v=5"></script>
 </body>
 </html>

@@ -54,14 +54,11 @@
      default score from the current ruleset (50_scores.cf, trunk). Scores are a
      fraction of the 5.0 that marks a message as spam by default. */
   var PHRASE_RULES = [
-    { rule: 'SUBJ_ALL_CAPS', score: 0.5, re: null, detail: 'A subject with no lower-case letter at all. SpamAssassin scores it 0.5.' },
-    { rule: 'SUBJ_BUY', score: 1.498, re: /^(buy|buying)\b/i, detail: 'A subject that starts with “Buy” scores 1.5 on its own. Start with the reader instead.' },
+    { rule: 'SUBJ_BUY', score: 1.5, re: /^(buy|buying)\b/i, detail: 'A subject that starts with “Buy”. The ruleset puts it between 0.6 and 1.5 depending on which test columns a server runs.' },
     { rule: 'SUBJ_DOLLARS', score: 0.1, re: /^\s*(us)?\$\s?\d/i, detail: 'A subject that opens with a dollar figure. A small score, but it reads like an ad.' },
-    { rule: 'SUBJ_AS_SEEN', score: 3.099, re: /\bas seen\b/i, detail: '“As seen in…” is one of the heaviest subject rules in the default set — 3.1 points of the 5.0.' },
-    { rule: 'SUBJ_YOUR_FAMILY', score: 2.999, re: /\byour family\b/i, detail: '3.0 points, left over from a decade of family-targeted spam.' },
-    { rule: 'FS_AT_NO_COST', score: 2.499, re: /\bat no cost\b/i, detail: '2.5 points. “Free” in plain words scores nothing; this phrase does.' },
-    { rule: 'SUBJECT_DIET', score: 1.563, re: /\b(lose|drop)\s+\d+\s*(lb|lbs|pounds|kg)\b|\bweight[\s-]?loss\b|\bdiet\b/i, detail: 'Weight-loss language in a subject scores about 1.6.' },
-    { rule: 'TVD_PCT_OFF', score: 1, re: /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\s+\d+\s?%\s?off\b/i, detail: 'A month followed by a “% off” figure. 1 point.' }
+    { rule: 'SUBJ_AS_SEEN', score: 3.1, re: /\bas seen\b/i, detail: '“As seen in…” is one of the heaviest subject rules in the default set — 2.7 to 3.1 points of the 5.0.' },
+    { rule: 'SUBJ_YOUR_FAMILY', score: 3, re: /\byour family\b/i, detail: 'About 3 points, left over from a decade of family-targeted spam.' },
+    { rule: 'SUBJECT_DIET', score: 1.6, re: /\b(lose|drop)\s+\d+\s*(lb|lbs|pounds|kg)\b|\bweight[\s-]?loss\b|\bdiet\b/i, detail: 'Weight-loss language in a subject scores 0.8 to 1.9 depending on the test columns.' }
   ];
 
   var MERGE_TAG = /\[[A-Za-z][A-Za-z _-]{0,20}\]|\{\{\s*[\w.]+\s*\}\}|\{\s*(first[_ ]?name|name|company|email)\s*\}|%(FIRSTNAME|LASTNAME|NAME|EMAIL)%/i;
@@ -107,14 +104,11 @@
 
   var CODES = [
     { k: 'SUBJ_ALL_CAPS', s: 0.5, d: 'Subject is all capitals' },
-    { k: 'SUBJ_BUY', s: 1.498, d: 'Subject line starts with Buy or Buying' },
+    { k: 'SUBJ_BUY', s: 1.5, d: 'Subject line starts with Buy or Buying' },
     { k: 'SUBJ_DOLLARS', s: 0.1, d: 'Subject starts with dollar amount' },
-    { k: 'SUBJ_AS_SEEN', s: 3.099, d: 'Subject contains “As Seen”' },
-    { k: 'SUBJ_YOUR_FAMILY', s: 2.999, d: 'Subject contains “Your Family”' },
-    { k: 'FS_AT_NO_COST', s: 2.499, d: 'Subject says “At No Cost”' },
-    { k: 'SUBJECT_DIET', s: 1.563, d: 'Subject talks about losing pounds' },
-    { k: 'TVD_PCT_OFF', s: 1, d: 'Month plus “% off” in subject' },
-    { k: 'PLING_PLING', s: 0.1, d: 'Subject has lots of exclamation marks' },
+    { k: 'SUBJ_AS_SEEN', s: 3.1, d: 'Subject contains “As Seen”' },
+    { k: 'SUBJ_YOUR_FAMILY', s: 3, d: 'Subject contains “Your Family”' },
+    { k: 'SUBJECT_DIET', s: 1.6, d: 'Subject talks about losing pounds' },
     { k: 'PLING_QUERY', s: 0.1, d: 'Subject has exclamation mark and question mark' }
   ];
 
@@ -249,9 +243,8 @@
       checks.push({
         status: 'watch',
         title: pl(bangs, 'exclamation mark', 'exclamation marks'),
-        detail: 'SpamAssassin rule PLING_PLING (0.1). Small on its own; it stacks with the other signals on this list.'
+        detail: 'No current SpamAssassin rule scores this, so it is a copy note rather than a point: in a list of mixed-case subjects it reads as shouting.'
       });
-      matched.PLING_PLING = true;
     }
     if (bangs >= 1 && /\?/.test(sub)) {
       checks.push({
