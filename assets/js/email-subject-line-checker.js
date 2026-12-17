@@ -173,7 +173,7 @@
     });
   }
 
-  function plural(n, one, many) {
+  function pl(n, one, many) {
     return n + ' ' + (n === 1 ? one : many);
   }
 
