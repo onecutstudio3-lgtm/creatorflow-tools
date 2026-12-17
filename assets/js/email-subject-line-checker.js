@@ -455,7 +455,7 @@
     els.statFull.textContent = len ? fullCount + '/' + INBOXES.length : '—';
     els.statFullS.textContent = len ? 'phone and desktop inboxes' : 'inboxes that draw every character';
     els.statFix.textContent = len ? checks.fix : '—';
-    els.statFixS.textContent = len ? pl(checks.watch, 'thing to watch', 'things to watch') + ' besides' : 'changes worth making';
+    els.statFixS.textContent = len ? pl(checks.watch, 'thing to watch', 'things to watch') + (checks.fix ? ' besides' : '') : 'changes worth making';
 
     /* Checks list */
     var order = { fix: 0, watch: 1, pass: 2 };
@@ -490,12 +490,12 @@
       lines.push('No subject typed yet.');
     } else {
       lines.push('Subject: "' + subject.trim() + '"');
-      lines.push('  ' + pl(len) + ' characters, ' + pl(words, 'word', 'words') + (emo ? ', ' + pl(emo, 'emoji', 'emoji') : ''));
+      lines.push('  ' + pl(len, 'character', 'characters') + ', ' + pl(words, 'word', 'words') + (emo ? ', ' + pl(emo, 'emoji', 'emoji') : ''));
       lines.push('  Shown in full on ' + fullCount + ' of ' + INBOXES.length + ' inboxes measured');
       INBOXES.forEach(function (b) {
         lines.push('    ' + b.name + ': ' + (len <= b.subject ? 'all ' + len + ' shown' : 'cut after ' + b.subject));
       });
-      lines.push('Preview: ' + (preheader.trim() ? '"' + preheader.trim() + '" (' + pl(preLen) + ' characters)' : 'empty'));
+      lines.push('Preview: ' + (preheader.trim() ? '"' + preheader.trim() + '" (' + pl(preLen, 'character', 'characters') + ')' : 'empty'));
       lines.push('Checks: ' + (checks.fix ? checks.fix + ' to fix, ' : '') + checks.watch + ' to watch');
       list.filter(function (c) { return c.status !== 'pass'; }).forEach(function (c) {
         lines.push('  ' + (c.status === 'fix' ? '[fix] ' : '[watch] ') + c.title);
