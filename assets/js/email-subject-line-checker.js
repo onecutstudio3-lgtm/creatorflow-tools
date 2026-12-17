@@ -455,7 +455,9 @@
     els.statFull.textContent = len ? fullCount + '/' + INBOXES.length : '—';
     els.statFullS.textContent = len ? 'phone and desktop inboxes' : 'inboxes that draw every character';
     els.statFix.textContent = len ? checks.fix : '—';
-    els.statFixS.textContent = len ? pl(checks.watch, 'thing to watch', 'things to watch') + (checks.fix ? ' besides' : '') : 'changes worth making';
+    els.statFixS.textContent = len
+      ? (checks.watch ? pl(checks.watch, 'thing to watch', 'things to watch') + (checks.fix ? ' besides' : '') : (checks.fix ? 'nothing else to watch' : 'all checks passed'))
+      : 'changes worth making';
 
     /* Checks list */
     var order = { fix: 0, watch: 1, pass: 2 };
