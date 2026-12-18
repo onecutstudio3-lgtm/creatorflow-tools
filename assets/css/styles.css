@@ -108,6 +108,10 @@ code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
     padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
   }
   .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+  }
   .site-nav a { flex: none; padding: 5px 9px; font-size: .82rem; }
 }
 
@@ -181,7 +185,7 @@ section.block { padding: clamp(40px, 6vw, 64px) 0; }
 .tool-card .tag { font-size: .72rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
 
 /* ---------- Tool layout ---------- */
-.tool-head { padding: 34px 0 8px; }
+.tool-head { padding: 34px 20px 8px; }  /* keeps the h1 aligned with the panels below it */
 .tool-head h1 { margin-bottom: .25em; }
 .tool-head p { color: var(--ink-soft); max-width: 68ch; margin-bottom: 0; }
 .breadcrumb { font-size: .82rem; color: var(--ink-faint); margin-bottom: 12px; }
