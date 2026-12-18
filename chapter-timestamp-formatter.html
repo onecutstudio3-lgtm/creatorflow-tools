@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter Timestamp Formatter &amp; Validator — CreatorFlow Tools</title>
+<meta name="description" content="Paste a messy list of timestamps and get clean chapters for YouTube, Spotify and Apple Podcasts — sorted, de-duplicated and checked against each rule set. Free.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/chapter-timestamp-formatter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Chapter Timestamp Formatter &amp; Validator — CreatorFlow Tools">
+<meta property="og:description" content="Timestamps pasted from a transcript are never in the shape a chapter list needs. Sort, de-duplicate and reformat them for YouTube, Spotify and Apple Podcasts in one pass.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/chapter-timestamp-formatter.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=8">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Chapter Timestamp Formatter & Validator",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/chapter-timestamp-formatter.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Paste messy timestamps and get a clean chapter list: parsed from any common format, sorted, de-duplicated, checked against YouTube's 10-second, Spotify's 30-second and Apple Podcasts' 2-minute rules, and exported as a YouTube description, Spotify description, Apple chapter list, Markdown or CSV."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are YouTube's chapter requirements?",
+      "acceptedAnswer": { "@type": "Answer", "text": "YouTube's Video Chapters help page sets three format rules: the first timestamp must start at 00:00, the description needs at least three timestamps listed in ascending order, and each chapter must be at least 10 seconds long. Every timestamp needs its own line and a title. A channel also needs access to Advanced features, and chapters are unavailable on channels with an active strike." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why don't my chapters show even though the list looks right?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Four things break a list silently: it does not start at 00:00, it has fewer than three timestamps, one line is out of order, or two timestamps are less than 10 seconds apart. A timestamp written with a dot or a dash instead of colons is not read as a time, and a line with no title after the timestamp is ignored. If the list is clean, the channel may lack Advanced features access, or the video may be a Short, where YouTube documents no chapters at all." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do chapters have to cover the whole video?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. YouTube publishes no requirement that chapters cover every second, that the last chapter reach the end, or that gaps be filled. The only rules are the first timestamp at 00:00, at least three timestamps in ascending order, and 10 seconds minimum per chapter. Gaps between chapter starts are fine." }
+    },
+    {
+      "@type": "Question",
+      "name": "What chapter format does Spotify accept?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Write chapters in the episode description, one per line, with the timestamp first: (00:00) Intro or 00:00 Intro. Spotify accepts MM:SS and HH:MM:SS, with or without parentheses. There must be at least three chapters, the first at 00:00, in chronological order, in plain text without emoji or HTML. Spotify's own chapter editor also requires at least 30 seconds between chapter start times, and recommends titles under 40 characters." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Apple Podcasts ask for?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Apple takes chapters from the episode description, the RSS feed or the file's metadata, starting the first chapter at 00:00:00 with at least three chapters. Its best-practice guide adds: no more than six chapters per hour, chapters no shorter than two minutes, titles of no more than 45 characters and fewer than five words, title case, and numbers one to nine spelled out." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can one chapter list work on YouTube, Spotify and Apple Podcasts at once?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, if the chapters are paced for the strictest rule. Ten seconds is YouTube's floor, thirty seconds is Spotify's, and two minutes is what Apple recommends, so a list with every chapter two minutes or longer passes all three. The timestamp style still differs: 0:00 for YouTube and 00:00:00 for Apple, which this page writes for you." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which timestamp formats can I paste in?",
+      "acceptedAnswer": { "@type": "Answer", "text": "0:00, 00:12, 1:02:03, [3:05], (4:47), 1m 30s, 90s, 45 sec, and timestamps at the end of a line such as Outro 6:10. Leading bullets, dashes, pipes, brackets and question markers are stripped, and so are separators between the timestamp and the title. A timestamp written with a full stop or a dash between minutes and seconds is not recognised, because the platforms do not read it either." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my list sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The list is parsed and formatted inside your browser, nothing is uploaded, and there is no account or tracking script. Closing the tab clears it." }
+    }
+  ]
+}
+</script>
+<style>
+  /* Page-local styles for the chapter timestamp formatter */
+  .ct-shell { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); }
+  @media (max-width: 900px) { .ct-shell { grid-template-columns: minmax(0, 1fr); } }
+  .ct-shell > * { min-width: 0; }
+  [hidden] { display: none !important; }
+
+  .ct-hint { font-size: .78rem; color: var(--ink-faint); margin: 6px 0 0; line-height: 1.5; }
+  #ct-input {
+    min-height: 250px; resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .86rem; line-height: 1.7;
+  }
+  .ct-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .ct-opts { grid-template-columns: 1fr; } }
+  .ct-opts .field { margin-bottom: 0; }
+  .ct-checks-box { display: grid; gap: 6px; margin-top: 12px; }
+  .ct-checks-box label { display: flex; gap: 8px; align-items: flex-start; font-size: .84rem; color: var(--ink-soft); }
+  .ct-checks-box input[type="checkbox"] { margin: 4px 0 0; flex: none; }
+  .ct-checks-box span small { display: block; color: var(--ink-faint); font-size: .76rem; line-height: 1.45; }
+
+  .ct-hero { background: linear-gradient(135deg, #eef2ff, #ecfeff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; }
+  .ct-hero .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .ct-hero .v { font-size: 2.4rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .ct-hero .s { font-size: .84rem; color: var(--ink-soft); line-height: 1.55; }
+
+  .ct-platform { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; background: #fff; }
+  .ct-platform + .ct-platform { margin-top: 10px; }
+  .ct-platform-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .ct-platform-head h3 { margin: 0; font-size: .92rem; }
+  .ct-platform-head .badge { flex: none; }
+  .ct-checks { list-style: none; padding: 0; margin: 0; }
+  .ct-checks li { display: flex; gap: 9px; padding: 6px 0; border-bottom: 1px dashed var(--line); margin: 0; }
+  .ct-checks li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .ct-check-mark {
+    flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+    font-size: .7rem; font-weight: 800; margin-top: 2px;
+  }
+  .ct-check.is-fix .ct-check-mark { background: var(--red-soft); color: var(--red); }
+  .ct-check.is-watch .ct-check-mark { background: var(--amber-soft); color: var(--amber); }
+  .ct-check.is-pass .ct-check-mark { background: var(--green-soft); color: var(--green); }
+  .ct-check.is-idle .ct-check-mark { background: #f1f5f9; color: var(--ink-faint); }
+  .ct-checks strong { font-size: .82rem; font-weight: 600; color: var(--ink-soft); }
+  .ct-check.is-fix strong { color: var(--ink); }
+  .ct-checks p { margin: 2px 0 0; font-size: .76rem; color: var(--ink-faint); line-height: 1.5; }
+  .ct-check.is-pass p { display: none; }
+
+  .ct-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .ct-tab {
+    font: inherit; font-size: .8rem; font-weight: 600; color: var(--ink-soft);
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 11px; cursor: pointer;
+  }
+  .ct-tab:hover { border-color: var(--brand); color: var(--brand-dark); }
+  .ct-tab.is-active { background: var(--brand-soft); border-color: #c7d2fe; color: var(--brand-dark); }
+  .ct-output {
+    background: #0b1220; color: #e2e8f0; border-radius: 12px; padding: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .78rem; line-height: 1.7; white-space: pre-wrap; overflow-x: auto; margin: 0;
+    max-height: 340px; overflow-y: auto;
+  }
+
+  .ct-timeline { display: flex; gap: 2px; height: 26px; margin: 4px 0 10px; border-radius: 8px; overflow: hidden; background: #eef2f7; }
+  .ct-seg { display: block; height: 100%; background: linear-gradient(180deg, #818cf8, #4f46e5); }
+  .ct-seg.is-tight { background: linear-gradient(180deg, #fbbf24, #f59e0b); }
+  .ct-seg.is-short { background: linear-gradient(180deg, #fb7185, #ef4444); }
+  .ct-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .78rem; color: var(--ink-faint); margin-bottom: 16px; }
+  .ct-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+  table.ct-ref th, table.ct-ref td { white-space: normal; vertical-align: top; text-align: left; }
+  table.ct-ref td:first-child { font-weight: 650; }
+  table.ct-ref { min-width: 0; }
+  table.ct-rows td:first-child { width: 34px; }
+  .ct-empty { text-align: left !important; color: var(--ink-faint); }
+  .ct-auto { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--brand); }
+  .ct-src { font-size: .78rem; color: var(--ink-faint); line-height: 1.6; margin: 10px 0 0; }
+  .ct-src code { font-size: .76rem; }
+  .ct-formats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; padding: 0; list-style: none; }
+  .ct-formats li { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: .82rem; }
+  .ct-formats code { font-size: .82rem; }
+  .ct-formats span { color: var(--ink-faint); font-size: .78rem; }
+  @media (max-width: 560px) {
+    table.ct-ref th, table.ct-ref td { padding: 8px 8px; font-size: .82rem; }
+    .ct-hero .v { font-size: 2rem; }
+    .ct-output { font-size: .74rem; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Scripts</a>
+      <a href="rpm-calculator.html">RPM</a>
+      <a href="utm-builder.html">UTM</a>
+      <a href="aspect-ratio.html">Aspect</a>
+      <a href="video-bitrate-calculator.html">Bitrate</a>
+      <a href="youtube-title-checker.html">Titles</a>
+      <a href="engagement-rate-calculator.html">Engagement</a>
+      <a href="caption-length-checker.html">Captions</a>
+      <a href="rate-card-calculator.html">Rate Card</a>
+      <a href="thumbnail-ab-calculator.html">CTR Test</a>
+      <a href="voiceover-cost-calculator.html">Voiceover</a>
+      <a href="bio-length-checker.html">Profile</a>
+      <a href="affiliate-roas-calculator.html">ROAS</a>
+      <a href="email-subject-line-checker.html">Subject</a>
+      <a href="chapter-timestamp-formatter.html">Chapters</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Chapters</p>
+    <h1>Chapter Timestamp Formatter &amp; Validator</h1>
+    <p>A highlight list always arrives messy: brackets here, an hour-long timestamp there, the outro written before the middle, and one chapter four seconds after the previous one. Paste it and this page turns it into a chapter block YouTube, Spotify and Apple Podcasts each accept — parsed, sorted, de-duplicated, written in the timestamp style each platform wants, and checked against the rules they actually enforce.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell ct-shell">
+      <section class="panel" aria-labelledby="ct-inputs-h">
+        <div class="panel-title">
+          <h2 id="ct-inputs-h">Your list</h2>
+          <span class="badge gray">Any format</span>
+        </div>
+
+        <div class="field">
+          <label for="ct-input">Timestamps and titles, one per line</label>
+          <textarea id="ct-input" spellcheck="false" placeholder="0:00 Intro&#10;0:12 What a chapter actually is&#10;[2:31] The $0.03 clip&#10;1:04:20 Outro"></textarea>
+          <p class="ct-hint">Paste straight from a transcript, a notes app or an old description. Bullets, brackets, dashes and separators are stripped.</p>
+        </div>
+
+        <div class="field">
+          <label for="ct-duration">Runtime (optional)</label>
+          <input id="ct-duration" type="text" inputmode="numeric" placeholder="12:40" autocomplete="off">
+          <p class="ct-hint">The length of the video or episode, so the last chapter can be measured too. 12:40, 1:02:03 and 760 all work.</p>
+        </div>
+
+        <div class="ct-opts">
+          <div class="field">
+            <label for="ct-style">Timestamp style</label>
+            <select id="ct-style">
+              <option value="auto" selected>0:00 (h:mm:ss over an hour)</option>
+              <option value="mmss">00:00 always</option>
+              <option value="hms">00:00:00 always</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ct-sep">Between time and title</label>
+            <select id="ct-sep">
+              <option value=" " selected>Space</option>
+              <option value=" – ">En dash ( – )</option>
+              <option value=" | ">Pipe ( | )</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ct-checks-box">
+          <label><input type="checkbox" id="ct-sort" checked><span>Sort by timestamp<small>Out-of-order lines are re-sorted instead of breaking the list.</small></span></label>
+          <label><input type="checkbox" id="ct-zero" checked><span>Add a 0:00 chapter if the list starts later<small>YouTube and the podcast apps ignore a list that does not begin at zero.</small></span></label>
+          <label><input type="checkbox" id="ct-stripnum"><span>Strip leading numbers (1. / 01 – )<small>Spotify removes indexes from titles and Apple advises against them.</small></span></label>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="ct-sample">Load a messy sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="ct-clear">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="ct-results-h">
+        <div class="panel-title">
+          <h2 id="ct-results-h">The cleaned list</h2>
+          <span class="badge gray">Live</span>
+        </div>
+
+        <div class="ct-hero" aria-live="polite">
+          <div class="k"><span>Chapters in your list</span><span class="badge gray" id="ct-hero-badge">Waiting</span></div>
+          <div class="v" id="ct-hero-v">—</div>
+          <div class="s" id="ct-hero-sub">Paste a list of timestamps on the left — one per line, any of the formats below — and the clean block appears here.</div>
+        </div>
+
+        <div class="stat-grid" style="margin-top:14px;">
+          <div class="stat">
+            <div class="k">Chapters</div>
+            <div class="v" id="ct-st1-v">—</div>
+            <div class="s" id="ct-st1-s">timestamps found</div>
+          </div>
+          <div class="stat">
+            <div class="k">Runtime covered</div>
+            <div class="v" id="ct-st2-v">—</div>
+            <div class="s" id="ct-st2-s">last timestamp</div>
+          </div>
+          <div class="stat accent">
+            <div class="k">Shortest chapter</div>
+            <div class="v" id="ct-st3-v">—</div>
+            <div class="s" id="ct-st3-s">YouTube needs 10s</div>
+          </div>
+          <div class="stat">
+            <div class="k">Lines not used</div>
+            <div class="v" id="ct-st4-v">—</div>
+            <div class="s" id="ct-st4-s">untimed or duplicate</div>
+          </div>
+        </div>
+
+        <div class="panel-title" style="margin:18px 0 6px;">
+          <h3 style="font-size:.95rem;margin:0;">Rule checks</h3>
+          <span class="badge gray">Three platforms</span>
+        </div>
+
+        <div class="ct-platform">
+          <div class="ct-platform-head"><h3>YouTube chapters</h3><span class="badge gray" id="ct-verdict-yt">Waiting</span></div>
+          <ul class="ct-checks" id="ct-checks-yt" aria-live="polite"></ul>
+        </div>
+        <div class="ct-platform">
+          <div class="ct-platform-head"><h3>Spotify chapters</h3><span class="badge gray" id="ct-verdict-sp">Waiting</span></div>
+          <ul class="ct-checks" id="ct-checks-sp" aria-live="polite"></ul>
+        </div>
+        <div class="ct-platform">
+          <div class="ct-platform-head"><h3>Apple Podcasts</h3><span class="badge gray" id="ct-verdict-ap">Waiting</span></div>
+          <ul class="ct-checks" id="ct-checks-ap" aria-live="polite"></ul>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div class="panel-title" style="margin-bottom:8px;">
+            <h3 style="font-size:.95rem;margin:0;">Copy the block</h3>
+            <button class="btn btn-ghost btn-sm" type="button" id="ct-copy" data-label="Copy" disabled>Copy</button>
+          </div>
+          <div class="ct-tabs" role="tablist" aria-label="Output format">
+            <button class="ct-tab is-active" type="button" id="ct-tab-youtube" role="tab" aria-selected="true">YouTube</button>
+            <button class="ct-tab" type="button" id="ct-tab-spotify" role="tab" aria-selected="false">Spotify</button>
+            <button class="ct-tab" type="button" id="ct-tab-apple" role="tab" aria-selected="false">Apple</button>
+            <button class="ct-tab" type="button" id="ct-tab-markdown" role="tab" aria-selected="false">Markdown</button>
+            <button class="ct-tab" type="button" id="ct-tab-csv" role="tab" aria-selected="false">CSV</button>
+          </div>
+          <pre class="ct-output" id="ct-output">Paste a list of timestamps to get a chapter block.</pre>
+          <details class="ct-untimed-wrap" id="ct-untimed" hidden style="margin-top:12px;">
+            <summary style="font-size:.84rem;color:var(--ink-soft);cursor:pointer;"><strong id="ct-untimed-count">0</strong> line(s) had no timestamp and were left out</summary>
+            <ul class="small muted" id="ct-untimed-list" style="margin:8px 0 0;"></ul>
+          </details>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:26px;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="mt-0">Every chapter, after cleaning</h2>
+        <p>Timestamps are normalised to colons, duplicates are dropped, and each segment is measured against the next start. The bar is the whole runtime with the chapters drawn in proportion — red is under YouTube's 10 seconds, amber is under Spotify's 30.</p>
+      </div>
+      <div class="ct-timeline" id="ct-timeline" aria-hidden="true"></div>
+      <div class="ct-legend">
+        <span><i style="background:#4f46e5"></i>30 seconds or more</span>
+        <span><i style="background:#f59e0b"></i>under 30 seconds (Spotify)</span>
+        <span><i style="background:#ef4444"></i>under 10 seconds (YouTube)</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data ct-rows">
+          <caption>Start times as written into the block, the length of each chapter, and what a platform would say about it.</caption>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Start</th><th scope="col">Length</th><th scope="col">Title</th><th scope="col">Flags</th></tr>
+          </thead>
+          <tbody id="ct-rows">
+            <tr><td colspan="5" class="ct-empty">No chapters yet — paste a list to see it cleaned up here.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">What each platform actually asks for</h2>
+      <p class="muted small" style="max-width:76ch;">The same words, three rulebooks. These are the published requirements, read in December 2026 — not community guesses. Where a platform states a preference rather than a requirement, the table says so.</p>
+      <div class="table-wrap">
+        <table class="data ct-ref">
+          <caption>Chapter rules by platform (help pages read 18 December 2026).</caption>
+          <thead>
+            <tr><th scope="col">Platform</th><th scope="col">Where the list goes</th><th scope="col">Required</th><th scope="col">Also stated</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>YouTube</td>
+              <td>Description, one timestamp and title per line</td>
+              <td>First timestamp at 00:00 · at least 3 timestamps · ascending order · 10 seconds minimum per chapter</td>
+              <td>Needs access to Advanced features; unavailable on channels with an active strike. No maximum number of chapters and no published title limit.</td>
+            </tr>
+            <tr>
+              <td>Spotify</td>
+              <td>Episode description, or Podlove chapters in the RSS feed</td>
+              <td>At least 3 chapters · first at 00:00 · chronological · own line · plain text, no emoji or HTML</td>
+              <td>Its own editor requires 30 seconds between chapter starts. Titles ideally under 40 characters; leading indexes are removed.</td>
+            </tr>
+            <tr>
+              <td>Apple Podcasts</td>
+              <td>Episode description, RSS <code>&lt;podcast:chapters&gt;</code>, or file metadata</td>
+              <td>First chapter at 00:00:00 · at least 3 chapters</td>
+              <td>Best practice: no more than 6 chapters an hour, chapters at least 2 minutes, titles under 45 characters and fewer than five words.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ct-src">Sources: YouTube Help, <a href="https://support.google.com/youtube/answer/9884579" target="_blank" rel="noopener">Video Chapters</a> (read 18 December 2026); Spotify for Creators, <a href="https://support.spotify.com/us/creators/article/episode-chapters/" target="_blank" rel="noopener">Episode chapters</a>; Apple Podcasts for Creators, <a href="https://podcasters.apple.com/support/5482-using-chapters-on-apple-podcasts" target="_blank" rel="noopener">Chapters on Apple Podcasts</a>; Podcasting 2.0, <a href="https://podcasting2.org/docs/podcast-namespace/tags/chapters" target="_blank" rel="noopener">&lt;podcast:chapters&gt;</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">What you can paste in</h2>
+      <p class="muted small" style="max-width:74ch;">Each line is read for a time first, then for a title. Anything the parser recognises is normalised to colons; a full stop or a dash between minutes and seconds is deliberately not accepted, because no platform reads it as a time either.</p>
+      <ul class="ct-formats">
+        <li><code>0:12</code> <span>12 seconds</span></li>
+        <li><code>00:12</code> <span>same</span></li>
+        <li><code>1:02:03</code> <span>hour form</span></li>
+        <li><code>[3:05] Cold open</code> <span>brackets stripped</span></li>
+        <li><code>(4:47)</code> <span>parentheses stripped</span></li>
+        <li><code>1m 30s</code> <span>unit form</span></li>
+        <li><code>90s</code> <span>seconds only</span></li>
+        <li><code>Outro 6:10</code> <span>timestamp at the end</span></li>
+        <li><code>2:31 – Title</code> <span>dash separator</span></li>
+        <li><code>- 5:02 | Title</code> <span>bullet and pipe</span></li>
+      </ul>
+      <p class="ct-src">Times are rounded to the second, duplicates keep their first title, and lines with no timestamp at all are listed separately rather than thrown away.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>A chapter list is a promise about where things are</h2>
+
+      <p>Chapters are the cheapest navigation a video or an episode can carry: the viewer sees the shape of the thing before committing forty minutes to it. They are also the feature that fails most quietly. A wrong thumbnail still shows; a chapter list that breaks one rule disappears entirely, and nobody tells you which line was the problem.</p>
+
+      <p>YouTube's help page sets three format rules. The first timestamp must start at 00:00, the description needs at least three timestamps in ascending order, and each chapter must last at least ten seconds, with a title after every timestamp. A channel also needs access to Advanced features, and chapters switch off while a strike is active — which is why a perfect list can still show nothing, and why the first thing to check when chapters vanish is the channel.</p>
+
+      <p>There is a fourth, unwritten rule that catches more people than the published ones: timestamps are only read with colons. <code>4.30</code>, <code>4-30</code>, <code>4m30</code> and <code>4h30</code> are text, not times. This page normalises all of those shapes into <code>4:30</code>, because the platform never will.</p>
+
+      <p>The most repeated advice about chapters is also wrong: they do not have to cover the whole video. Nothing in YouTube's documentation asks the last chapter to reach the end or the gaps to be closed. The ten-second rule measures the distance between consecutive start times, which is why two timestamps six seconds apart remove the whole feature rather than shortening one chapter.</p>
+
+      <p>Podcasts have the same idea with different arithmetic. Spotify reads chapters from the description, in <code>MM:SS</code> or <code>HH:MM:SS</code>, with or without parentheses, at least three of them, in order, in plain text — no emoji, no HTML. Its own editor refuses starts less than thirty seconds apart. Apple Podcasts takes the same description list, or chapters from the feed or the file, and asks for a first chapter at <code>00:00:00</code>; its guide then recommends no more than six chapters an hour and no chapter shorter than two minutes.</p>
+
+      <p>That last number is the useful one. If every chapter runs two minutes or longer, one list passes YouTube's ten seconds, Spotify's thirty and Apple's two minutes without a second version.</p>
+
+      <p>Titles are read at a glance by someone deciding whether to skip: two to four words that name the segment beat a sentence that explains it. Spotify strips leading numbers and Apple asks for title case and spelled-out numbers, so a bare <em>1. Intro</em> is wasted effort in both places.</p>
+
+      <div class="callout">
+        <p><strong>The order that works:</strong> mark rough times while editing → paste the messy list → let it sort and de-duplicate → fix anything shorter than ten seconds → check the runtime so the last chapter is measured → copy the block for the platform you are publishing to → look at the published page, because chapters can take a few minutes to appear.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What are YouTube's chapter requirements?</summary>
+          <p>YouTube's Video Chapters help page sets three format rules: the first timestamp must start at 00:00, the description needs at least three timestamps listed in ascending order, and each chapter must be at least 10 seconds long. Every timestamp needs its own line and a title. A channel also needs access to Advanced features, and chapters are unavailable on channels with an active strike.</p>
+        </details>
+        <details>
+          <summary>Why don't my chapters show even though the list looks right?</summary>
+          <p>Four things break a list silently: it does not start at 00:00, it has fewer than three timestamps, one line is out of order, or two timestamps are less than 10 seconds apart. A timestamp written with a dot or a dash instead of colons is not read as a time, and a line with no title after the timestamp is ignored. If the list is clean, the channel may lack Advanced features access, or the video may be a Short, where YouTube documents no chapters at all.</p>
+        </details>
+        <details>
+          <summary>Do chapters have to cover the whole video?</summary>
+          <p>No. YouTube publishes no requirement that chapters cover every second, that the last chapter reach the end, or that gaps be filled. The only rules are the first timestamp at 00:00, at least three timestamps in ascending order, and 10 seconds minimum per chapter. Gaps between chapter starts are fine.</p>
+        </details>
+        <details>
+          <summary>What chapter format does Spotify accept?</summary>
+          <p>Write chapters in the episode description, one per line, with the timestamp first: <code>(00:00) Intro</code> or <code>00:00 Intro</code>. Spotify accepts MM:SS and HH:MM:SS, with or without parentheses. There must be at least three chapters, the first at 00:00, in chronological order, in plain text without emoji or HTML. Spotify's own chapter editor also requires at least 30 seconds between chapter start times, and recommends titles under 40 characters.</p>
+        </details>
+        <details>
+          <summary>What does Apple Podcasts ask for?</summary>
+          <p>Apple takes chapters from the episode description, the RSS feed or the file's metadata, starting the first chapter at 00:00:00 with at least three chapters. Its best-practice guide adds: no more than six chapters per hour, chapters no shorter than two minutes, titles of no more than 45 characters and fewer than five words, title case, and numbers one to nine spelled out.</p>
+        </details>
+        <details>
+          <summary>Can one chapter list work on YouTube, Spotify and Apple Podcasts at once?</summary>
+          <p>Yes, if the chapters are paced for the strictest rule. Ten seconds is YouTube's floor, thirty seconds is Spotify's, and two minutes is what Apple recommends, so a list with every chapter two minutes or longer passes all three. The timestamp style still differs — <code>0:00</code> for YouTube and <code>00:00:00</code> for Apple — and this page writes both from the same list.</p>
+        </details>
+        <details>
+          <summary>Which timestamp formats can I paste in?</summary>
+          <p><code>0:00</code>, <code>00:12</code>, <code>1:02:03</code>, <code>[3:05]</code>, <code>(4:47)</code>, <code>1m 30s</code>, <code>90s</code>, <code>45 sec</code>, and timestamps at the end of a line such as <code>Outro 6:10</code>. Leading bullets, dashes, pipes, brackets and question markers are stripped, and so are separators between the timestamp and the title. A timestamp written with a full stop or a dash between minutes and seconds is not recognised, because the platforms do not read it either.</p>
+        </details>
+        <details>
+          <summary>Is my list sent anywhere?</summary>
+          <p>No. The list is parsed and formatted inside your browser, nothing is uploaded, and there is no account or tracking script. Closing the tab clears it.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">From the chapter list to the episode around it</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>Short-Form Script Timer &amp; Word Counter</h3>
+            <p>Chapter marks come from the edit, and the edit comes from a runtime. Time the script before you cut to it.</p>
+            <a class="card-link" href="script-timer.html">Time a script <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>YouTube Title &amp; Description Length Checker</h3>
+            <p>The chapter block shares the description with everything else. Check the 5,000-character field and the title before pasting both.</p>
+            <a class="card-link" href="youtube-title-checker.html">Check a description <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Voiceover &amp; Podcast Estimator</h3>
+            <p>Finished minutes, booth and editing hours, a fee range and the delivery file size for the episode those chapters belong to.</p>
+            <a class="card-link" href="voiceover-cost-calculator.html">Quote an episode <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Video File Size &amp; Bitrate Estimator</h3>
+            <p>A long episode with chapters is usually a long upload. Check that the export fits the limit and the connection.</p>
+            <a class="card-link" href="video-bitrate-calculator.html">Size an export <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-video-generator-pricing-2026.html" target="_blank" rel="noopener">AI video generator pricing in 2026 ↗</a> — where a long-form episode gets cut into ten-second clips, and what each one costs.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-retention-stayed-to-watch.html" target="_blank" rel="noopener">YouTube Shorts retention: how to read Stayed to watch ↗</a> — chapters and hooks are both navigation; one inside the video, one at the start.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/tiktok-creator-rewards-requirements-rpm.html" target="_blank" rel="noopener">TikTok Creator Rewards in 2026 ↗</a> — the one-minute line, which decides whether a clip is long enough to chapter at all.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-music-copyright-creator-pool.html" target="_blank" rel="noopener">YouTube Shorts music copyright in 2026 ↗</a> — what a claim does to the same long video your chapters sit in.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="video-bitrate-calculator.html">Video File Size &amp; Bitrate Estimator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+          <li><a href="engagement-rate-calculator.html">Engagement Rate Calculator</a></li>
+          <li><a href="caption-length-checker.html">Caption Length Checker</a></li>
+          <li><a href="rate-card-calculator.html">Rate Card &amp; Brand Deal Estimator</a></li>
+          <li><a href="thumbnail-ab-calculator.html">Thumbnail CTR &amp; A/B Test Calculator</a></li>
+          <li><a href="voiceover-cost-calculator.html">Voiceover &amp; Podcast Estimator</a></li>
+          <li><a href="bio-length-checker.html">Bio &amp; Profile Field Checker</a></li>
+          <li><a href="affiliate-roas-calculator.html">Affiliate Commission &amp; ROAS Calculator</a></li>
+          <li><a href="email-subject-line-checker.html">Email Subject Line Checker</a></li>
+          <li><a href="chapter-timestamp-formatter.html">Chapter Timestamp Formatter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube, Google, Spotify or Apple. Platform rules are quoted from their help pages and can change without notice.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/chapter-timestamp-formatter.js?v=1"></script>
+</body>
+</html>
