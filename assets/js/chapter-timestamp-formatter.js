@@ -438,11 +438,12 @@
 
   function buildOutputs(list, opts, gaps) {
     function stamp(s) { return clock(s, 'auto', false); }
+    function styled(s) { return clock(s, opts.style, opts.style !== 'auto'); }
     var out = {};
-    out.youtube = list.map(function (c) { return stamp(c.sec) + opts.sep + (c.title || 'Untitled'); }).join('\n');
+    out.youtube = list.map(function (c) { return styled(c.sec) + opts.sep + (c.title || 'Untitled'); }).join('\n');
     out.spotify = list.map(function (c) { return '(' + clock(c.sec, 'auto', true) + ') ' + (c.title || 'Untitled'); }).join('\n');
     out.apple = list.map(function (c) { return clock(c.sec, 'hms', true) + ' ' + (c.title || 'Untitled'); }).join('\n');
-    out.markdown = list.map(function (c) { return '- **' + stamp(c.sec) + '** ' + (c.title || 'Untitled'); }).join('\n');
+    out.markdown = list.map(function (c) { return '- **' + styled(c.sec) + '** ' + (c.title || 'Untitled'); }).join('\n');
     out.csv = 'start,timestamp,length_seconds,title\n' + list.map(function (c, i) {
       var g = gaps && gaps[i] !== null && gaps[i] !== undefined ? gaps[i] : '';
       return [c.sec, stamp(c.sec), g, '"' + String(c.title || '').replace(/"/g, '""') + '"'].join(',');
