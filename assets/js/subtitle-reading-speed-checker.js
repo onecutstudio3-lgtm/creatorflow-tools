@@ -898,9 +898,9 @@
     }
     if (!a.n) {
       set('sr-st1', '\u2014', 'cues in the file');
-      set('sr-st2', '\u2014', 'no limits set');
-      set('sr-st3', '\u2014', 'longest line');
-      set('sr-st4', '\u2014', 'shortest cue');
+      set('sr-st2', '\u2014', a.mode === 'cps' ? 'limit ' + a.limits.cps + ' CPS' : (a.mode === 'wpm' ? 'limit ' + a.limits.wpm + ' WPM' : 'no speed limit'));
+      set('sr-st3', '\u2014', a.limits.charsPerLine !== null ? 'limit ' + a.limits.charsPerLine + ' chars' : 'longest line');
+      set('sr-st4', '\u2014', a.limits.minDur !== null ? 'min ' + fmt2(a.limits.minDur) + ' s' : 'shortest cue');
       return;
     }
     set('sr-st1', String(a.n), a.measured ? fmt1(a.totalDur) + ' s on screen' : 'no valid durations');
