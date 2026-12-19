@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtitle Reading Speed &amp; Cue Checker (SRT / VTT) — CreatorFlow Tools</title>
+<meta name="description" content="Paste an SRT or WebVTT file to check subtitle reading speed in CPS and WPM, line length, line count and timing against Netflix, BBC, TED and DCMP rules.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/subtitle-reading-speed-checker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Subtitle Reading Speed &amp; Cue Checker (SRT / VTT) — CreatorFlow Tools">
+<meta property="og:description" content="Every cue checked for reading speed, line length, line count, duration and overlaps — against the Netflix, BBC, TED and DCMP guides — with one-click fixes.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/subtitle-reading-speed-checker.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=11">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Subtitle Reading Speed & Cue Checker",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/subtitle-reading-speed-checker.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Paste an SRT or WebVTT subtitle file and check every cue's reading speed in characters per second or words per minute, line length, line count, duration and overlaps against the Netflix English, BBC, TED and DCMP guides, then re-wrap, split, borrow gap time and trim overlaps."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good reading speed for subtitles?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Netflix's English Timed Text Style Guide sets a ceiling of 20 characters per second for adult programs and 17 for children's programs. The BBC recommends 160–180 words per minute. TED caps subtitles at 21 characters per second. DCMP's educational captioning guide allows up to 130, 140 and 160 words per minute for lower, middle and upper-level material. Most English-language delivery specs fall between 17 and 21 characters per second." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Netflix count spaces and punctuation toward the character limit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Netflix's partner help page on reading speed says spaces and punctuation are counted by its software toward both the character count and the reading-speed limit. This checker counts them the same way; the line break between two lines is not counted as a character." }
+    },
+    {
+      "@type": "Question",
+      "name": "What are Netflix's subtitle duration and line rules?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Netflix's Timed Text Style Guide: General Requirements sets a minimum duration of 5/6 of a second per subtitle event, a maximum of 7 seconds, and two lines maximum. The English (US) guide adds 42 characters per line, up to 20 characters per second for adult programs and 17 for children's programs, and prefers a bottom-heavy two-line break before conjunctions and prepositions." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the BBC recommend for subtitles?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The BBC Subtitle Guidelines (version 1.2.5, March 2026) recommend a reading speed of 160–180 words per minute, or roughly 0.33 to 0.375 seconds per word, and ask for a minimum of about 0.3 seconds per word. Broadcast lines are limited to 37 characters; online, a line is about 68% of a 16:9 frame, equivalent to roughly 25 characters in vertical 9:16. Two lines are recommended in landscape and square video, three in vertical video. A gap between cues, if left, must be at least one second, preferably 1.5." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does YouTube enforce a subtitle reading speed or line length?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. YouTube's help page on supported subtitle files lists the formats it accepts (SRT, SBV, MPL2, LRC and others in UTF-8) and the caption editor, but publishes no characters-per-second, line-length or line-count limit for uploaded files. The Netflix, TED and BBC numbers are the bar subtitle editors and distributors use. YouTube's own automatic captions often run above 20 characters per second and put a line's end time past the next line's start." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my downloaded SRT show overlapping cues?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Rolling captions. Automatic captions roll: each line stays on screen past the moment the next line appears, so the file writes an end time after the next cue's start. Until you trim those ends to the next cue's start, the on-screen time looks longer than a viewer actually has. Trimming a cue makes it shorter, so its reading speed rises — check the speed again after trimming." }
+    },
+    {
+      "@type": "Question",
+      "name": "If a cue is too fast, does splitting it into two cues help?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not by itself. If the words and the time are split in the same proportion, each half runs at the same characters per second as the original. Splitting is for cues that carry more text than the line grid can hold. To lower a reading speed, borrow free time from the gap around the cue or shorten the text." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my subtitle file uploaded or stored anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The file is parsed and measured inside your browser, nothing is uploaded, and there is no account, cookie or tracking script. Closing the tab clears it." }
+    }
+  ]
+}
+</script>
+<style>
+  /* Page-local styles for the subtitle reading speed checker */
+  .sr-shell { grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr); }
+  @media (max-width: 900px) { .sr-shell { grid-template-columns: minmax(0, 1fr); } }
+  .sr-shell > * { min-width: 0; }
+  [hidden] { display: none !important; }
+
+  .sr-hint { font-size: .78rem; color: var(--ink-faint); margin: 6px 0 0; line-height: 1.5; }
+  #sr-input {
+    min-height: 260px; resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .8rem; line-height: 1.65;
+  }
+  .sr-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 560px) { .sr-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sr-rules .field { margin-bottom: 0; }
+  .sr-rules label { font-size: .7rem; text-transform: uppercase; letter-spacing: .03em; color: var(--ink-faint); margin-bottom: 4px; }
+  .sr-rules input { padding: 7px 9px; font-size: .88rem; }
+
+  .sr-hero { background: linear-gradient(135deg, #eef2ff, #ecfeff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; }
+  .sr-hero .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .sr-hero .v { font-size: 2.4rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .sr-hero .s { font-size: .84rem; color: var(--ink-soft); line-height: 1.55; }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); }
+
+  .sr-checks { list-style: none; padding: 0; margin: 0; }
+  .sr-checks li { display: flex; gap: 9px; padding: 7px 0; border-bottom: 1px dashed var(--line); margin: 0; }
+  .sr-checks li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .sr-check-mark {
+    flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+    font-size: .68rem; font-weight: 800; margin-top: 2px;
+  }
+  .sr-check.is-fix .sr-check-mark { background: var(--red-soft); color: var(--red); }
+  .sr-check.is-watch .sr-check-mark { background: var(--amber-soft); color: var(--amber); }
+  .sr-check.is-pass .sr-check-mark { background: var(--green-soft); color: var(--green); }
+  .sr-check.is-idle .sr-check-mark { background: #f1f5f9; color: var(--ink-faint); }
+  .sr-checks strong { font-size: .82rem; font-weight: 600; color: var(--ink-soft); }
+  .sr-check.is-fix strong { color: var(--ink); }
+  .sr-checks p { margin: 2px 0 0; font-size: .76rem; color: var(--ink-faint); line-height: 1.5; }
+  .sr-check.is-pass p { display: none; }
+  .sr-check.is-idle p { display: none; }
+
+  .sr-fix-note { font-size: .82rem; color: var(--ink-soft); margin: 10px 0 0; min-height: 1.2em; }
+  .sr-fix-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  table.sr-rows { min-width: 640px; }
+  table.sr-rows td.sr-flags { white-space: normal; text-align: left; min-width: 130px; }
+  table.sr-rows td.sr-time { white-space: nowrap; }
+  table.sr-rows tbody tr.is-fix td { background: #fffafa; }
+  table.sr-rows tbody tr.is-watch td { background: #fffdf5; }
+  table.sr-rows tbody tr.is-fix:hover td { background: #fff5f5; }
+  table.sr-rows tbody tr.is-watch:hover td { background: #fffbeb; }
+  .sr-flag { display: inline-block; font-size: .68rem; font-weight: 700; border-radius: 999px; padding: 1px 7px; white-space: nowrap; margin: 1px 2px 1px 0; }
+  .sr-flag.is-fix { background: var(--red-soft); color: var(--red); }
+  .sr-flag.is-watch { background: var(--amber-soft); color: var(--amber); }
+  .sr-empty { text-align: left !important; color: var(--ink-faint); }
+
+  table.sr-ref th, table.sr-ref td { white-space: normal; vertical-align: top; text-align: left; }
+  table.sr-ref td:first-child { font-weight: 650; }
+  table.sr-ref { min-width: 680px; }
+  .sr-src { font-size: .78rem; color: var(--ink-faint); line-height: 1.6; margin: 10px 0 0; }
+  .sr-src code { font-size: .76rem; }
+
+  @media (max-width: 560px) {
+    table.sr-rows { min-width: 0; }
+    table.sr-rows th:nth-child(2), table.sr-rows td:nth-child(2) { display: none; }
+    table.sr-rows th, table.sr-rows td { padding: 7px 5px; font-size: .76rem; }
+    table.sr-rows td.sr-flags { min-width: 78px; }
+    table.sr-ref th, table.sr-ref td { padding: 8px 8px; font-size: .82rem; }
+    .sr-hero .v { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Scripts</a>
+      <a href="rpm-calculator.html">RPM</a>
+      <a href="utm-builder.html">UTM</a>
+      <a href="aspect-ratio.html">Aspect</a>
+      <a href="video-bitrate-calculator.html">Bitrate</a>
+      <a href="youtube-title-checker.html">Titles</a>
+      <a href="engagement-rate-calculator.html">Engagement</a>
+      <a href="caption-length-checker.html">Captions</a>
+      <a href="rate-card-calculator.html">Rate Card</a>
+      <a href="thumbnail-ab-calculator.html">CTR Test</a>
+      <a href="voiceover-cost-calculator.html">Voiceover</a>
+      <a href="bio-length-checker.html">Profile</a>
+      <a href="affiliate-roas-calculator.html">ROAS</a>
+      <a href="email-subject-line-checker.html">Subject</a>
+      <a href="chapter-timestamp-formatter.html">Chapters</a>
+      <a href="subtitle-reading-speed-checker.html">Subtitles</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Subtitles</p>
+    <h1>Subtitle Reading Speed &amp; Cue Checker</h1>
+    <p>A subtitle file can be perfectly in sync and still unreadable: 70 characters on one line, three lines stacked in the lower third, or a cue that is gone before the eye reaches the end of it. Paste an SRT or WebVTT file and every cue is measured against the limits you pick — reading speed in characters per second or words per minute, characters per line, lines per cue, duration and overlaps — with the Netflix, BBC, TED and DCMP guides built in, and one-click fixes for the layout problems.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell sr-shell">
+      <section class="panel" aria-labelledby="sr-inputs-h">
+        <div class="panel-title">
+          <h2 id="sr-inputs-h">Your subtitle file</h2>
+          <span class="badge gray">SRT or VTT</span>
+        </div>
+
+        <div class="field">
+          <label for="sr-preset">Guide / limits</label>
+          <select id="sr-preset">
+            <option value="netflix-adult" selected>Netflix English · Adult — 20 CPS, 42 chars, 2 lines</option>
+            <option value="netflix-kids">Netflix English · Children's — 17 CPS, 42 chars, 2 lines</option>
+            <option value="ted">TED talks — 21 CPS, 42 chars, 2 lines</option>
+            <option value="bbc-broadcast">BBC broadcast 16:9 — 180 WPM, 37 chars, 2 lines</option>
+            <option value="bbc-vertical">BBC vertical 9:16 — 180 WPM, 25 chars, 3 lines</option>
+            <option value="dcmp">DCMP educational — 160 WPM, 32 chars, 2 lines</option>
+            <option value="custom">Custom limits</option>
+          </select>
+          <p class="sr-hint">Editing any number below switches the guide to Custom.</p>
+        </div>
+
+        <div class="sr-rules">
+          <div class="field">
+            <label for="sr-max-cps">Max CPS</label>
+            <input id="sr-max-cps" type="number" min="0" step="0.1" inputmode="decimal" value="20" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sr-max-wpm">Max WPM</label>
+            <input id="sr-max-wpm" type="number" min="0" step="1" inputmode="numeric" value="" placeholder="—" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sr-cpl">Chars per line</label>
+            <input id="sr-cpl" type="number" min="0" step="1" inputmode="numeric" value="42" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sr-max-lines">Max lines</label>
+            <input id="sr-max-lines" type="number" min="0" step="1" inputmode="numeric" value="2" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sr-min-dur">Min seconds</label>
+            <input id="sr-min-dur" type="number" min="0" step="0.01" inputmode="decimal" value="0.83" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sr-max-dur">Max seconds</label>
+            <input id="sr-max-dur" type="number" min="0" step="0.1" inputmode="decimal" value="7" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sr-input">Subtitle text — SRT or WebVTT</label>
+          <textarea id="sr-input" spellcheck="false" placeholder="1&#10;00:00:01,000 --> 00:00:03,400&#10;Most creators paste a subtitle file&#10;&#10;2&#10;00:00:03,500 --> 00:00:05,200&#10;and never check how fast it reads."></textarea>
+          <p class="sr-hint">Paste a whole file. Cue numbers, WebVTT headers, <code>NOTE</code> blocks and <code>&lt;i&gt;</code>/<code>&lt;v&gt;</code> tags are handled; the file stays in your browser.</p>
+          <p class="sr-hint" id="sr-parse-note" hidden></p>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="sr-sample">Load a messy sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sr-clear">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="sr-results-h">
+        <div class="panel-title">
+          <h2 id="sr-results-h">The check</h2>
+          <span class="badge gray">Live</span>
+        </div>
+
+        <div class="sr-hero" aria-live="polite">
+          <div class="k"><span>Cues flagged</span><span class="badge gray" id="sr-hero-badge">Waiting</span></div>
+          <div class="v" id="sr-hero-v">—</div>
+          <div class="s" id="sr-hero-sub">Paste an SRT or WebVTT file on the left — or load the sample — and every cue is measured against the limits you picked.</div>
+        </div>
+
+        <div class="stat-grid" style="margin-top:14px;">
+          <div class="stat">
+            <div class="k">Cues</div>
+            <div class="v" id="sr-st1-v">—</div>
+            <div class="s" id="sr-st1-s">cues in the file</div>
+          </div>
+          <div class="stat">
+            <div class="k">Worst speed</div>
+            <div class="v" id="sr-st2-v">—</div>
+            <div class="s" id="sr-st2-s">no limits set</div>
+          </div>
+          <div class="stat">
+            <div class="k">Longest line</div>
+            <div class="v" id="sr-st3-v">—</div>
+            <div class="s" id="sr-st3-s">longest line</div>
+          </div>
+          <div class="stat accent">
+            <div class="k">Shortest cue</div>
+            <div class="v" id="sr-st4-v">—</div>
+            <div class="s" id="sr-st4-s">shortest cue</div>
+          </div>
+        </div>
+
+        <div class="panel-title" style="margin:18px 0 4px;">
+          <h3 style="font-size:.95rem;margin:0;">Rule checks</h3>
+          <span class="badge gray">Live</span>
+        </div>
+        <ul class="sr-checks" id="sr-checks" aria-live="polite"></ul>
+
+        <div class="output-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="sr-copy-srt" data-label="Copy SRT" disabled>Copy SRT</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sr-copy-report" data-label="Copy report" disabled>Copy report</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:26px;padding-bottom:0;">
+    <div class="wrap">
+      <div class="panel">
+        <div class="panel-title" style="margin-bottom:8px;">
+          <h2 style="font-size:1.05rem;margin:0;">Fix the layout in one click</h2>
+          <span class="badge gray">SRT output</span>
+        </div>
+        <p class="small muted" style="margin:0 0 12px;">Each button rewrites the file in the box above as a clean SRT, so you can check the numbers after every step. One undo is kept.</p>
+        <div class="sr-fix-row">
+          <button class="btn btn-ghost btn-sm" type="button" id="sr-fix-reflow">Reflow lines</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sr-fix-split">Split long cues</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sr-fix-borrow">Borrow gap time</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sr-fix-trim">Trim overlaps</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="sr-undo" disabled>Undo</button>
+        </div>
+        <p class="sr-fix-note" id="sr-fix-note" aria-live="polite"></p>
+        <ul class="small muted" style="margin:10px 0 0;">
+          <li><strong>Reflow lines</strong> re-wraps each cue at the character limit without touching its timing — a 77-character line becomes two balanced lines.</li>
+          <li><strong>Split long cues</strong> divides any cue that carries more text than the line grid holds (lines × characters) into two or more cues, sharing the time by character count.</li>
+          <li><strong>Borrow gap time</strong> extends a fast cue into the empty gap after it (then before it) up to the time it needs, never overlapping a neighbour.</li>
+          <li><strong>Trim overlaps</strong> cuts each overlapping cue's end at the next cue's start — which makes the shortened cue read faster, so check the speed again.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:26px;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="mt-0">Every cue, measured</h2>
+        <p>Reading speed is the characters in a cue divided by its seconds on screen — spaces and punctuation included, line breaks not counted. A cue within 10% of the speed limit is marked <em>near limit</em>; over it is <em>too fast</em>.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data sr-rows">
+          <caption>One row per subtitle cue, in file order. Times are start → end; speed is the measure the selected guide uses.</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Time</th>
+              <th scope="col">Dur</th>
+              <th scope="col">Chars</th>
+              <th scope="col" id="sr-th-speed">CPS</th>
+              <th scope="col">Lines</th>
+              <th scope="col">Flags</th>
+            </tr>
+          </thead>
+          <tbody id="sr-rows">
+            <tr><td colspan="7" class="sr-empty">No cues yet — paste an SRT or WebVTT file to see every cue measured here.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">What the guides actually say</h2>
+      <p class="muted small" style="max-width:76ch;">Four published style guides, four ways of measuring the same idea. Where a guide states a preference rather than a requirement, the table says so. All values were read from the sources below in December 2026.</p>
+      <div class="table-wrap">
+        <table class="data sr-ref">
+          <caption>Subtitle reading speed, line and duration rules by guide (checked 19 December 2026).</caption>
+          <thead>
+            <tr><th scope="col">Guide</th><th scope="col">Reading speed</th><th scope="col">Characters per line</th><th scope="col">Lines</th><th scope="col">Duration &amp; other rules</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Netflix — English (US) + General Requirements</td>
+              <td>Adult: up to 20 CPS · Children's: up to 17 CPS. Spaces and punctuation count.</td>
+              <td>42</td>
+              <td>2 max</td>
+              <td>Minimum 5/6 s (0.83 s; e.g. 20 frames at 24 fps) · Maximum 7 s per event. Prefer one line; bottom-heavy two-line breaks before conjunctions and prepositions.</td>
+            </tr>
+            <tr>
+              <td>BBC — Subtitle Guidelines v1.2.5 (Mar 2026)</td>
+              <td>160–180 WPM (0.33–0.375 s per word); aim for a minimum of about 0.3 s per word.</td>
+              <td>37 broadcast (Teletext). Online: 68% of a 16:9 frame; about 25 is the guide for 9:16 vertical.</td>
+              <td>2 landscape / square · 3 vertical</td>
+              <td>No fixed duration limit. A gap between cues, if left, must be at least 1 s, preferably 1.5 s.</td>
+            </tr>
+            <tr>
+              <td>TED — Subtitling Tips</td>
+              <td>21 CPS maximum</td>
+              <td>42</td>
+              <td>2 max</td>
+              <td>Break lines over 42 characters into two lines as close in length as possible; keep linguistic wholes together.</td>
+            </tr>
+            <tr>
+              <td>DCMP — Captioning Key</td>
+              <td>Lower-level 130 WPM · Middle 140 WPM · Upper 160 WPM (optimal maximum).</td>
+              <td>32 (including spaces)</td>
+              <td>2 preferred</td>
+              <td>Minimum 40 frames (about 1.3 s at 30 fps) · Maximum 6 s.</td>
+            </tr>
+            <tr>
+              <td>YouTube — Help</td>
+              <td>Not published</td>
+              <td>Not published</td>
+              <td>Not published</td>
+              <td>Accepts SRT, SBV, MPsub, LRC and other basic formats in UTF-8. No reading-speed or line limit is enforced on upload.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sr-src">Sources: Netflix Partner Help Center, <a href="https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide" target="_blank" rel="noopener">English (USA) Timed Text Style Guide</a>, <a href="https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements" target="_blank" rel="noopener">General Requirements</a> and <a href="https://partnerhelp.netflixstudios.com/hc/en-us/articles/115001352212-How-is-reading-speed-measured-Do-punctuation-and-spaces-count" target="_blank" rel="noopener">How is reading speed measured?</a>; BBC, <a href="https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles" target="_blank" rel="noopener">Subtitle Guidelines</a> (v1.2.5, March 2026); TED, <a href="https://www.ted.com/participate/translate/subtitling-tips" target="_blank" rel="noopener">Subtitling Tips</a>; DCMP <a href="https://dcmp.org/learn/captioningkey/601" target="_blank" rel="noopener">Captioning Key — Presentation Rate</a> and <a href="https://dcmp.org/learn/captioningkey/597" target="_blank" rel="noopener">Text</a>; YouTube Help, <a href="https://support.google.com/youtube/answer/2734698" target="_blank" rel="noopener">Supported subtitle and closed caption files</a>. Style guides are revised from time to time — confirm the current version of the one your distributor names.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>Reading speed is the one subtitle problem you can catch before upload</h2>
+
+      <p>A subtitle file can look finished and still fail the person reading it. The text is in sync and the timing lines up — and then a line of 70 characters appears for two seconds and the viewer gives up halfway. Reading speed is the number that catches that: the characters in a cue divided by the seconds it stays on screen.</p>
+
+      <p>Netflix's English Timed Text Style Guide is the most widely borrowed set. Its software counts spaces and punctuation as characters, sets adult programs at up to 20 characters per second (17 for children's), caps a line at 42 characters and a cue at two lines, and its General Requirements put every subtitle event between 5/6 of a second and 7 seconds. A line break does not count, which is why re-wrapping the same words into two lines lowers the character count by one per break.</p>
+
+      <p>The BBC measures words instead. Its Subtitle Guidelines recommend 160–180 words per minute — roughly 0.33 to 0.375 seconds per word. Broadcast lines stop at 37 characters; for vertical 9:16 video the guide points to about 25 characters across and allows three lines. TED's subtitling tips keep the Netflix shape — 42 characters, two lines — with a ceiling of 21 characters per second. DCMP's Captioning Key, for educational media, is stricter still: 130 words per minute for lower-level material, 140 for middle, 160 for upper-level, captions held at least 40 frames and no more than six seconds.</p>
+
+      <p>YouTube, where most short-form subtitles end up, publishes none of this: its help page lists the formats it accepts, not a reading-speed limit. Passing the Netflix numbers is a choice you make for your viewer, not a rule YouTube enforces.</p>
+
+      <p>Three details catch people out. Splitting a fast cue does not make it slower: divide the text and the time in the same proportion and each half runs at the same characters per second. What lowers a rate is more time — borrowing the empty gap after the cue — or fewer words. Downloaded auto-captions roll, so each line's end time runs past the next line's start and shows up as overlaps. And re-wrapping a long line fixes the break, not the timing; the cue can still be too fast.</p>
+
+      <p>The order that works: paste the file → pick the guide your distributor or audience implies → read the checks from the top → re-wrap lines → split cues that hold too much text → borrow gap time around fast cues → trim overlaps → compress whatever is still over 20 CPS. Then export the cleaned SRT.</p>
+
+      <div class="callout">
+        <p><strong>The rule of thumb:</strong> if a cue is over the limit, it needs either more seconds (a gap to borrow, or a longer hold) or fewer characters. No layout change will do it for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What is a good reading speed for subtitles?</summary>
+          <p>Netflix's English Timed Text Style Guide sets a ceiling of 20 characters per second for adult programs and 17 for children's programs. The BBC recommends 160–180 words per minute. TED caps subtitles at 21 characters per second. DCMP's educational captioning guide allows up to 130, 140 and 160 words per minute for lower, middle and upper-level material. Most English-language delivery specs fall between 17 and 21 characters per second.</p>
+        </details>
+        <details>
+          <summary>Does Netflix count spaces and punctuation toward the character limit?</summary>
+          <p>Yes. Netflix's partner help page on reading speed says spaces and punctuation are counted by its software toward both the character count and the reading-speed limit. This checker counts them the same way; the line break between two lines is not counted as a character.</p>
+        </details>
+        <details>
+          <summary>What are Netflix's subtitle duration and line rules?</summary>
+          <p>Netflix's Timed Text Style Guide: General Requirements sets a minimum duration of 5/6 of a second per subtitle event, a maximum of 7 seconds, and two lines maximum. The English (US) guide adds 42 characters per line, up to 20 characters per second for adult programs and 17 for children's programs, and prefers a bottom-heavy two-line break before conjunctions and prepositions.</p>
+        </details>
+        <details>
+          <summary>What does the BBC recommend for subtitles?</summary>
+          <p>The BBC Subtitle Guidelines (version 1.2.5, March 2026) recommend a reading speed of 160–180 words per minute, or roughly 0.33 to 0.375 seconds per word, and ask for a minimum of about 0.3 seconds per word. Broadcast lines are limited to 37 characters; online, a line is about 68% of a 16:9 frame, equivalent to roughly 25 characters in vertical 9:16. Two lines are recommended in landscape and square video, three in vertical video. A gap between cues, if left, must be at least one second, preferably 1.5.</p>
+        </details>
+        <details>
+          <summary>Does YouTube enforce a subtitle reading speed or line length?</summary>
+          <p>No. YouTube's help page on supported subtitle files lists the formats it accepts (SRT, SBV, MPsub, LRC and other basic formats in UTF-8) and the caption editor, but publishes no characters-per-second, line-length or line-count limit for uploaded files. The Netflix, TED and BBC numbers are the bar subtitle editors and distributors use. YouTube's own automatic captions often run above 20 characters per second and put a line's end time past the next line's start.</p>
+        </details>
+        <details>
+          <summary>Why does my downloaded SRT show overlapping cues?</summary>
+          <p>Rolling captions. Automatic captions roll: each line stays on screen past the moment the next line appears, so the file writes an end time after the next cue's start. Until you trim those ends to the next cue's start, the on-screen time looks longer than a viewer actually has. Trimming a cue makes it shorter, so its reading speed rises — check the speed again after trimming.</p>
+        </details>
+        <details>
+          <summary>If a cue is too fast, does splitting it into two cues help?</summary>
+          <p>Not by itself. If the words and the time are split in the same proportion, each half runs at the same characters per second as the original. Splitting is for cues that carry more text than the line grid can hold. To lower a reading speed, borrow free time from the gap around the cue or shorten the text.</p>
+        </details>
+        <details>
+          <summary>Is my subtitle file uploaded or stored anywhere?</summary>
+          <p>No. The file is parsed and measured inside your browser, nothing is uploaded, and there is no account, cookie or tracking script. Closing the tab clears it.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">From the subtitle file to the rest of the upload</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>Social Caption Length &amp; Line-Break Checker</h3>
+            <p>The caption under the video has its own character limits and fold points on eight platforms. Check that one next.</p>
+            <a class="card-link" href="caption-length-checker.html">Check a caption <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Short-Form Script Timer &amp; Word Counter</h3>
+            <p>The script sets the pace the subtitles have to keep up with. Time it before you record or edit.</p>
+            <a class="card-link" href="script-timer.html">Time a script <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Chapter Timestamp Formatter &amp; Validator</h3>
+            <p>Long uploads need chapters as well as subtitles. Clean a messy timestamp list for YouTube, Spotify and Apple Podcasts.</p>
+            <a class="card-link" href="chapter-timestamp-formatter.html">Clean up chapters <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Voiceover &amp; Podcast Estimator</h3>
+            <p>Finished minutes, booth and editing hours, a fee range and the delivery file size for the track the subtitles sit on.</p>
+            <a class="card-link" href="voiceover-cost-calculator.html">Quote a recording <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-ai-disclosure-rules-2026.html" target="_blank" rel="noopener">YouTube AI disclosure in 2026: Shorts labels, auto-detection and what gets demonetized ↗</a> — the rules that apply to the same upload, read from YouTube's own pages.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-dubbing-youtube-shorts-cost.html" target="_blank" rel="noopener">AI dubbing for YouTube Shorts: what it really costs in 2026 ↗</a> — when a clip gets a second language track, the subtitles need the same review.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-shorts-music-copyright-creator-pool.html" target="_blank" rel="noopener">YouTube Shorts music copyright in 2026 ↗</a> — what a claim does to the video your subtitles sit in.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-video-generator-pricing-2026.html" target="_blank" rel="noopener">AI video generator pricing in 2026 ↗</a> — the clips that most often arrive with no subtitle track at all.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="video-bitrate-calculator.html">Video File Size &amp; Bitrate Estimator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+          <li><a href="engagement-rate-calculator.html">Engagement Rate Calculator</a></li>
+          <li><a href="caption-length-checker.html">Caption Length Checker</a></li>
+          <li><a href="rate-card-calculator.html">Rate Card &amp; Brand Deal Estimator</a></li>
+          <li><a href="thumbnail-ab-calculator.html">Thumbnail CTR &amp; A/B Test Calculator</a></li>
+          <li><a href="voiceover-cost-calculator.html">Voiceover &amp; Podcast Estimator</a></li>
+          <li><a href="bio-length-checker.html">Bio &amp; Profile Field Checker</a></li>
+          <li><a href="affiliate-roas-calculator.html">Affiliate Commission &amp; ROAS Calculator</a></li>
+          <li><a href="email-subject-line-checker.html">Email Subject Line Checker</a></li>
+          <li><a href="chapter-timestamp-formatter.html">Chapter Timestamp Formatter</a></li>
+          <li><a href="subtitle-reading-speed-checker.html">Subtitle Reading Speed Checker</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by Netflix, YouTube, Google, TED, the BBC or DCMP. Platform rules are quoted from their published guides and can change without notice.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/subtitle-reading-speed-checker.js?v=1"></script>
+</body>
+</html>
