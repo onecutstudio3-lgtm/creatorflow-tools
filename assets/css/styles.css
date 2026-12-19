@@ -97,7 +97,7 @@ code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
 /* Sixteen tool links plus About in the bar: tighten the spacing so the nav stays on one row
    inside the 1080px wrap instead of pushing the header taller. */
 .site-nav { gap: 1px; }
-.site-nav a { padding: 5px 7px; font-size: .85rem; }
+.site-nav a { padding: 5px 6px; font-size: .85rem; }
 
 /* On a phone the tool bar is one swipeable row instead of four stacked ones,
    so a sticky header does not eat a quarter of the screen. */
