@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletter Growth, Churn &amp; Sponsorship Revenue Calculator — CreatorFlow Tools</title>
+<meta name="description" content="Project your newsletter list 12 months ahead, see what churn costs, and work out paid subscription and sponsorship revenue after platform and card fees.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/newsletter-revenue-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="Newsletter Growth, Churn &amp; Sponsorship Revenue Calculator — CreatorFlow Tools">
+<meta property="og:description" content="Project subscriber growth and churn month by month, then see what paid subscriptions and sponsor slots earn after platform, billing and card fees.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/newsletter-revenue-calculator.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=13">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Newsletter Growth, Churn & Sponsorship Revenue Calculator",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/newsletter-revenue-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Project a newsletter list month by month from subscribers, monthly adds and churn, then work out paid subscription revenue after Substack or beehiiv fees and card processing, and sponsorship revenue from CPM per 1,000 subscribers, slots per issue and issues per month."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the calculator project my newsletter list?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Each month it adds your new subscribers and removes the churn rate from the whole starting list: next month's list = this month's list + new subscribers − (this month's list × churn rate). That repeats for the number of months you pick. Because churn is taken from the current list, growth slows as the list gets bigger and levels off where new subscribers equal churn." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a normal newsletter churn rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "MailerLite's 2025 benchmark of 3.6 million campaigns found a median unsubscribe rate of 0.22% per campaign. Monthly churn — unsubscribes plus hard bounces — is higher: audit bands published by Newsletrix in 2026 run from about 0.2–0.5% a month for finance and 0.3–0.6% for B2B SaaS lists, up to 1.2–2.5% for creator and Substack lists. Use your own platform's number if you have it." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good free-to-paid conversion rate for a newsletter?",
+      "acceptedAnswer": { "@type": "Answer", "text": "beehiiv's State of Paid Newsletters 2026 reports a median free-to-paid conversion of 0.62% across thousands of paid publications — about six paying readers per 1,000 subscribers — with the top quarter at roughly 2–5% and the best finance and investing publications above 18%. Substack's own guide says it tends to see 5–10% but publishes no sample or method; an independent measurement of 134 Substack publications in 2026 found a median of 0.83%." }
+    },
+    {
+      "@type": "Question",
+      "name": "What CPM should I charge for a newsletter sponsorship?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The median printed main-slot price in December 2026 was $23.81–$24.04 per 1,000 subscribers. It depends heavily on list size: Book a Sponsor's read of 429 newsletters found a median of $69.94 under 5,000 subscribers, $31.87 at 5,000–19,999, $17.86 at 20,000–49,999 and $9.31 at 50,000–99,999. A second slot in the same issue listed at a median 58% of the main slot, a classified ad at 40%, and a dedicated send at 2.38 times the main slot." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much do Substack and beehiiv take from paid subscriptions?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Substack keeps 10% of each subscription payment. Stripe charges 2.9% + $0.30 per US card payment plus 0.7% for recurring billing, so a $10 monthly subscription leaves the writer about $8.34. beehiiv takes 0% of subscription revenue on its Lite and Pro plans, but those plans start at $49 a month billed yearly at 1,000 subscribers and rise with total list size; Stripe's 2.9% + $0.30 still applies, leaving about $9.41 of a $10 payment before the plan fee." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do open rates still mean anything after Apple Mail Privacy Protection?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Less than they used to. Apple Mail Privacy Protection pre-fetches images, so Apple opens are counted whether a person read the email or not; Litmus traced 62.26% of more than a billion opens in July 2026 to Apple Mail. beehiiv newsletters averaged a 41.24% open rate in 2025, MailerLite's median was 43.46% and Mailchimp's average 35.63%, partly because each platform counts differently. This calculator uses your open rate only to show what a sponsor reaches; watch clicks for real engagement." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are extra sponsor slots counted at 58% of the main slot?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because that is what sellers print. In Carroway Research's December 2026 read of 419 newsletter price pages, a second slot in the same issue listed at a median 58% of the main slot, a classified ad at 40% and a dedicated send at 2.38 times the main slot. If you sell extra slots at full price, enter one slot per issue and multiply the per-issue figure yourself." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Every number is calculated in this browser tab. Nothing is uploaded, stored or shared, and closing the page clears it." }
+    }
+  ]
+}
+</script>
+<style>
+  /* Page-local styles for the newsletter revenue calculator */
+  .nl-shell { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); }
+  @media (max-width: 900px) { .nl-shell { grid-template-columns: minmax(0, 1fr); } }
+  .nl-shell > * { min-width: 0; }
+  [hidden] { display: none !important; }
+
+  .nl-hint { font-size: .78rem; color: var(--ink-faint); margin: 5px 0 0; line-height: 1.5; }
+  .nl-sec { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); margin: 18px 0 10px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .nl-sec:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+  .nl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .nl-grid > * { min-width: 0; }
+  .nl-grid .field { margin-bottom: 0; }
+  .nl-grid-3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .nl-grid-3 > * { min-width: 0; }
+  .nl-grid-3 .field { margin-bottom: 0; }
+  .nl-gap { margin-bottom: 14px; }
+  .nl-gap:last-child { margin-bottom: 0; }
+  .nl-grid label { font-size: .78rem; }
+  .nl-inline-btn { margin-top: 8px; }
+
+  .nl-hero { background: linear-gradient(135deg, #eef2ff, #ecfeff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; }
+  .nl-hero .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .nl-hero .v { font-size: 2.3rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .nl-hero .s { font-size: .84rem; color: var(--ink-soft); line-height: 1.55; }
+
+  .nl-chart { display: flex; align-items: stretch; gap: 4px; height: 184px; padding: 14px 12px 6px; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; overflow: hidden; }
+  .nl-chart-empty { margin: auto; color: var(--ink-faint); font-size: .84rem; text-align: center; line-height: 1.5; }
+  .nl-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .nl-col-plot { flex: 1; display: flex; align-items: flex-end; min-height: 0; }
+  .nl-col-bar { width: 100%; border-radius: 5px 5px 0 0; background: linear-gradient(180deg, #a5b4fc, #4f46e5); }
+  .nl-col.is-first .nl-col-bar { background: linear-gradient(180deg, #cbd5e1, #94a3b8); }
+  .nl-col.is-last .nl-col-bar { background: linear-gradient(180deg, #6ee7b7, #059669); }
+  .nl-col-lbl { height: 14px; line-height: 14px; font-size: .64rem; color: var(--ink-faint); text-align: center; white-space: nowrap; }
+
+  .nl-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .nl-four > * { min-width: 0; }
+  @media (max-width: 760px) { .nl-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .nl-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .nl-two > * { min-width: 0; }
+  @media (max-width: 820px) { .nl-two { grid-template-columns: minmax(0, 1fr); } }
+
+  .nl-goal { background: linear-gradient(135deg, #ecfdf5, #f0fdfa); border: 1px solid #a7f3d0; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .nl-goal .v { font-size: 1.5rem; font-weight: 750; letter-spacing: -.02em; color: #047857; line-height: 1.2; }
+  .nl-goal .s { font-size: .82rem; color: var(--ink-soft); line-height: 1.55; margin-top: 4px; }
+
+  table.nl-rows { min-width: 560px; }
+  table.nl-rows tbody tr.is-last td { background: #f0fdf4; font-weight: 650; }
+  table.nl-rows tbody tr.is-current td { background: #eef2ff; font-weight: 650; }
+  table.nl-rows td.nl-empty { text-align: left !important; color: var(--ink-faint); white-space: normal; padding: 12px; }
+  table.nl-scen { min-width: 0; }
+  table.nl-scen th { white-space: normal; }
+  table.nl-ref { min-width: 660px; }
+  table.nl-ref th, table.nl-ref td { white-space: normal; vertical-align: top; text-align: left; }
+  table.nl-ref td.num, table.nl-ref th.num { text-align: right; }
+  table.nl-ref td:first-child { font-weight: 650; }
+
+  .nl-band { font-size: .78rem; color: var(--ink-faint); line-height: 1.55; margin: 10px 0 0; }
+  .nl-src { font-size: .78rem; color: var(--ink-faint); line-height: 1.6; margin: 10px 0 0; }
+
+  @media (max-width: 560px) {
+    table.nl-rows { min-width: 0; }
+    table.nl-rows th, table.nl-rows td { padding: 7px 5px; font-size: .76rem; }
+    table.nl-rows .nl-c-paid, table.nl-rows .nl-c-year { display: none; }
+    table.nl-scen th, table.nl-scen td { padding: 7px 5px; font-size: .76rem; }
+    table.nl-scen th { line-height: 1.3; }
+    table.nl-ref th, table.nl-ref td { padding: 8px 8px; font-size: .8rem; }
+    .nl-chart { gap: 2px; padding: 12px 8px 6px; }
+    .nl-hero .v { font-size: 1.95rem; }
+    .nl-grid { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Scripts</a>
+      <a href="rpm-calculator.html">RPM</a>
+      <a href="utm-builder.html">UTM</a>
+      <a href="aspect-ratio.html">Aspect</a>
+      <a href="video-bitrate-calculator.html">Bitrate</a>
+      <a href="youtube-title-checker.html">Titles</a>
+      <a href="engagement-rate-calculator.html">Engage</a>
+      <a href="caption-length-checker.html">Captions</a>
+      <a href="rate-card-calculator.html">Rate Card</a>
+      <a href="thumbnail-ab-calculator.html">CTR Test</a>
+      <a href="voiceover-cost-calculator.html">Voiceover</a>
+      <a href="bio-length-checker.html">Profile</a>
+      <a href="affiliate-roas-calculator.html">ROAS</a>
+      <a href="email-subject-line-checker.html">Subject</a>
+      <a href="chapter-timestamp-formatter.html">Chapters</a>
+      <a href="subtitle-reading-speed-checker.html">Subtitles</a>
+      <a href="newsletter-revenue-calculator.html">Newsletter</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Newsletter</p>
+    <h1>Newsletter Growth, Churn &amp; Sponsorship Revenue Calculator</h1>
+    <p>A newsletter grows in two directions at once: subscribers come in, subscribers leave, and the people who stay either pay or see a sponsor's message. Enter your list size, monthly adds, churn, paid conversion and sponsorship CPM to see where the list and the revenue land in 3, 6, 12 or 24 months — after the platform's cut, card fees and the lower CPM that comes with a bigger list. Benchmarks from beehiiv, MailerLite, Book a Sponsor and Carroway Research are built in, and nothing leaves your browser.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell nl-shell">
+      <section class="panel" aria-labelledby="nl-inputs-h">
+        <div class="panel-title">
+          <h2 id="nl-inputs-h">Your newsletter</h2>
+          <span class="badge gray">Live</span>
+        </div>
+
+        <div class="nl-sec">The list</div>
+        <div class="field nl-gap">
+          <label for="nl-subs">Subscribers today</label>
+          <input id="nl-subs" type="number" min="0" step="1" inputmode="numeric" placeholder="5,000" autocomplete="off">
+          <p class="nl-hint">Everyone on the list, free and paid.</p>
+        </div>
+        <div class="nl-grid nl-gap">
+          <div class="field">
+            <label for="nl-adds">New subscribers / month</label>
+            <input id="nl-adds" type="number" min="0" step="1" inputmode="numeric" placeholder="400" autocomplete="off">
+            <p class="nl-hint">Gross adds before anyone leaves.</p>
+          </div>
+          <div class="field">
+            <label for="nl-churn">Monthly churn (%)</label>
+            <input id="nl-churn" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="1.5" autocomplete="off">
+            <p class="nl-hint">Unsubscribes + bounces as % of the list each month.</p>
+          </div>
+        </div>
+        <div class="field nl-gap">
+          <label for="nl-months">Projection</label>
+          <select id="nl-months">
+            <option value="3">3 months</option>
+            <option value="6">6 months</option>
+            <option value="12" selected>12 months</option>
+            <option value="24">24 months</option>
+          </select>
+        </div>
+
+        <div class="nl-sec">Paid subscriptions</div>
+        <div class="nl-grid nl-gap">
+          <div class="field">
+            <label for="nl-conv">Paid conversion (%)</label>
+            <input id="nl-conv" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0.62" autocomplete="off">
+            <p class="nl-hint">Share of the list that pays. beehiiv median 0.62%; top 25% about 2–5%.</p>
+          </div>
+          <div class="field">
+            <label for="nl-price">Monthly price ($)</label>
+            <input id="nl-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="10" autocomplete="off">
+            <p class="nl-hint">Market median $10/month, $100/year.</p>
+          </div>
+        </div>
+        <div class="field nl-gap">
+          <label for="nl-platform">Platform</label>
+          <select id="nl-platform">
+            <option value="substack" selected>Substack — 10% cut + 0.7% recurring billing</option>
+            <option value="beehiiv">beehiiv Lite / Pro — 0% cut (plan fee by list size)</option>
+            <option value="custom">Custom fees</option>
+          </select>
+          <p class="nl-hint">Substack keeps 10% of subscription revenue; beehiiv Lite and Pro take 0% but charge a monthly plan fee that rises with list size. Editing a fee below switches this to Custom.</p>
+        </div>
+        <div class="nl-grid nl-gap">
+          <div class="field">
+            <label for="nl-platform-fee">Platform cut (%)</label>
+            <input id="nl-platform-fee" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="10" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="nl-billing-fee">Recurring billing fee (%)</label>
+            <input id="nl-billing-fee" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="0.7" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="nl-card-pct">Card fee (%)</label>
+            <input id="nl-card-pct" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="2.9" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="nl-card-fixed">Card fixed fee ($)</label>
+            <input id="nl-card-fixed" type="number" min="0" step="0.01" inputmode="decimal" value="0.30" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="nl-sec">Sponsorships</div>
+        <div class="nl-grid nl-gap">
+          <div class="field">
+            <label for="nl-open">Open rate (%)</label>
+            <input id="nl-open" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="41" autocomplete="off">
+            <p class="nl-hint">beehiiv averaged 41.24% in 2025; Apple Mail privacy inflates opens.</p>
+          </div>
+          <div class="field">
+            <label for="nl-cpm">CPM ($ / 1,000 subs)</label>
+            <input id="nl-cpm" type="number" min="0" step="0.01" inputmode="decimal" placeholder="31.87" autocomplete="off">
+            <p class="nl-hint">Main-slot price per issue ÷ list size × 1,000.</p>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm nl-inline-btn" type="button" id="nl-use-median" style="margin-top:0;margin-bottom:14px;">Use median CPM for today's list size</button>
+        <div class="nl-grid nl-gap">
+          <div class="field">
+            <label for="nl-issues">Issues per month</label>
+            <input id="nl-issues" type="number" min="0" max="60" step="1" inputmode="numeric" placeholder="4" autocomplete="off">
+            <p class="nl-hint">How many sends carry a paid slot.</p>
+          </div>
+          <div class="field">
+            <label for="nl-slots">Paid slots per issue</label>
+            <input id="nl-slots" type="number" min="1" max="20" step="1" inputmode="numeric" placeholder="1" autocomplete="off">
+            <p class="nl-hint">A 2nd slot lists at a median 58% of the main slot (Carroway, Dec 2026).</p>
+          </div>
+        </div>
+
+        <div class="nl-sec">Optional goal</div>
+        <div class="field">
+          <label for="nl-goal">Monthly revenue goal ($)</label>
+          <input id="nl-goal" type="number" min="0" step="10" inputmode="numeric" placeholder="2,000" autocomplete="off">
+          <p class="nl-hint">Leave blank to skip. The calculator says which month the plan reaches it.</p>
+        </div>
+
+        <div class="notice error" id="nl-invalid" hidden role="alert"></div>
+
+        <div class="output-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="nl-sample">Load the sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="nl-clear">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="nl-results-h">
+        <div class="panel-title">
+          <h2 id="nl-results-h">The projection</h2>
+          <span class="badge gray">Live</span>
+        </div>
+
+        <div class="nl-hero" aria-live="polite">
+          <div class="k"><span id="nl-hero-k">Monthly revenue</span><span class="badge gray" id="nl-hero-badge">Waiting</span></div>
+          <div class="v" id="nl-hero-v">—</div>
+          <div class="s" id="nl-hero-sub">Enter your subscribers today, monthly adds and churn — then paid conversion, price and a sponsorship CPM — or load the sample to see the projection.</div>
+        </div>
+
+        <div class="stat-grid" style="margin-top:14px;">
+          <div class="stat">
+            <div class="k" id="nl-st1-k">Subscribers · month 12</div>
+            <div class="v" id="nl-st1-v">—</div>
+            <div class="s" id="nl-st1-s">subscribers in the list</div>
+          </div>
+          <div class="stat">
+            <div class="k">Paid subscribers</div>
+            <div class="v" id="nl-st2-v">—</div>
+            <div class="s" id="nl-st2-s">paying readers</div>
+          </div>
+          <div class="stat">
+            <div class="k">Subscriptions, net</div>
+            <div class="v" id="nl-st3-v">—</div>
+            <div class="s" id="nl-st3-s">after platform and card fees</div>
+          </div>
+          <div class="stat accent">
+            <div class="k">Sponsorships / mo</div>
+            <div class="v" id="nl-st4-v">—</div>
+            <div class="s" id="nl-st4-s">sponsor revenue a month</div>
+          </div>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="nl-copy" data-label="Copy summary">Copy summary</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:26px;padding-bottom:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="mt-0">Where the list and the money land</h2>
+        <p>Revenue is net of platform, billing and card fees. The bars run from today (month 0) to the end of your projection; the final month is highlighted in green.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title" style="margin-bottom:10px;">
+          <h3 style="font-size:.95rem;margin:0;">Monthly revenue, month by month</h3>
+          <span class="badge gray">Net</span>
+        </div>
+        <div class="nl-chart" id="nl-chart" role="img" aria-label="No projection yet."><div class="nl-chart-empty">Your monthly revenue, month by month, is charted here.</div></div>
+        <div class="table-wrap" style="margin-top:14px;">
+          <table class="data nl-rows">
+            <caption>Key months. Subscriptions are after fees; sponsorships are main slot × paid slots × issues.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Subscribers</th>
+                <th scope="col" class="nl-c-paid">Paid</th>
+                <th scope="col">Subscriptions</th>
+                <th scope="col">Sponsorships</th>
+                <th scope="col">Total /mo</th>
+                <th scope="col" class="nl-c-year">Yearly run-rate</th>
+              </tr>
+            </thead>
+            <tbody id="nl-month-rows">
+              <tr><td colspan="7" class="nl-empty">Fill in your list on the left — or load the sample — to see the projection month by month.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:26px;padding-bottom:0;">
+    <div class="wrap">
+      <h2 class="mt-0" style="font-size:1.35rem;">What the list is doing</h2>
+      <p class="muted small" style="max-width:76ch;">Churn is taken from the whole current list each month, so the same number of new subscribers buys less growth as the list gets bigger. These four figures are the month-1 snapshot of that maths.</p>
+      <div class="nl-four" style="margin-top:14px;">
+        <div class="stat">
+          <div class="k">Net adds, month 1</div>
+          <div class="v" id="nl-g1-v">—</div>
+          <div class="s" id="nl-g1-s">—</div>
+        </div>
+        <div class="stat">
+          <div class="k">Adds to stand still</div>
+          <div class="v" id="nl-g2-v">—</div>
+          <div class="s" id="nl-g2-s">—</div>
+        </div>
+        <div class="stat">
+          <div class="k">List doubles</div>
+          <div class="v" id="nl-g3-v">—</div>
+          <div class="s" id="nl-g3-s">—</div>
+        </div>
+        <div class="stat accent">
+          <div class="k">List ceiling</div>
+          <div class="v" id="nl-g4-v">—</div>
+          <div class="s" id="nl-g4-s">—</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:26px;padding-bottom:0;">
+    <div class="wrap">
+      <div class="nl-two">
+        <div class="panel">
+          <div class="panel-title" style="margin-bottom:8px;">
+            <h3 style="font-size:.95rem;margin:0;">What churn does to the plan</h3>
+            <span class="badge gray">Same plan, other churn</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data nl-scen">
+              <caption>Only the monthly churn rate changes; adds, conversion, price and CPM stay the same.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Monthly churn</th>
+                  <th scope="col" id="nl-scen-h1">Subscribers, month 12</th>
+                  <th scope="col">Total $/mo</th>
+                  <th scope="col">Vs yours</th>
+                </tr>
+              </thead>
+              <tbody id="nl-scen-rows">
+                <tr><td colspan="4" class="nl-empty">Churn scenarios appear once the plan is filled in.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title" style="margin-bottom:8px;">
+            <h3 style="font-size:.95rem;margin:0;">Monthly revenue goal</h3>
+            <span class="badge gray">Optional</span>
+          </div>
+          <div class="nl-goal" id="nl-goal-box" hidden>
+            <div class="v" id="nl-goal-v">—</div>
+            <div class="s" id="nl-goal-s"></div>
+          </div>
+          <p class="small muted" style="margin:0;">Type a monthly revenue goal in the box on the left and the calculator says which month the plan reaches it — or why the list levels off short of it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:26px;padding-bottom:0;">
+    <div class="wrap">
+      <div class="nl-two">
+        <div class="panel">
+          <div class="panel-title" style="margin-bottom:8px;">
+            <h2 style="font-size:1.05rem;margin:0;">Paid subscriptions, after fees</h2>
+            <span class="badge gray" id="nl-pd-badge">Month 12</span>
+          </div>
+          <p class="small muted" style="margin:0 0 10px;">Paid subscribers at the end of the projection, at your conversion and price, minus the platform cut, the recurring-billing fee and card processing.</p>
+          <ul class="param-list">
+            <li><span class="pk">Paid subscribers</span><span class="pv" id="nl-pd-paid">—</span></li>
+            <li><span class="pk">Gross / month</span><span class="pv" id="nl-pd-gross">—</span></li>
+            <li><span class="pk">Platform cut</span><span class="pv" id="nl-pd-platform">—</span></li>
+            <li><span class="pk">Billing fee</span><span class="pv" id="nl-pd-billing">—</span></li>
+            <li><span class="pk">Card fees</span><span class="pv" id="nl-pd-card">—</span></li>
+            <li><span class="pk">Net / month</span><span class="pv" id="nl-pd-net">—</span></li>
+            <li><span class="pk">Net per paid sub</span><span class="pv" id="nl-pd-per">—</span></li>
+            <li><span class="pk">Total fees</span><span class="pv" id="nl-pd-eff">—</span></li>
+            <li><span class="pk">Net / year</span><span class="pv" id="nl-pd-year">—</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-title" style="margin-bottom:8px;">
+            <h2 style="font-size:1.05rem;margin:0;">Sponsorships, per issue</h2>
+            <span class="badge gray" id="nl-sp-badge">Month 12</span>
+          </div>
+          <p class="small muted" style="margin:0 0 10px;">A main slot is priced as list size × CPM ÷ 1,000. A second or third slot in the same issue is counted at 58% of the main slot.</p>
+          <ul class="param-list">
+            <li><span class="pk">Main slot</span><span class="pv" id="nl-sp-main">—</span></li>
+            <li><span class="pk">Slots</span><span class="pv" id="nl-sp-slots">—</span></li>
+            <li><span class="pk">Per issue</span><span class="pv" id="nl-sp-issue">—</span></li>
+            <li><span class="pk">Opens per issue</span><span class="pv" id="nl-sp-opens">—</span></li>
+            <li><span class="pk">Per 1,000 opens</span><span class="pv" id="nl-sp-cpo">—</span></li>
+            <li><span class="pk">Per month</span><span class="pv" id="nl-sp-month">—</span></li>
+            <li><span class="pk">Per year</span><span class="pv" id="nl-sp-year">—</span></li>
+          </ul>
+          <p class="nl-band" id="nl-sp-band">—</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:26px;padding-bottom:0;">
+    <div class="wrap">
+      <h2 class="mt-0">What the benchmarks say</h2>
+      <p class="muted small" style="max-width:78ch;">Three sets of numbers sit behind this calculator: what newsletters list sponsorships at, how big the email audience and its churn usually are, and what a paid tier actually converts and keeps. All were read from the sources below in December 2026.</p>
+
+      <h3 style="font-size:1.1rem;">Sponsorship CPM by list size (December 2026)</h3>
+      <div class="table-wrap">
+        <table class="data nl-ref">
+          <caption>Median printed main-slot price per 1,000 subscribers, by stated list size.</caption>
+          <thead>
+            <tr><th scope="col">List size</th><th scope="col" class="num">Book a Sponsor · 13 Dec 2026</th><th scope="col" class="num">Carroway Research · 2 Dec 2026</th><th scope="col" class="num">Median main slot</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Under 5,000</td><td class="num">$69.94 (n 90)</td><td class="num">$75.00</td><td class="num">$163</td></tr>
+            <tr><td>5,000–19,999</td><td class="num">$31.87 (n 141)</td><td class="num">$32.17</td><td class="num">$300</td></tr>
+            <tr><td>20,000–49,999</td><td class="num">$17.86 (n 99)</td><td class="num">$17.03</td><td class="num">$500</td></tr>
+            <tr><td>50,000–99,999</td><td class="num">$9.31 (n 52)</td><td class="num">$9.65</td><td class="num">$548</td></tr>
+            <tr><td>100,000 or more</td><td class="num">—</td><td class="num">$6.67</td><td class="num">$1,299.50 †</td></tr>
+            <tr><td>All newsletters</td><td class="num">$24.04 (n 429)</td><td class="num">$23.81</td><td class="num">$350</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nl-src">Book a Sponsor read 1,189 public advertise pages on 13 Dec 2026 and kept 429 newsletters that print both a main-slot price and a list size. Carroway Research (Note 14, 6 Dec 2026) read 1,179 pages on 2 Dec 2026 and kept 419. † The 100,000+ median main slot ($1,299.50) is Carroway's. Both sets are printed list prices: deals can close below list, and quote-only newsletters are missing. Carroway also reports the other placements inside the same issue — a second slot at a median 58% of the main slot, a classified ad at 40% and a dedicated send at 2.38× the main slot (130, 196 and 126 newsletters).</p>
+
+      <h3 class="mt-6" style="font-size:1.1rem;">Opens, unsubscribes and list churn</h3>
+      <div class="table-wrap">
+        <table class="data nl-ref">
+          <caption>Email and newsletter engagement benchmarks, 2025–2026.</caption>
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col">Benchmark</th><th scope="col">Source &amp; period</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Newsletter open rate (average)</td><td>41.24% (37.98% in 2024)</td><td>beehiiv, State of Newsletters 2026 — 28 billion emails sent on the platform in 2025</td></tr>
+            <tr><td>Email open rate (median)</td><td>43.46%</td><td>MailerLite, 3.6 million campaigns from 181,000+ accounts, Dec 2024 – Nov 2025</td></tr>
+            <tr><td>Email open rate (average)</td><td>35.63%</td><td>Mailchimp, all users (data as of Dec 2023; page updated Dec 2026)</td></tr>
+            <tr><td>Unsubscribe rate (median)</td><td>0.22% per campaign (0.08% in 2024)</td><td>MailerLite 2025 benchmarks</td></tr>
+            <tr><td>Monthly list churn (voluntary)</td><td>0.2–0.5% finance · 0.3–0.6% B2B SaaS · 0.4–0.8% media · 0.5–1.0% ecommerce · 1.2–2.5% creator / Substack</td><td>Newsletrix audit bands, 21 May 2026 (third-party audits, not platform-published)</td></tr>
+            <tr><td>Net list growth</td><td>1–3% a month for a mature list</td><td>AgencyAnalytics, list growth rate KPI definition</td></tr>
+            <tr><td>Apple Mail share of opens</td><td>62.26% of 1 billion+ opens</td><td>Litmus, July 2026 — includes opens fetched by Apple's privacy proxy</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="mt-6" style="font-size:1.1rem;">Paid newsletter tiers (beehiiv, 2026)</h3>
+      <div class="table-wrap">
+        <table class="data nl-ref">
+          <caption>State of Paid Newsletters 2026 — thousands of paid publications, 2021–2026, medians unless noted.</caption>
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col">Median</th><th scope="col">Range / top performers</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Monthly price</td><td>$10 / month · $100 / year</td><td>Investing $27, finance $20, business $15, lifestyle $9, travel $7 per month</td></tr>
+            <tr><td>Free-to-paid conversion</td><td>0.62%</td><td>Top 25% about 2–5%; sports median 1.93%; top 10% finance 20.00%, investing 18.69%</td></tr>
+            <tr><td>Substack conversion (independent)</td><td>0.83%</td><td>Top 10% ≥4.70%; 134 publications, Jun–Nov 2026 (Narrareach). Substack's own guide says 5–10%, with no sample or method published</td></tr>
+            <tr><td>Paid subscriber lifetime</td><td>6–20 months</td><td>Money ~6 months (16.67% monthly churn) to Food &amp; Drink ~20 months (5.06%)</td></tr>
+            <tr><td>Paid monthly churn by niche</td><td>5.06% – 16.67%</td><td>Food &amp; Drink 5.06% · News 5.47% · Sports 7.76% · Investing 11.72% · AI 13.33% · Money 16.67%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="mt-6" style="font-size:1.1rem;">Where the fees go (December 2026)</h3>
+      <div class="table-wrap">
+        <table class="data nl-ref">
+          <caption>Fees on a paid subscription. US card payments, web checkout.</caption>
+          <thead>
+            <tr><th scope="col">Fee</th><th scope="col">Substack</th><th scope="col">beehiiv Lite / Pro</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Platform cut</td><td>10% of each subscription payment</td><td>0% of subscription revenue</td></tr>
+            <tr><td>Recurring billing fee</td><td>0.7% (Stripe Billing)</td><td>Not listed by beehiiv (0% used here)</td></tr>
+            <tr><td>Card processing (US)</td><td>2.9% + $0.30 per payment</td><td>2.9% + $0.30 per payment</td></tr>
+            <tr><td>Plan fee</td><td>None to publish or charge</td><td>Lite from $49/mo billed yearly at 1,000 subs; $119/mo at 10,000</td></tr>
+            <tr><td>A $10 monthly subscription nets</td><td>$8.34</td><td>$9.41 (before the plan fee)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nl-src">Sources: Book a Sponsor, <a href="https://bookasponsor.com/newsletter-sponsorship-cpm-benchmarks" target="_blank" rel="noopener">Newsletter Sponsorship CPM Benchmarks (2026), by List Size</a>; Carroway Research, <a href="https://carrowayresearch.com/reports/newsletter-sponsorship-cpm-december-2026" target="_blank" rel="noopener">Note 14 — December 2026</a>; beehiiv, <a href="https://www.beehiiv.com/blog/the-state-of-paid-newsletters-2026" target="_blank" rel="noopener">The State of Paid Newsletters 2026</a> (22 Jun 2026); MailerLite, <a href="https://www.mailerlite.com/blog/compare-your-email-performance-metrics-industry-benchmarks" target="_blank" rel="noopener">Email Marketing Benchmarks 2025</a>; Mailchimp, <a href="https://mailchimp.com/resources/email-marketing-benchmarks/" target="_blank" rel="noopener">Email Marketing Benchmarks</a>; Newsletrix, <a href="https://newsletrix.com/blog/newsletter-churn-rate-benchmarks" target="_blank" rel="noopener">Newsletter churn rate benchmarks by niche</a>; AgencyAnalytics, <a href="https://agencyanalytics.com/kpi-definitions/list-growth-rate" target="_blank" rel="noopener">List Growth Rate</a>; Narrareach, <a href="https://www.narrareach.com/blog/substack-paid-conversion-rate" target="_blank" rel="noopener">Substack Paid Conversion Rate: 2026 Benchmarks by List Size</a>; Substack Help, <a href="https://support.substack.com/hc/en-us/articles/360037607131-How-much-does-Substack-cost" target="_blank" rel="noopener">How much does Substack cost?</a> (updated 29 Oct 2026); beehiiv, <a href="https://www.beehiiv.com/comparisons/substack" target="_blank" rel="noopener">beehiiv vs Substack fees</a>; Litmus open share via <a href="https://marketintelligencetools.com/reports/newsletter-statistics/" target="_blank" rel="noopener">Market Intelligence Tools, Newsletter Statistics 2026</a>. Fees, prices and benchmarks change — confirm the current terms of the platform you use.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>A newsletter grows in two directions: the list and the money</h2>
+
+      <p>A newsletter has two engines running on the same list. The first is growth: subscribers arrive, subscribers leave, and the difference decides whether the list compounds or stalls. The second is money: some readers pay for a paid tier, and sponsors pay for a slot in the issue. This calculator runs both on your numbers and shows where the list and the revenue stand in 3, 6, 12 or 24 months.</p>
+
+      <p>Churn is the part people underestimate. Each month the list becomes the list plus new subscribers, minus the churn rate applied to everyone on it: 5,000 subscribers adding 400 a month and losing 1.5% a month end month one at 5,325 and a year later at about 8,594. Those 400 adds stop growing the list at 26,667, because 400 is 1.5% of it — the ceiling the calculator prints. MailerLite's 2025 benchmark puts the median unsubscribe rate at 0.22% per campaign; audit bands run from 0.2–0.5% a month for finance lists to 1.2–2.5% for creator lists.</p>
+
+      <p>Paid subscriptions are usually a smaller line than operators expect. beehiiv's 2026 study put the median free-to-paid conversion at 0.62% — about six paying readers per thousand — with the top quarter at 2–5%, and a market price of $10 a month or $100 a year. Fees take a bite: Substack keeps 10% of subscription revenue and Stripe charges 2.9% + $0.30 per payment plus 0.7% for recurring billing, so a $10 subscription nets about $8.34. On beehiiv Lite the platform cut is 0% but the plan fee rises with list size.</p>
+
+      <p>Sponsorships scale with the list, but not linearly. Across 419 newsletters printing a price in December 2026, Carroway Research found a median main slot of $23.81 per 1,000 subscribers — $75.00 under 5,000 subscribers, down to $6.67 above 100,000. Book a Sponsor's read of 429 newsletters lands at $24.04. Small lists charge much more per subscriber, so a growing list should expect its CPM to fall. Open rate does not change the CPM; it shows what the sponsor gets — at 41% open, 10,000 subscribers see the ad about 4,100 times.</p>
+
+      <p>Enter your real list size, adds and churn → read the month-12 total → check the churn table for what one point of churn changes → compare your CPM with the median for your size → set a goal and read the month it arrives. These are planning numbers, not a promise: one viral issue, a referral program or a bad list import moves the curve more than any assumption here.</p>
+
+      <div class="callout">
+        <p><strong>The rule of thumb:</strong> new subscribers only grow the list above the churn line. At 1.5% monthly churn, every 1,000 subscribers need 15 new ones a month just to stand still.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How does the calculator project my newsletter list?</summary>
+          <p>Each month it adds your new subscribers and removes the churn rate from the whole starting list: next month's list = this month's list + new subscribers − (this month's list × churn rate). That repeats for the number of months you pick. Because churn is taken from the current list, growth slows as the list gets bigger and levels off where new subscribers equal churn.</p>
+        </details>
+        <details>
+          <summary>What is a normal newsletter churn rate?</summary>
+          <p>MailerLite's 2025 benchmark of 3.6 million campaigns found a median unsubscribe rate of 0.22% per campaign. Monthly churn — unsubscribes plus hard bounces — is higher: audit bands published by Newsletrix in 2026 run from about 0.2–0.5% a month for finance and 0.3–0.6% for B2B SaaS lists, up to 1.2–2.5% for creator and Substack lists. Use your own platform's number if you have it.</p>
+        </details>
+        <details>
+          <summary>What is a good free-to-paid conversion rate for a newsletter?</summary>
+          <p>beehiiv's State of Paid Newsletters 2026 reports a median free-to-paid conversion of 0.62% across thousands of paid publications — about six paying readers per 1,000 subscribers — with the top quarter at roughly 2–5% and the best finance and investing publications above 18%. Substack's own guide says it tends to see 5–10% but publishes no sample or method; an independent measurement of 134 Substack publications in 2026 found a median of 0.83%.</p>
+        </details>
+        <details>
+          <summary>What CPM should I charge for a newsletter sponsorship?</summary>
+          <p>The median printed main-slot price in December 2026 was $23.81–$24.04 per 1,000 subscribers. It depends heavily on list size: Book a Sponsor's read of 429 newsletters found a median of $69.94 under 5,000 subscribers, $31.87 at 5,000–19,999, $17.86 at 20,000–49,999 and $9.31 at 50,000–99,999. A second slot in the same issue listed at a median 58% of the main slot, a classified ad at 40%, and a dedicated send at 2.38 times the main slot.</p>
+        </details>
+        <details>
+          <summary>How much do Substack and beehiiv take from paid subscriptions?</summary>
+          <p>Substack keeps 10% of each subscription payment. Stripe charges 2.9% + $0.30 per US card payment plus 0.7% for recurring billing, so a $10 monthly subscription leaves the writer about $8.34. beehiiv takes 0% of subscription revenue on its Lite and Pro plans, but those plans start at $49 a month billed yearly at 1,000 subscribers and rise with total list size; Stripe's 2.9% + $0.30 still applies, leaving about $9.41 of a $10 payment before the plan fee.</p>
+        </details>
+        <details>
+          <summary>Do open rates still mean anything after Apple Mail Privacy Protection?</summary>
+          <p>Less than they used to. Apple Mail Privacy Protection pre-fetches images, so Apple opens are counted whether a person read the email or not; Litmus traced 62.26% of more than a billion opens in July 2026 to Apple Mail. beehiiv newsletters averaged a 41.24% open rate in 2025, MailerLite's median was 43.46% and Mailchimp's average 35.63%, partly because each platform counts differently. This calculator uses your open rate only to show what a sponsor reaches; watch clicks for real engagement.</p>
+        </details>
+        <details>
+          <summary>Why are extra sponsor slots counted at 58% of the main slot?</summary>
+          <p>Because that is what sellers print. In Carroway Research's December 2026 read of 419 newsletter price pages, a second slot in the same issue listed at a median 58% of the main slot, a classified ad at 40% and a dedicated send at 2.38 times the main slot. If you sell extra slots at full price, enter one slot per issue and multiply the per-issue figure yourself.</p>
+        </details>
+        <details>
+          <summary>Is my data sent anywhere?</summary>
+          <p>No. Every number is calculated in this browser tab. Nothing is uploaded, stored or shared, and closing the page clears it.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">From the list to the issue and the sponsor deal</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>Email Subject Line Length &amp; Inbox Preview Checker</h3>
+            <p>The issue's subject line has to survive a phone screen. See where Gmail, Apple Mail and Outlook cut it — and how the preview text fills the row.</p>
+            <a class="card-link" href="email-subject-line-checker.html">Check a subject <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Creator Rate Card &amp; Brand Deal Fee Estimator</h3>
+            <p>When a sponsor asks for more than a slot — a dedicated post, usage rights, exclusivity — price the whole deal from 2026 benchmark fees.</p>
+            <a class="card-link" href="rate-card-calculator.html">Price a deal <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Affiliate Commission &amp; Break-Even ROAS Calculator</h3>
+            <p>Buying ads to grow the list? Work out earnings per click, break-even CPC and the ROAS an offer needs before you spend on subscribers.</p>
+            <a class="card-link" href="affiliate-roas-calculator.html">Run the numbers <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Campaign &amp; Affiliate UTM Link Builder</h3>
+            <p>Tag the links you post to social so you can see which channel actually brings the subscribers you are paying for.</p>
+            <a class="card-link" href="utm-builder.html">Build a link <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-voiceover-pricing-2026.html" target="_blank" rel="noopener">AI voiceover pricing in 2026: ElevenLabs vs OpenAI TTS, Cartesia and Murf ↗</a> — what a spoken issue or promo audio costs per finished minute.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-ai-disclosure-rules-2026.html" target="_blank" rel="noopener">YouTube AI disclosure in 2026: Shorts labels, auto-detection and what gets demonetized ↗</a> — the rules for the clips you post to bring readers in.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-video-generator-pricing-2026.html" target="_blank" rel="noopener">AI video generator pricing in 2026: cost per second for Flow, Kling and Runway ↗</a> — what paid social clips for the list cost to make.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/tiktok-creator-rewards-requirements-rpm.html" target="_blank" rel="noopener">TikTok Creator Rewards in 2026: requirements, RPM and what 1,000 views pays ↗</a> — another revenue line creators ask about.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="video-bitrate-calculator.html">Video File Size &amp; Bitrate Estimator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+          <li><a href="engagement-rate-calculator.html">Engagement Rate Calculator</a></li>
+          <li><a href="caption-length-checker.html">Caption Length Checker</a></li>
+          <li><a href="rate-card-calculator.html">Rate Card &amp; Brand Deal Estimator</a></li>
+          <li><a href="thumbnail-ab-calculator.html">Thumbnail CTR &amp; A/B Test Calculator</a></li>
+          <li><a href="voiceover-cost-calculator.html">Voiceover &amp; Podcast Estimator</a></li>
+          <li><a href="bio-length-checker.html">Bio &amp; Profile Field Checker</a></li>
+          <li><a href="affiliate-roas-calculator.html">Affiliate Commission &amp; ROAS Calculator</a></li>
+          <li><a href="email-subject-line-checker.html">Email Subject Line Checker</a></li>
+          <li><a href="chapter-timestamp-formatter.html">Chapter Timestamp Formatter</a></li>
+          <li><a href="subtitle-reading-speed-checker.html">Subtitle Reading Speed Checker</a></li>
+          <li><a href="newsletter-revenue-calculator.html">Newsletter Growth &amp; Revenue Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by Substack, beehiiv, Stripe, Mailchimp, MailerLite or the research sources cited. Fees and benchmarks are quoted from published sources and can change without notice.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/newsletter-revenue-calculator.js?v=1"></script>
+</body>
+</html>
