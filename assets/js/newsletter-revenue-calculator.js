@@ -330,8 +330,8 @@
         '<td>' + (m === 0 ? 'Today' : 'Month ' + m) + '</td>' +
         '<td class="num">' + int(series[m]) + '</td>' +
         '<td class="num nl-c-paid">' + paidFmt(sm.paid) + '</td>' +
-        '<td class="num">' + money0(sm.netSubs) + '</td>' +
-        '<td class="num">' + money0(sm.sponsorMonth) + '</td>' +
+        '<td class="num nl-c-sub">' + money0(sm.netSubs) + '</td>' +
+        '<td class="num nl-c-sp">' + money0(sm.sponsorMonth) + '</td>' +
         '<td class="num"><strong>' + money0(sm.total) + '</strong></td>' +
         '<td class="num nl-c-year">' + money0(sm.total * 12) + '</td></tr>';
     }
