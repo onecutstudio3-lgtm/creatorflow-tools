@@ -141,6 +141,7 @@
     table.nl-rows { min-width: 0; }
     table.nl-rows th, table.nl-rows td { padding: 7px 5px; font-size: .76rem; }
     table.nl-rows .nl-c-paid, table.nl-rows .nl-c-year, table.nl-rows .nl-c-sub, table.nl-rows .nl-c-sp { display: none; }
+    table.nl-scen .nl-c-diff { display: none; }
     table.nl-scen th, table.nl-scen td { padding: 7px 5px; font-size: .76rem; }
     table.nl-scen th { line-height: 1.3; }
     table.nl-ref th, table.nl-ref td { padding: 8px 8px; font-size: .8rem; }
@@ -236,8 +237,8 @@
         <div class="field nl-gap">
           <label for="nl-platform">Platform</label>
           <select id="nl-platform">
-            <option value="substack" selected>Substack — 10% cut + 0.7% recurring billing</option>
-            <option value="beehiiv">beehiiv Lite / Pro — 0% cut (plan fee by list size)</option>
+            <option value="substack" selected>Substack — 10% + 0.7% billing</option>
+            <option value="beehiiv">beehiiv Lite / Pro — 0% cut</option>
             <option value="custom">Custom fees</option>
           </select>
           <p class="nl-hint">Substack keeps 10% of subscription revenue; beehiiv Lite and Pro take 0% but charge a monthly plan fee that rises with list size. Editing a fee below switches this to Custom.</p>
@@ -425,7 +426,7 @@
                   <th scope="col">Monthly churn</th>
                   <th scope="col" id="nl-scen-h1">Subscribers, month 12</th>
                   <th scope="col">Total $/mo</th>
-                  <th scope="col">Vs yours</th>
+                  <th scope="col" class="nl-c-diff">Vs yours</th>
                 </tr>
               </thead>
               <tbody id="nl-scen-rows">
@@ -721,6 +722,6 @@
   </div>
 </footer>
 <script src="assets/js/common.js?v=7"></script>
-<script src="assets/js/newsletter-revenue-calculator.js?v=2"></script>
+<script src="assets/js/newsletter-revenue-calculator.js?v=3"></script>
 </body>
 </html>

@@ -388,7 +388,7 @@
         '<td>' + trimNum(cv) + '%' + (cur ? ' <span class="badge gray">yours</span>' : '') + '</td>' +
         '<td class="num">' + int(sAt) + '</td>' +
         '<td class="num">' + money0(tAt) + '</td>' +
-        '<td class="num">' + (cur ? '—' : signedMoney(tAt - snapN.total)) + '</td></tr>';
+        '<td class="num nl-c-diff">' + (cur ? '—' : signedMoney(tAt - snapN.total)) + '</td></tr>';
     }
     $('nl-scen-rows').innerHTML = scen;
 
