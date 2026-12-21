@@ -194,20 +194,20 @@
           <div class="field ai-gap">
             <label for="ai-video-model">Generator and model</label>
             <select id="ai-video-model">
-              <option value="flow_omni_360">Google Flow · Omni Flash 1.2 · 360p — 1 credit/s</option>
-              <option value="flow_omni_720" selected>Google Flow · Omni Flash 1.2 · 720p — 3 credits/s</option>
-              <option value="flow_veo_lite">Google Flow · Veo 3.1 Lite · 720p — 10 credits per clip</option>
-              <option value="kling_720_silent">Kling 3.0 · 720p · silent — 6 credits/s</option>
-              <option value="kling_720_audio">Kling 3.0 · 720p · native audio — 9 credits/s</option>
-              <option value="kling_1080_silent">Kling 3.0 · 1080p · silent — 8 credits/s</option>
-              <option value="kling_1080_audio">Kling 3.0 · 1080p · native audio — 12 credits/s</option>
-              <option value="runway_gen45">Runway Gen-4.5 · 720p · silent — 12 credits/s</option>
+              <option value="flow_omni_360">Flow · Omni Flash 1.2 · 360p — 1 cr/s</option>
+              <option value="flow_omni_720" selected>Flow · Omni Flash 1.2 · 720p — 3 cr/s</option>
+              <option value="flow_veo_lite">Flow · Veo 3.1 Lite · 720p — 10 cr/clip</option>
+              <option value="kling_720_silent">Kling 3.0 · 720p · silent — 6 cr/s</option>
+              <option value="kling_720_audio">Kling 3.0 · 720p · audio — 9 cr/s</option>
+              <option value="kling_1080_silent">Kling 3.0 · 1080p · silent — 8 cr/s</option>
+              <option value="kling_1080_audio">Kling 3.0 · 1080p · audio — 12 cr/s</option>
+              <option value="runway_gen45">Runway Gen-4.5 · 720p — 12 cr/s</option>
             </select>
           </div>
           <div class="field">
             <label for="ai-video-secs">Generated seconds per video</label>
             <input id="ai-video-secs" type="number" min="1" step="1" inputmode="numeric" placeholder="8" autocomplete="off">
-            <p class="ai-hint" id="ai-video-hint">Omni Flash 1.2 charges 3 credits a second up to 10 s (720p); seconds 11–15 cost 6 a second for subscribers.</p>
+            <p class="ai-hint" id="ai-video-hint">Google Flow · Omni Flash 1.2 charges 3 credits a second up to 10 s (720p); seconds 11–15 cost 6 a second for subscribers.</p>
           </div>
         </div>
 
@@ -217,9 +217,9 @@
           <div class="field ai-gap">
             <label for="ai-voice-provider">Provider</label>
             <select id="ai-voice-provider">
-              <option value="elevenlabs" selected>ElevenLabs — 1 credit per character</option>
-              <option value="cartesia">Cartesia (Sonic-3.6) — 1 credit per character</option>
-              <option value="murf">Murf — billed in audio minutes</option>
+              <option value="elevenlabs" selected>ElevenLabs — 1 credit/char</option>
+              <option value="cartesia">Cartesia Sonic-3.6 — 1 credit/char</option>
+              <option value="murf">Murf — billed in minutes</option>
             </select>
           </div>
           <div class="field ai-gap" id="ai-voice-chars-field">
@@ -237,10 +237,10 @@
           <div class="field ai-gap">
             <label for="ai-cap-provider">Tool</label>
             <select id="ai-cap-provider">
-              <option value="submagic" selected>Submagic — 3 credits per video + add-ons</option>
-              <option value="captions">Captions — credits per AI Edit</option>
-              <option value="descript">Descript — media hours + AI credits</option>
-              <option value="capcut">CapCut — AI credits, web captions free</option>
+              <option value="submagic" selected>Submagic — 3 credits + add-ons</option>
+              <option value="captions">Captions — per AI Edit</option>
+              <option value="descript">Descript — media hours</option>
+              <option value="capcut">CapCut — web captions free</option>
             </select>
           </div>
 
@@ -287,7 +287,7 @@
           <label for="ai-billing">Show prices as</label>
           <select id="ai-billing">
             <option value="monthly" selected>Monthly billing</option>
-            <option value="annual">Yearly billing (annual price ÷ 12)</option>
+            <option value="annual">Yearly billing (annual ÷ 12)</option>
           </select>
           <p class="ai-hint">Yearly plans are cheaper per month but commit for a year. Discounts appear only where the maker publishes a yearly price.</p>
         </div>
@@ -644,6 +644,6 @@
   </div>
 </footer>
 <script src="assets/js/common.js?v=7"></script>
-<script src="assets/js/ai-credits-cost-calculator.js?v=1"></script>
+<script src="assets/js/ai-credits-cost-calculator.js?v=2"></script>
 </body>
 </html>

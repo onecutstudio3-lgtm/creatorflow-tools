@@ -71,17 +71,17 @@
     flow_omni_360: {
       provider: 'flow', providerName: 'Google Flow', label: 'Omni Flash 1.2 · 360p',
       kind: 'flow', rate: 1, maxSecs: 15,
-      hint: 'Omni Flash 1.2 charges 1 credit a second up to 10 s (360p); seconds 11–15 cost 2 a second for subscribers.'
+      hint: 'Google Flow · Omni Flash 1.2 charges 1 credit a second up to 10 s (360p); seconds 11–15 cost 2 a second for subscribers.'
     },
     flow_omni_720: {
       provider: 'flow', providerName: 'Google Flow', label: 'Omni Flash 1.2 · 720p',
       kind: 'flow', rate: 3, maxSecs: 15,
-      hint: 'Omni Flash 1.2 charges 3 credits a second up to 10 s (720p); seconds 11–15 cost 6 a second for subscribers.'
+      hint: 'Google Flow · Omni Flash 1.2 charges 3 credits a second up to 10 s (720p); seconds 11–15 cost 6 a second for subscribers.'
     },
     flow_veo_lite: {
       provider: 'flow', providerName: 'Google Flow', label: 'Veo 3.1 Lite · 720p (8-s clip)',
       kind: 'clip', clip: 8, clipCost: 10,
-      hint: 'Veo 3.1 Lite makes fixed 4, 6 or 8-second clips for 10 credits each (5 on Google AI Ultra). Seconds ÷ 8, rounded up.'
+      hint: 'Google Flow · Veo 3.1 Lite makes fixed 4, 6 or 8-second clips for 10 credits each (5 on Google AI Ultra). Seconds ÷ 8, rounded up.'
     },
     kling_720_silent: {
       provider: 'kling', providerName: 'Kling', label: 'Kling 3.0 · 720p · silent',
@@ -106,7 +106,7 @@
     runway_gen45: {
       provider: 'runway', providerName: 'Runway', label: 'Gen-4.5 · 720p · silent',
       kind: 'ps', rate: 12, maxSecs: 10,
-      hint: 'Gen-4.5 charges 12 credits a second (60 credits per 5 s), 720p and silent; clips run 2–10 s.'
+      hint: 'Runway Gen-4.5 charges 12 credits a second (60 credits per 5 s), 720p and silent; clips run 2–10 s.'
     }
   };
 
