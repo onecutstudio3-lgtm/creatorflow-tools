@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Credits &amp; Per-Video Cost Calculator — CreatorFlow Tools</title>
+<meta name="description" content="Add up what AI video, voiceover and caption tools really cost each month — credits per video, the plan that covers your volume, and cost per finished video.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/ai-credits-cost-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="AI Credits &amp; Per-Video Cost Calculator — CreatorFlow Tools">
+<meta property="og:description" content="Turn monthly videos into credits per tool, the smallest published plan that covers each one, and a real cost per finished video.">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/ai-credits-cost-calculator.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=14">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Credits & Per-Video Cost Calculator",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/ai-credits-cost-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Work out what AI video generation, AI voiceover and AI captions cost per finished video: monthly credits needed for Google Flow, Kling, Runway, ElevenLabs, Cartesia, Murf, Submagic, Captions, Descript and CapCut, the smallest published plan that covers each one, the monthly total, cost per video and cost per finished minute, on monthly or yearly billing."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the calculator choose a plan for each tool?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For every tool you tick, it multiplies your monthly videos (or finished minutes) by what that tool charges per video, then picks the cheapest published plan whose monthly allowance covers the total. Submagic plans must also fit your video count and average clip length. If no single plan covers a tool, the row is marked over limit and the monthly total is shown as a floor." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many credits does an AI video clip cost?",
+      "acceptedAnswer": { "@type": "Answer", "text": "With Google Flow's Omni Flash 1.2, 360p costs 1 credit a second and 720p costs 3, with seconds 11–15 charged at double for subscribers. Veo 3.1 Lite costs 10 credits for a 4, 6 or 8-second clip (5 for Google AI Ultra subscribers). Kling 3.0 costs 6 credits a second at 720p silent, 9 at 720p with audio, 8 at 1080p silent and 12 at 1080p with audio. Runway Gen-4.5 costs 12 credits a second, or 60 credits for a 5-second clip." }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Google Flow's 50 free daily credits counted?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Every account gets 50 Flow credits a day, but they refresh on the first generation, do not roll over, and non-subscribers can be blocked from generating video during peak hours (roughly 2–5 PM UTC). Google AI plans add monthly credits — 200 on Plus, 1,000 on Pro, 10,000 or 25,000 on Ultra — and also include other Google AI benefits, so the calculator compares the monthly allowance alone. Google AI Plus and Ultra prices are listed monthly only; Pro is $199.99 a year." }
+    },
+    {
+      "@type": "Question",
+      "name": "How are voiceover characters counted?",
+      "acceptedAnswer": { "@type": "Answer", "text": "ElevenLabs uses 1 credit per character on its v3, v4 and Multilingual v2 models and 0.5 per character on Flash and Turbo. Cartesia's Sonic-3.6 is 1 credit per character, which its own table puts at about 750–800 credits per finished minute. Murf is billed in audio minutes instead of characters. Leave the character box blank and the calculator estimates about 16.7 characters a second — roughly 1,000 per finished minute — which matches a 150-word-per-minute read." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Submagic sometimes recommend a bigger plan than the credits suggest?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because Submagic limits three things at once. Starter ($19 a month, $12 yearly) includes 45 credits, 15 videos and a 2-minute maximum per video; Pro ($39, $23 yearly) raises that to 120 credits, 40 videos and 5 minutes; Business ($69, $41 yearly) gives 300 credits, 100 videos and 30 minutes. Every uploaded video starts at 3 credits, and extras add 1–3 each: auto zoom and translation 1, silence removal, B-roll, hook title, audio clean, bad-take and background removal 2, eye contact and dubbing 3." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a Captions AI Edit and how many credits does it use?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Captions charges credits per AI Edit rather than per video. Its tiers are Quick (3–20 credits), Standard (50–420), Advanced (350–1,800) and Ultra (800–10,000). The editor shows the range before a job starts and your balance has to cover the maximum; changing a caption style costs extra credits. Plans are Max $29.99 (500 credits), Frontier $69.99 (1,400), Frontier 2x $139.99 (2,800) and Frontier 4x $279.99 (5,600), and extra credits cost 7 cents each. A 200-credit Basic plan appears in Captions' help centre but not on its public price list." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do unused credits roll over?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It varies by tool. Google Flow's monthly credits do not roll over, and neither do its daily credits. ElevenLabs lets paid credits roll over for up to two months, up to twice your allowance and a balance of three times it. Kling's subscription credits last about 31 days and disappear when the plan ends, while purchased credits last two years. Captions rolls unused credits over for up to two months, capped at three times the monthly amount. Runway's Max plan carries credits for one month; the lower plans do not." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this the amount I will actually be charged?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is a planning estimate, not a quote. Prices are the makers' published US list prices read in December 2026, before tax; annual prices are divided by 12 and rounded. First-month offers such as Kling's $6.99 Standard or ElevenLabs' discounted first month are not included. If you already pay for a plan, that subscription is a sunk cost and only the next tier up is a real increase. Nothing you type is sent anywhere — all arithmetic runs in this browser tab." }
+    }
+  ]
+}
+</script>
+<style>
+  /* Page-local styles for the AI credits & per-video cost calculator */
+  .ai-shell { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); }
+  @media (max-width: 900px) { .ai-shell { grid-template-columns: minmax(0, 1fr); } }
+  .ai-shell > * { min-width: 0; }
+  [hidden] { display: none !important; }
+
+  .ai-hint { font-size: .78rem; color: var(--ink-faint); margin: 5px 0 0; line-height: 1.5; }
+  .ai-sec { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); margin: 18px 0 10px; padding-top: 14px; border-top: 1px dashed var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ai-sec:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+  .ai-opt { font-size: .64rem; font-weight: 700; letter-spacing: .04em; color: var(--ink-faint); background: #f1f5f9; border-radius: 999px; padding: 2px 7px; }
+  .ai-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ai-grid > * { min-width: 0; }
+  .ai-grid .field { margin-bottom: 0; }
+  .ai-gap { margin-bottom: 14px; }
+  .ai-gap:last-child { margin-bottom: 0; }
+  .ai-grid label { font-size: .8rem; }
+  .ai-toggle { display: flex; align-items: flex-start; gap: 8px; font-size: .8rem; font-weight: 650; color: var(--ink-soft); margin: 0 0 12px; cursor: pointer; line-height: 1.45; }
+  .ai-toggle input[type="checkbox"] { margin: 3px 0 0; flex: none; width: 16px; height: 16px; accent-color: var(--brand); }
+  .ai-addons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-top: 8px; }
+  .ai-addon { display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--ink-soft); line-height: 1.35; cursor: pointer; min-width: 0; }
+  .ai-addon input { flex: none; width: 15px; height: 15px; accent-color: var(--brand); margin: 0; }
+  .ai-addon span { margin-left: auto; color: var(--ink-faint); font-size: .72rem; white-space: nowrap; }
+
+  .ai-hero { background: linear-gradient(135deg, #eef2ff, #ecfeff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; }
+  .ai-hero .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .ai-hero .v { font-size: 2.3rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .ai-hero .s { font-size: .84rem; color: var(--ink-soft); line-height: 1.55; }
+
+  table.ai-stack { min-width: 680px; }
+  table.ai-stack th, table.ai-stack td { white-space: normal; vertical-align: top; }
+  table.ai-stack th { white-space: nowrap; }
+  table.ai-stack .ai-sub { font-size: .74rem; color: var(--ink-faint); line-height: 1.45; margin-top: 2px; font-weight: 400; }
+  table.ai-stack td.ai-empty { text-align: left !important; color: var(--ink-faint); padding: 12px; }
+  table.ai-stack tr.is-over td { background: #fef2f2; }
+  .ai-sm-only { display: none; }
+
+  table.ai-ref { min-width: 660px; }
+  table.ai-ref th, table.ai-ref td { white-space: normal; vertical-align: top; text-align: left; }
+  table.ai-ref td.num, table.ai-ref th.num { text-align: right; white-space: nowrap; }
+  table.ai-ref td:first-child { font-weight: 650; }
+  .ai-src { font-size: .78rem; color: var(--ink-faint); line-height: 1.6; margin: 10px 0 0; }
+
+  @media (max-width: 620px) {
+    table.ai-stack { min-width: 0; }
+    table.ai-stack th, table.ai-stack td { padding: 8px 7px; font-size: .78rem; }
+    table.ai-stack .ai-c-need, table.ai-stack .ai-c-video, table.ai-stack .ai-c-head { display: none; }
+    .ai-sm-only { display: block; font-size: .72rem; color: var(--ink-faint); line-height: 1.45; margin-top: 3px; }
+    table.ai-ref th, table.ai-ref td { padding: 8px 8px; font-size: .8rem; }
+    .ai-hero .v { font-size: 1.95rem; }
+    .ai-grid { gap: 10px; }
+    .ai-addons { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Scripts</a>
+      <a href="rpm-calculator.html">RPM</a>
+      <a href="utm-builder.html">UTM</a>
+      <a href="aspect-ratio.html">Aspect</a>
+      <a href="video-bitrate-calculator.html">Bitrate</a>
+      <a href="youtube-title-checker.html">Titles</a>
+      <a href="engagement-rate-calculator.html">Engage</a>
+      <a href="caption-length-checker.html">Captions</a>
+      <a href="rate-card-calculator.html">Rate Card</a>
+      <a href="thumbnail-ab-calculator.html">CTR Test</a>
+      <a href="voiceover-cost-calculator.html">Voiceover</a>
+      <a href="bio-length-checker.html">Profile</a>
+      <a href="affiliate-roas-calculator.html">ROAS</a>
+      <a href="email-subject-line-checker.html">Subject</a>
+      <a href="chapter-timestamp-formatter.html">Chapters</a>
+      <a href="subtitle-reading-speed-checker.html">Subtitles</a>
+      <a href="newsletter-revenue-calculator.html">Newsletter</a>
+      <a href="ai-credits-cost-calculator.html">AI Cost</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>AI Cost</p>
+    <h1>AI Credits &amp; Per-Video Cost Calculator</h1>
+    <p>A finished short can pass through three AI subscriptions: a video generator, a voiceover plan and a captions editor. Enter your monthly volume and each tool turns it into credits, characters or minutes — then the calculator picks the smallest published plan that covers each one and divides the bill by your videos. Prices for Google Flow, Kling, Runway, ElevenLabs, Cartesia, Murf, Submagic, Captions, Descript and CapCut were read in December 2026, and nothing leaves your browser.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell ai-shell">
+      <section class="panel" aria-labelledby="ai-inputs-h">
+        <div class="panel-title">
+          <h2 id="ai-inputs-h">Your monthly stack</h2>
+          <span class="badge gray">Live</span>
+        </div>
+
+        <div class="ai-sec">Production</div>
+        <div class="ai-grid ai-gap">
+          <div class="field">
+            <label for="ai-videos">Videos per month</label>
+            <input id="ai-videos" type="number" min="1" step="1" inputmode="numeric" placeholder="12" autocomplete="off">
+            <p class="ai-hint">Finished shorts, reels or TikToks you publish in a month.</p>
+          </div>
+          <div class="field">
+            <label for="ai-length">Average length (seconds)</label>
+            <input id="ai-length" type="number" min="1" step="1" inputmode="numeric" placeholder="45" autocomplete="off">
+            <p class="ai-hint">Drives voiceover characters, media minutes and clip counts.</p>
+          </div>
+        </div>
+
+        <div class="ai-sec">AI video clips <span class="ai-opt">Optional</span></div>
+        <label class="ai-toggle" for="ai-video-on"><input type="checkbox" id="ai-video-on" checked> Use an AI video generator</label>
+        <div id="ai-video-panel">
+          <div class="field ai-gap">
+            <label for="ai-video-model">Generator and model</label>
+            <select id="ai-video-model">
+              <option value="flow_omni_360">Google Flow · Omni Flash 1.2 · 360p — 1 credit/s</option>
+              <option value="flow_omni_720" selected>Google Flow · Omni Flash 1.2 · 720p — 3 credits/s</option>
+              <option value="flow_veo_lite">Google Flow · Veo 3.1 Lite · 720p — 10 credits per clip</option>
+              <option value="kling_720_silent">Kling 3.0 · 720p · silent — 6 credits/s</option>
+              <option value="kling_720_audio">Kling 3.0 · 720p · native audio — 9 credits/s</option>
+              <option value="kling_1080_silent">Kling 3.0 · 1080p · silent — 8 credits/s</option>
+              <option value="kling_1080_audio">Kling 3.0 · 1080p · native audio — 12 credits/s</option>
+              <option value="runway_gen45">Runway Gen-4.5 · 720p · silent — 12 credits/s</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ai-video-secs">Generated seconds per video</label>
+            <input id="ai-video-secs" type="number" min="1" step="1" inputmode="numeric" placeholder="8" autocomplete="off">
+            <p class="ai-hint" id="ai-video-hint">Omni Flash 1.2 charges 3 credits a second up to 10 s (720p); seconds 11–15 cost 6 a second for subscribers.</p>
+          </div>
+        </div>
+
+        <div class="ai-sec">AI voiceover <span class="ai-opt">Optional</span></div>
+        <label class="ai-toggle" for="ai-voice-on"><input type="checkbox" id="ai-voice-on" checked> Use an AI voiceover plan</label>
+        <div id="ai-voice-panel">
+          <div class="field ai-gap">
+            <label for="ai-voice-provider">Provider</label>
+            <select id="ai-voice-provider">
+              <option value="elevenlabs" selected>ElevenLabs — 1 credit per character</option>
+              <option value="cartesia">Cartesia (Sonic-3.6) — 1 credit per character</option>
+              <option value="murf">Murf — billed in audio minutes</option>
+            </select>
+          </div>
+          <div class="field ai-gap" id="ai-voice-chars-field">
+            <label for="ai-voice-chars">Characters per video</label>
+            <input id="ai-voice-chars" type="number" min="1" step="1" inputmode="numeric" placeholder="auto" autocomplete="off">
+            <p class="ai-hint" id="ai-voice-chars-hint">Leave blank to estimate from length (≈ 16.7 characters a second, about 1,000 per finished minute).</p>
+          </div>
+          <label class="ai-toggle ai-gap" id="ai-voice-flash-row" for="ai-voice-flash" style="margin-bottom:10px;"><input type="checkbox" id="ai-voice-flash"> Flash / Turbo voice models (0.5 credit per character)</label>
+          <p class="ai-hint" id="ai-voice-murf-hint" hidden>Murf bills audio minutes: total finished seconds ÷ 60. Rendering new text uses minutes; changing voice or style does not.</p>
+        </div>
+
+        <div class="ai-sec">AI captions &amp; editing <span class="ai-opt">Optional</span></div>
+        <label class="ai-toggle" for="ai-cap-on"><input type="checkbox" id="ai-cap-on" checked> Use a captions or editing tool</label>
+        <div id="ai-cap-panel">
+          <div class="field ai-gap">
+            <label for="ai-cap-provider">Tool</label>
+            <select id="ai-cap-provider">
+              <option value="submagic" selected>Submagic — 3 credits per video + add-ons</option>
+              <option value="captions">Captions — credits per AI Edit</option>
+              <option value="descript">Descript — media hours + AI credits</option>
+              <option value="capcut">CapCut — AI credits, web captions free</option>
+            </select>
+          </div>
+
+          <div id="ai-submagic-panel">
+            <p class="ai-hint" style="margin-top:0;">Each uploaded video uses 3 credits (auto captions and export are included). Tick the AI extras you use per video:</p>
+            <div class="ai-addons">
+              <label class="ai-addon"><input type="checkbox" data-credit="1"> Auto zoom <span>+1</span></label>
+              <label class="ai-addon"><input type="checkbox" data-credit="1"> Caption translation <span>+1</span></label>
+              <label class="ai-addon"><input type="checkbox" data-credit="2"> Silence removal <span>+2</span></label>
+              <label class="ai-addon"><input type="checkbox" data-credit="2"> Auto B-roll <span>+2</span></label>
+              <label class="ai-addon"><input type="checkbox" data-credit="2"> Hook title <span>+2</span></label>
+              <label class="ai-addon"><input type="checkbox" data-credit="2"> Audio clean <span>+2</span></label>
+              <label class="ai-addon"><input type="checkbox" data-credit="2"> Bad-take removal <span>+2</span></label>
+              <label class="ai-addon"><input type="checkbox" data-credit="2"> Background removal <span>+2</span></label>
+              <label class="ai-addon"><input type="checkbox" data-credit="3"> Eye contact <span>+3</span></label>
+              <label class="ai-addon"><input type="checkbox" data-credit="3"> Voice dubbing <span>+3</span></label>
+            </div>
+            <p class="ai-hint" id="ai-submagic-count" style="margin-top:8px;">3 credits per video (0 add-ons)</p>
+          </div>
+
+          <div id="ai-captions-panel" hidden>
+            <div class="field">
+              <label for="ai-captions-credits">Credits per AI Edit</label>
+              <input id="ai-captions-credits" type="number" min="1" step="1" inputmode="numeric" placeholder="50" autocomplete="off">
+              <p class="ai-hint">AI Edit tiers: Quick 3–20 · Standard 50–420 · Advanced 350–1,800 · Ultra 800–10,000. Each job shows its range before it runs and the maximum must be in your balance.</p>
+            </div>
+          </div>
+
+          <div id="ai-descript-panel" hidden>
+            <p class="ai-hint" id="ai-descript-hint" style="margin-top:0;">Descript bills media hours, so this uses your finished minutes. Dynamic captions are unlimited on every plan; AI features draw on the plan's AI credits.</p>
+          </div>
+
+          <div id="ai-capcut-panel" hidden>
+            <div class="field">
+              <label for="ai-capcut-credits">AI credits per video</label>
+              <input id="ai-capcut-credits" type="number" min="0" step="1" inputmode="numeric" placeholder="0" autocomplete="off">
+              <p class="ai-hint">CapCut Web auto captions are free, so enter 0 for captions only. Some fonts, effects and styles are Pro-only, and CapCut publishes no free allowance.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-sec">Billing</div>
+        <div class="field">
+          <label for="ai-billing">Show prices as</label>
+          <select id="ai-billing">
+            <option value="monthly" selected>Monthly billing</option>
+            <option value="annual">Yearly billing (annual price ÷ 12)</option>
+          </select>
+          <p class="ai-hint">Yearly plans are cheaper per month but commit for a year. Discounts appear only where the maker publishes a yearly price.</p>
+        </div>
+
+        <div class="notice error" id="ai-invalid" hidden role="alert"></div>
+
+        <div class="output-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="ai-sample">Load the sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="ai-clear">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="ai-results-h">
+        <div class="panel-title">
+          <h2 id="ai-results-h">The monthly bill</h2>
+          <span class="badge gray">Live</span>
+        </div>
+
+        <div class="ai-hero" aria-live="polite">
+          <div class="k"><span>All-in cost per finished video</span><span class="badge gray" id="ai-hero-badge">Waiting</span></div>
+          <div class="v" id="ai-hero-v">—</div>
+          <div class="s" id="ai-hero-sub">Enter your monthly videos and length on the left, tick the tools you use, then compare plans — or load the sample.</div>
+        </div>
+
+        <div class="stat-grid" style="margin-top:14px;">
+          <div class="stat">
+            <div class="k">Monthly total</div>
+            <div class="v" id="ai-st1-v">—</div>
+            <div class="s" id="ai-st1-s">plans added together</div>
+          </div>
+          <div class="stat">
+            <div class="k">Cost per video</div>
+            <div class="v" id="ai-st2-v">—</div>
+            <div class="s" id="ai-st2-s">monthly total ÷ videos</div>
+          </div>
+          <div class="stat">
+            <div class="k">Per finished minute</div>
+            <div class="v" id="ai-st3-v">—</div>
+            <div class="s" id="ai-st3-s">monthly total ÷ minutes</div>
+          </div>
+          <div class="stat accent">
+            <div class="k">12-month cost</div>
+            <div class="v" id="ai-st4-v">—</div>
+            <div class="s" id="ai-st4-s">on this billing</div>
+          </div>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="ai-copy" data-label="Copy summary" disabled>Copy summary</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:26px;padding-bottom:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="mt-0">Your stack, tool by tool</h2>
+        <p>Each tool is priced on its own plan: credits are not shared between vendors, and a plan you already pay for is not counted twice. Headroom is how much of that plan's allowance is left once this month's work is done.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data ai-stack">
+          <caption id="ai-stack-cap">Which plan covers each tool this month. Billed monthly.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col" class="ai-c-need">Monthly need</th>
+              <th scope="col">Best plan</th>
+              <th scope="col" class="num">Cost / mo</th>
+              <th scope="col" class="num ai-c-video">Per video</th>
+              <th scope="col" class="num ai-c-head">Headroom</th>
+            </tr>
+          </thead>
+          <tbody id="ai-stack-rows">
+            <tr><td colspan="6" class="ai-empty">Fill in your monthly volume on the left — or load the sample — to see which plan covers each tool.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ai-src">Plan costs are whole subscriptions, not the share of a plan your volume uses. If you already pay for a tool, its real cost this month is $0 until your usage passes the allowance, and only the next tier up is a new cost.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:26px;padding-bottom:0;">
+    <div class="wrap">
+      <h2 class="mt-0">What the credits cost in 2026</h2>
+      <p class="muted small" style="max-width:78ch;">Each maker sells a different unit — credits, characters or minutes — so the only fair comparison is what one clip, one minute of speech or one caption job costs, and which plan covers your month. All figures below were read from the makers' own pages in December 2026.</p>
+
+      <h3 style="font-size:1.1rem;">AI video: what a generated clip costs</h3>
+      <div class="table-wrap">
+        <table class="data ai-ref">
+          <caption>Credits per second or per clip, and what an 8-second clip costs on the provider's mid plan.</caption>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">Credits</th><th scope="col" class="num">8-second clip</th><th scope="col" class="num">Cost of that clip</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Google Flow · Omni Flash 1.2 · 360p</td><td>1 / sec up to 10 s; 2 / sec for 11–15 s</td><td class="num">8 credits</td><td class="num">$0.16</td></tr>
+            <tr><td>Google Flow · Omni Flash 1.2 · 720p</td><td>3 / sec up to 10 s; 6 / sec for 11–15 s</td><td class="num">24 credits</td><td class="num">$0.48</td></tr>
+            <tr><td>Google Flow · Veo 3.1 Lite · 720p</td><td>10 per 4, 6 or 8-s clip (5 on Ultra)</td><td class="num">10 credits</td><td class="num">$0.20</td></tr>
+            <tr><td>Kling 3.0 · 720p · silent</td><td>6 / sec</td><td class="num">48 credits</td><td class="num">$0.52</td></tr>
+            <tr><td>Kling 3.0 · 720p · native audio</td><td>9 / sec</td><td class="num">72 credits</td><td class="num">$0.78</td></tr>
+            <tr><td>Kling 3.0 · 1080p · silent</td><td>8 / sec</td><td class="num">64 credits</td><td class="num">$0.69</td></tr>
+            <tr><td>Kling 3.0 · 1080p · native audio</td><td>12 / sec</td><td class="num">96 credits</td><td class="num">$1.04</td></tr>
+            <tr><td>Runway Gen-4.5 · 720p · silent</td><td>12 / sec (60 per 5 s)</td><td class="num">96 credits</td><td class="num">$1.49</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ai-src">Cost column = credits × plan price ÷ monthly credits, on each provider's mid plan: Google AI Pro ($19.99 ÷ 1,000), Kling Pro ($32.56 ÷ 3,000) and Runway Pro ($35 ÷ 2,250). Yearly billing is cheaper per credit, and the calculator uses the billing you pick. Google Flow also gives every account 50 credits a day, not counted here because they refresh daily, do not roll over and are throttled at peak hours.</p>
+
+      <h3 class="mt-6" style="font-size:1.1rem;">AI video generator plans</h3>
+      <div class="table-wrap">
+        <table class="data ai-ref">
+          <caption>Monthly plans and included credits. Yearly prices are shown as the per-month equivalent.</caption>
+          <thead>
+            <tr><th scope="col">Provider &amp; plan</th><th scope="col" class="num">Monthly</th><th scope="col" class="num">Yearly, per month</th><th scope="col">What you get</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Google AI Plus</td><td class="num">$4.99</td><td class="num">—</td><td>200 Flow credits / month</td></tr>
+            <tr><td>Google AI Pro</td><td class="num">$19.99</td><td class="num">$16.67</td><td>1,000 Flow credits / month ($199.99 a year)</td></tr>
+            <tr><td>Google AI Ultra (5x)</td><td class="num">$99.99</td><td class="num">—</td><td>10,000 Flow credits / month</td></tr>
+            <tr><td>Google AI Ultra (20x)</td><td class="num">$199.99</td><td class="num">—</td><td>25,000 Flow credits / month</td></tr>
+            <tr><td>Kling Standard</td><td class="num">$8.80</td><td class="num">$6.60</td><td>660 credits / month ($79.20 a year)</td></tr>
+            <tr><td>Kling Pro</td><td class="num">$32.56</td><td class="num">$24.42</td><td>3,000 credits / month ($293.04 a year)</td></tr>
+            <tr><td>Kling Premier</td><td class="num">$181.99</td><td class="num">$136.67</td><td>18,000 credits / month ($1,639.99 a year)</td></tr>
+            <tr><td>Kling Ultra+</td><td class="num">$544.99</td><td class="num">$408.58</td><td>57,000 credits / month ($4,902.99 a year)</td></tr>
+            <tr><td>Runway Standard</td><td class="num">$15</td><td class="num">$12</td><td>625 credits / month</td></tr>
+            <tr><td>Runway Pro</td><td class="num">$35</td><td class="num">$28</td><td>2,250 credits / month</td></tr>
+            <tr><td>Runway Max</td><td class="num">$95</td><td class="num">$76</td><td>9,500 credits / month, 1-month rollover</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ai-src">Google AI plans also include other Google AI benefits; annual prices are shown only where Google publishes them. Kling's monthly subscription credits last about 31 days and first-month offers ($6.99 Standard, $25.99 Pro, $144.99 Premier, $432.99 Ultra+) are not counted. Runway's Free plan includes 125 credits once. Prices are US list prices before tax.</p>
+
+      <h3 class="mt-6" style="font-size:1.1rem;">AI voiceover plans</h3>
+      <div class="table-wrap">
+        <table class="data ai-ref">
+          <caption>Credits (characters) or audio minutes, and the effective rate on the monthly price.</caption>
+          <thead>
+            <tr><th scope="col">Provider &amp; plan</th><th scope="col" class="num">Monthly</th><th scope="col" class="num">Yearly, per month</th><th scope="col">Included</th><th scope="col" class="num">Effective rate</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ElevenLabs Free</td><td class="num">$0</td><td class="num">—</td><td>10,000 credits</td><td class="num">—</td></tr>
+            <tr><td>ElevenLabs Starter</td><td class="num">$6</td><td class="num">$5.00</td><td>30,000 credits</td><td class="num">$0.20 / 1,000</td></tr>
+            <tr><td>ElevenLabs Creator</td><td class="num">$22</td><td class="num">$18.33</td><td>121,000 credits</td><td class="num">$0.18 / 1,000</td></tr>
+            <tr><td>ElevenLabs Pro</td><td class="num">$99</td><td class="num">$82.50</td><td>600,000 credits</td><td class="num">$0.17 / 1,000</td></tr>
+            <tr><td>ElevenLabs Scale</td><td class="num">$299</td><td class="num">$249.17</td><td>1,800,000 credits</td><td class="num">$0.17 / 1,000</td></tr>
+            <tr><td>ElevenLabs Business</td><td class="num">$990</td><td class="num">$825</td><td>6,000,000 credits</td><td class="num">$0.17 / 1,000</td></tr>
+            <tr><td>Cartesia Free</td><td class="num">$0</td><td class="num">—</td><td>20,000 credits (≈ 27 min)</td><td class="num">—</td></tr>
+            <tr><td>Cartesia Pro</td><td class="num">$5</td><td class="num">—</td><td>100,000 credits (≈ 133 min)</td><td class="num">$0.05 / 1,000</td></tr>
+            <tr><td>Cartesia Startup</td><td class="num">$49</td><td class="num">—</td><td>1,250,000 credits (≈ 1,667 min)</td><td class="num">$0.04 / 1,000</td></tr>
+            <tr><td>Cartesia Scale</td><td class="num">$299</td><td class="num">—</td><td>8,000,000 credits (≈ 10,667 min)</td><td class="num">$0.04 / 1,000</td></tr>
+            <tr><td>Murf Free</td><td class="num">$0</td><td class="num">—</td><td>10 minutes</td><td class="num">—</td></tr>
+            <tr><td>Murf Creator</td><td class="num">$29</td><td class="num">$19.00</td><td>2 hours (120 min)</td><td class="num">$0.24 / min</td></tr>
+            <tr><td>Murf Business</td><td class="num">$99</td><td class="num">$66.00</td><td>8 hours (480 min)</td><td class="num">$0.21 / min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ai-src">ElevenLabs: 1 credit per character on v3, v4 and Multilingual v2, and 0.5 on Flash, Turbo and v3 Conversational; the maker's comparison table puts plans at roughly 1,000 credits per finished minute. Free plans carry no commercial licence, so the calculator starts at the paid tiers. Cartesia: 1 credit per character on Sonic-3.6, about 750–800 credits per finished minute by its own table. Murf bills audio minutes and deducts when new text is rendered; changing voice or style is free. ElevenLabs lists a $1 first month on Starter, which is not counted.</p>
+
+      <h3 class="mt-6" style="font-size:1.1rem;">AI captions &amp; editing plans</h3>
+      <div class="table-wrap">
+        <table class="data ai-ref">
+          <caption>Credits, video limits and media hours included in each plan.</caption>
+          <thead>
+            <tr><th scope="col">Provider &amp; plan</th><th scope="col" class="num">Monthly</th><th scope="col" class="num">Yearly, per month</th><th scope="col">Included</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Submagic Starter</td><td class="num">$19</td><td class="num">$12</td><td>45 credits · 15 videos · 2 min max · 1080p30</td></tr>
+            <tr><td>Submagic Pro</td><td class="num">$39</td><td class="num">$23</td><td>120 credits · 40 videos · 5 min max · 2K30</td></tr>
+            <tr><td>Submagic Business</td><td class="num">$69</td><td class="num">$41</td><td>300 credits · 100 videos · 30 min max · 4K60</td></tr>
+            <tr><td>Captions Max</td><td class="num">$29.99</td><td class="num">—</td><td>500 credits · 2 seats</td></tr>
+            <tr><td>Captions Frontier</td><td class="num">$69.99</td><td class="num">—</td><td>1,400 credits · 3 seats</td></tr>
+            <tr><td>Captions Frontier 2x</td><td class="num">$139.99</td><td class="num">—</td><td>2,800 credits · 4 seats</td></tr>
+            <tr><td>Captions Frontier 4x</td><td class="num">$279.99</td><td class="num">—</td><td>5,600 credits · 5 seats</td></tr>
+            <tr><td>Descript Free</td><td class="num">$0</td><td class="num">—</td><td>60 min / month · 100 AI credits · 720p with watermark</td></tr>
+            <tr><td>Descript Hobbyist</td><td class="num">$24</td><td class="num">$16</td><td>10 hours · 400 AI credits · 1080p</td></tr>
+            <tr><td>Descript Creator</td><td class="num">$35</td><td class="num">$24</td><td>30 hours · 800 AI credits · 4K</td></tr>
+            <tr><td>Descript Business</td><td class="num">$65</td><td class="num">$50</td><td>40 hours · 1,500 AI credits · translation and dubbing in 30+ languages</td></tr>
+            <tr><td>CapCut Free</td><td class="num">$0</td><td class="num">—</td><td>CapCut Web auto captions free (allowance not published)</td></tr>
+            <tr><td>CapCut Pro</td><td class="num">$19.99</td><td class="num">$15</td><td>1,200 AI credits · 1 TB</td></tr>
+            <tr><td>CapCut Team (2 seats)</td><td class="num">$24.98</td><td class="num">$17.92</td><td>2,400 AI credits (1,200 per seat)</td></tr>
+            <tr><td>CapCut Ultra</td><td class="num">$79</td><td class="num">$75</td><td>8,645 AI credits</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="mt-6" style="font-size:1.1rem;">How the caption tools use credits</h3>
+      <div class="table-wrap">
+        <table class="data ai-ref">
+          <caption>What one video or one job takes.</caption>
+          <thead>
+            <tr><th scope="col">Tool</th><th scope="col">What uses credits</th><th scope="col">Per video or per job</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Submagic</td><td>3 credits per uploaded video (auto captions and export included), plus optional AI extras</td><td>Auto zoom 1 · caption translation 1 · silence removal 2 · auto B-roll 2 · hook title 2 · audio clean 2 · bad-take removal 2 · background removal 2 · eye contact 3 · voice dubbing 3. The maker's full AI suite example is 17 credits</td></tr>
+            <tr><td>Captions</td><td>Credits per AI Edit; changing a caption style costs extra</td><td>Quick 3–20 · Standard 50–420 · Advanced 350–1,800 · Ultra 800–10,000. Extra credits 7¢; unused credits roll over up to 2 months, balance capped at 3× the monthly amount</td></tr>
+            <tr><td>Descript</td><td>Media hours transcribed; AI features draw on the plan's AI credits</td><td>Dynamic captions unlimited on every plan; transcription covers 25 languages (Latin alphabet)</td></tr>
+            <tr><td>CapCut</td><td>AI credits for AI features; CapCut Web auto captions are free</td><td>1,200 credits on Pro, 8,645 on Ultra. CapCut publishes no free allowance and warns that auto captions can include Pro-only features</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="ai-src">Sources, read in December 2026: Google Flow Help — <a href="https://support.google.com/flow/answer/16526234" target="_blank" rel="noopener">Manage your Google Flow credits</a> and <a href="https://flow.google/" target="_blank" rel="noopener">flow.google</a>; <a href="https://app.klingai.com/global/membership/membership-plan" target="_blank" rel="noopener">Kling AI membership plans</a>; <a href="https://runwayml.com/pricing" target="_blank" rel="noopener">Runway pricing</a>; <a href="https://elevenlabs.io/pricing" target="_blank" rel="noopener">ElevenLabs pricing</a>; <a href="https://cartesia.ai/pricing" target="_blank" rel="noopener">Cartesia pricing</a>; <a href="https://murf.ai/pricing" target="_blank" rel="noopener">Murf pricing</a>; <a href="https://submagic.co/pricing" target="_blank" rel="noopener">Submagic pricing</a>; <a href="https://captions.ai/pricing" target="_blank" rel="noopener">Captions pricing</a>; <a href="https://www.descript.com/pricing" target="_blank" rel="noopener">Descript pricing</a>; <a href="https://www.capcut.com/pricing" target="_blank" rel="noopener">CapCut pricing</a>. Prices are US list prices before tax and change often — confirm the current terms with the maker you use.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>What AI video, voice and captions really add up to</h2>
+
+      <p>AI video used to be one subscription. Now a finished short can pass through three: a generator that makes B-roll or hooks, a voice plan that reads the script, and a caption editor that times and styles the words. Each plan looks small on its own. This calculator multiplies your monthly videos by what each tool charges per video, then picks the smallest published plan for each tool that covers the total.</p>
+
+      <p>Credits are not one currency. Google Flow's Omni Flash 1.2 takes 1 credit a second at 360p and 3 at 720p, doubling after ten seconds, and Veo 3.1 Lite takes a flat 10 credits for a 4, 6 or 8-second clip. Kling 3.0 runs from 6 credits a second (720p, silent) to 12 (1080p, native audio), and Runway Gen-4.5 charges 12 a second. ElevenLabs and Cartesia count characters — about 1,000 credits per finished minute — while Murf bills minutes. Submagic charges 3 credits for every uploaded video before add-ons; Captions bills each AI Edit; Descript meters media hours; CapCut's web captions are free.</p>
+
+      <p>Take 12 videos of 45 seconds a month, with 8 seconds of Flow Omni at 720p (24 credits a video), an ElevenLabs voiceover (about 750 characters a video) and Submagic's basic captions. Flow needs 288 credits → Google AI Pro at $19.99; ElevenLabs needs 9,024 characters → Starter at $6; Submagic needs 36 credits → Starter at $19. Total $44.99 a month, or $3.75 a video and $5.00 a finished minute. Yearly billing brings the same stack to $33.67.</p>
+
+      <p>The details decide the plan. Submagic's Starter looks generous until you notice its 45 credits, 15-video cap and two-minute clip limit: one extra AI feature per video pushes 12 videos to 48 credits and up to Pro. Captions' AI Edits range from 3 to 10,000 credits, so the tier you pick matters more than the plan. And three tools each leave unused allowance; you can only count a plan once, so compare the headroom column before upgrading. Change the billing switch to see what a yearly commitment saves — usually 20–35% — and what it locks you into.</p>
+
+      <p>Use the sample as a starting shape, replace the volume and length with your own, untick anything you do not pay for, then read the stack table and copy the summary. These are planning figures from the makers' published prices in December 2026, not quotes: promotions, taxes and model changes all move them. Check the source links before you subscribe.</p>
+
+      <div class="callout">
+        <p><strong>The rule of thumb:</strong> a plan is only cheap if you use its allowance. At 12 videos a month the $19.99 Flow plan adds $1.67 a video; at 40 videos it adds $0.50.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How does the calculator choose a plan for each tool?</summary>
+          <p>For every tool you tick, it multiplies your monthly videos (or finished minutes) by what that tool charges per video, then picks the cheapest published plan whose monthly allowance covers the total. Submagic plans must also fit your video count and average clip length. If no single plan covers a tool, the row is marked over limit and the monthly total is shown as a floor.</p>
+        </details>
+        <details>
+          <summary>How many credits does an AI video clip cost?</summary>
+          <p>With Google Flow's Omni Flash 1.2, 360p costs 1 credit a second and 720p costs 3, with seconds 11–15 charged at double for subscribers. Veo 3.1 Lite costs 10 credits for a 4, 6 or 8-second clip (5 for Google AI Ultra subscribers). Kling 3.0 costs 6 credits a second at 720p silent, 9 at 720p with audio, 8 at 1080p silent and 12 at 1080p with audio. Runway Gen-4.5 costs 12 credits a second, or 60 credits for a 5-second clip.</p>
+        </details>
+        <details>
+          <summary>Are Google Flow's 50 free daily credits counted?</summary>
+          <p>No. Every account gets 50 Flow credits a day, but they refresh on the first generation, do not roll over, and non-subscribers can be blocked from generating video during peak hours (roughly 2–5 PM UTC). Google AI plans add monthly credits — 200 on Plus, 1,000 on Pro, 10,000 or 25,000 on Ultra — and also include other Google AI benefits, so the calculator compares the monthly allowance alone. Google AI Plus and Ultra prices are listed monthly only; Pro is $199.99 a year.</p>
+        </details>
+        <details>
+          <summary>How are voiceover characters counted?</summary>
+          <p>ElevenLabs uses 1 credit per character on its v3, v4 and Multilingual v2 models and 0.5 per character on Flash and Turbo. Cartesia's Sonic-3.6 is 1 credit per character, which its own table puts at about 750–800 credits per finished minute. Murf is billed in audio minutes instead of characters. Leave the character box blank and the calculator estimates about 16.7 characters a second — roughly 1,000 per finished minute — which matches a 150-word-per-minute read.</p>
+        </details>
+        <details>
+          <summary>Why does Submagic sometimes recommend a bigger plan than the credits suggest?</summary>
+          <p>Because Submagic limits three things at once. Starter ($19 a month, $12 yearly) includes 45 credits, 15 videos and a 2-minute maximum per video; Pro ($39, $23 yearly) raises that to 120 credits, 40 videos and 5 minutes; Business ($69, $41 yearly) gives 300 credits, 100 videos and 30 minutes. Every uploaded video starts at 3 credits, and extras add 1–3 each: auto zoom and translation 1, silence removal, B-roll, hook title, audio clean, bad-take and background removal 2, eye contact and dubbing 3.</p>
+        </details>
+        <details>
+          <summary>What is a Captions AI Edit and how many credits does it use?</summary>
+          <p>Captions charges credits per AI Edit rather than per video. Its tiers are Quick (3–20 credits), Standard (50–420), Advanced (350–1,800) and Ultra (800–10,000). The editor shows the range before a job starts and your balance has to cover the maximum; changing a caption style costs extra credits. Plans are Max $29.99 (500 credits), Frontier $69.99 (1,400), Frontier 2x $139.99 (2,800) and Frontier 4x $279.99 (5,600), and extra credits cost 7 cents each. A 200-credit Basic plan appears in Captions' help centre but not on its public price list.</p>
+        </details>
+        <details>
+          <summary>Do unused credits roll over?</summary>
+          <p>It varies by tool. Google Flow's monthly credits do not roll over, and neither do its daily credits. ElevenLabs lets paid credits roll over for up to two months, up to twice your allowance and a balance of three times it. Kling's subscription credits last about 31 days and disappear when the plan ends, while purchased credits last two years. Captions rolls unused credits over for up to two months, capped at three times the monthly amount. Runway's Max plan carries credits for one month; the lower plans do not.</p>
+        </details>
+        <details>
+          <summary>Is this the amount I will actually be charged?</summary>
+          <p>It is a planning estimate, not a quote. Prices are the makers' published US list prices read in December 2026, before tax; annual prices are divided by 12 and rounded. First-month offers such as Kling's $6.99 Standard or ElevenLabs' discounted first month are not included. If you already pay for a plan, that subscription is a sunk cost and only the next tier up is a real increase. Nothing you type is sent anywhere — all arithmetic runs in this browser tab.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">From the credit bill to the rate card and the revenue</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>Voiceover &amp; Podcast Recording Time, Cost &amp; File Size Estimator</h3>
+            <p>What a human voice costs at GVAA rates, how many booth and editing hours sit behind it, and how big the delivery file is.</p>
+            <a class="card-link" href="voiceover-cost-calculator.html">Price a voiceover <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>YouTube / TikTok / Reels RPM &amp; Revenue Estimator</h3>
+            <p>Now that you know what a video costs to make, see what its views have to earn to cover the stack.</p>
+            <a class="card-link" href="rpm-calculator.html">Estimate revenue <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Creator Rate Card &amp; Brand Deal Fee Estimator</h3>
+            <p>Price a sponsored post from 2026 benchmarks and add-ons — then check it clears the monthly AI bill.</p>
+            <a class="card-link" href="rate-card-calculator.html">Price a deal <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Video File Size &amp; Bitrate Estimator</h3>
+            <p>Size the exports you upload and see how long each one takes to transfer on your connection.</p>
+            <a class="card-link" href="video-bitrate-calculator.html">Size a video <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-captioning-tools-2026.html" target="_blank" rel="noopener">AI captioning tools in 2026: Submagic vs Captions, Descript and CapCut (real cost per video) ↗</a> — the full price read behind the caption rows.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-voiceover-pricing-2026.html" target="_blank" rel="noopener">AI voiceover pricing in 2026: ElevenLabs vs OpenAI TTS, Cartesia and Murf (real cost per minute) ↗</a> — credits, overage and the OpenAI TTS shutdown.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-video-generator-pricing-2026.html" target="_blank" rel="noopener">AI video generator pricing in 2026: cost per second for Flow, Kling and Runway ↗</a> — how each generator counts a clip.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-ai-disclosure-rules-2026.html" target="_blank" rel="noopener">YouTube AI disclosure in 2026: Shorts labels, auto-detection and what gets demonetized ↗</a> — label the AI clips you pay for.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="video-bitrate-calculator.html">Video File Size &amp; Bitrate Estimator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+          <li><a href="engagement-rate-calculator.html">Engagement Rate Calculator</a></li>
+          <li><a href="caption-length-checker.html">Caption Length Checker</a></li>
+          <li><a href="rate-card-calculator.html">Rate Card &amp; Brand Deal Estimator</a></li>
+          <li><a href="thumbnail-ab-calculator.html">Thumbnail CTR &amp; A/B Test Calculator</a></li>
+          <li><a href="voiceover-cost-calculator.html">Voiceover &amp; Podcast Estimator</a></li>
+          <li><a href="bio-length-checker.html">Bio &amp; Profile Field Checker</a></li>
+          <li><a href="affiliate-roas-calculator.html">Affiliate Commission &amp; ROAS Calculator</a></li>
+          <li><a href="email-subject-line-checker.html">Email Subject Line Checker</a></li>
+          <li><a href="chapter-timestamp-formatter.html">Chapter Timestamp Formatter</a></li>
+          <li><a href="subtitle-reading-speed-checker.html">Subtitle Reading Speed Checker</a></li>
+          <li><a href="newsletter-revenue-calculator.html">Newsletter Growth &amp; Revenue Calculator</a></li>
+          <li><a href="ai-credits-cost-calculator.html">AI Credits &amp; Per-Video Cost Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by Google, Kling, Runway, ElevenLabs, Cartesia, Murf, Submagic, Captions, Descript, CapCut or any other service named. Prices and credit rules are quoted from published pages and can change without notice.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/ai-credits-cost-calculator.js?v=1"></script>
+</body>
+</html>
