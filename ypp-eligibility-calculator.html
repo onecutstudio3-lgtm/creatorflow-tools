@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Partner Program Eligibility &amp; Watch Hours Calculator — CreatorFlow Tools</title>
+<meta name="description" content="YouTube Partner Program eligibility calculator: check your subscribers, watch hours and Shorts views against today's rules and the February 1, 2027 increase.">
+<link rel="canonical" href="https://onecutstudio3-lgtm.github.io/creatorflow-tools/ypp-eligibility-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CreatorFlow Tools">
+<meta property="og:title" content="YouTube Partner Program Eligibility &amp; Watch Hours Calculator — CreatorFlow Tools">
+<meta property="og:description" content="How far is your channel from the YouTube Partner Program thresholds — today and from February 1, 2027 — and what pace gets you there?">
+<meta property="og:url" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/ypp-eligibility-calculator.html">
+<meta property="og:image" content="https://onecutstudio3-lgtm.github.io/creatorflow-tools/assets/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css?v=14">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "YouTube Partner Program Eligibility & Watch Hours Calculator",
+  "url": "https://onecutstudio3-lgtm.github.io/creatorflow-tools/ypp-eligibility-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Check how far a YouTube channel is from the YouTube Partner Program thresholds — 1,000 subscribers with 4,000 qualified watch hours or 10 million Shorts views until January 31, 2027, and 8,000 qualified watch hours or 20 million Shorts views from February 1, 2027 — project the soonest eligibility date from a weekly upload plan, reverse the arithmetic for a target date, and check the 500-subscriber fan funding tier and the 10 million monthly Shorts bar for existing partners."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the YouTube Partner Program requirements right now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Until January 31, 2027, a channel needs 1,000 subscribers and either 4,000 qualified watch hours from public long-form videos in the last 12 months or 10 million qualified Shorts views in the last 90 days. From February 1, 2027, new applicants need 1,000 subscribers and either 8,000 qualified watch hours in the last 365 days or 20 million qualified Shorts views in the last 90 days. Channels already in YPP keep their status."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What changes on February 1, 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three things matter most. New applicants face doubled thresholds: 8,000 qualified watch hours in 365 days or 20 million qualified Shorts views in 90 days, still with 1,000 subscribers. Every partner who earns from Shorts must keep at least 10 million qualified Shorts views in the last 90 days to be paid from the Shorts Creator Pool and Premium each month. And partners need to accept the updated terms in YouTube Studio by January 31, 2027 to keep earning. The 500-subscriber tier for fan funding and Shopping does not change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Shorts views count toward the 4,000 or 8,000 watch hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Watch hours from Shorts in the Shorts Feed do not count toward the long-form watch-hour threshold. Only qualified watch hours from public long-form videos count, and private, unlisted or deleted videos, ad campaigns and livestreams that were unlisted, deleted or not converted to VOD are excluded. Shorts count only through the separate qualified Shorts views route."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as a qualified Shorts view?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "YouTube counts qualified views from Shorts you set to public that appear in the Shorts Feed. Views from private, unlisted or deleted Shorts, ad campaigns and Image Posts in the Shorts Feed do not count. YouTube also says views bought through paid ad campaigns do not count toward eligibility — only organic follow-on views after someone sees promoted content do."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the monthly 10 million Shorts bar measured?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "YouTube measures the 90-day period ending on the 15th day of the calendar month before the month being paid. For February 2027 earnings, for example, it counts qualified Shorts views from October 18, 2026 through January 15, 2027. If a channel misses the bar, it stays in YPP and keeps long-form earnings; Shorts revenue resumes once the channel is back above 10 million."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 500-subscriber tier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The expanded YouTube Partner Program lets channels with 500 subscribers, 3 valid public uploads in the last 90 days and either 3,000 qualified watch hours in the last 365 days or 3 million qualified Shorts views in the last 90 days unlock channel memberships, Super Chat, Super Stickers, Super Thanks and Shopping. Watch-page ads, Shorts Feed ads and Premium revenue still need 1,000 subscribers plus the full threshold. The 2027 changes leave this tier's eligibility unchanged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the calculator project my eligibility date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It turns your plan into a monthly pace: long-form uploads a week × average views a video × average view duration in minutes gives watch hours a month; Shorts a week × average views a Short gives Shorts views a month. It adds that pace to your current 365-day watch hours or 90-day Shorts views, divides the remaining gap, and takes whichever route — long-form or Shorts — finishes later for subscribers and sooner for the view metric. It is simple arithmetic, not a forecast: old videos losing views, one viral Short or a topic change can move the real date a long way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I apply, and how long does review take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Apply from YouTube Studio → Earn once your channel meets the threshold for the route you are using. YouTube says review typically takes about a month and that meeting the threshold does not guarantee acceptance — the channel is checked against the monetization policies. If you are rejected, you can appeal within 21 days or re-apply after 30 days; a second rejection means a 90-day wait. Channels that have not uploaded or posted for 6 months may lose monetization."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  /* Page-local styles for the YouTube Partner Program eligibility calculator */
+  .ypp-shell { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); }
+  @media (max-width: 900px) { .ypp-shell { grid-template-columns: minmax(0, 1fr); } }
+  .ypp-shell > * { min-width: 0; }
+  [hidden] { display: none !important; }
+
+  .ypp-hint { font-size: .78rem; color: var(--ink-faint); margin: 5px 0 0; line-height: 1.5; }
+  .ypp-sec { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); margin: 18px 0 10px; padding-top: 14px; border-top: 1px dashed var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ypp-sec:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+  .ypp-opt { font-size: .64rem; font-weight: 700; letter-spacing: .04em; color: var(--ink-faint); background: #f1f5f9; border-radius: 999px; padding: 2px 7px; }
+  .ypp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .ypp-grid > * { min-width: 0; }
+  .ypp-grid .field { margin-bottom: 0; }
+  .ypp-grid:last-child { margin-bottom: 0; }
+  .ypp-grid label { font-size: .8rem; }
+  .ypp-gap { margin-bottom: 14px; }
+  .ypp-toggle { display: flex; align-items: flex-start; gap: 8px; font-size: .82rem; font-weight: 650; color: var(--ink-soft); margin: 0 0 4px; cursor: pointer; line-height: 1.45; }
+  .ypp-toggle input[type="checkbox"] { margin: 3px 0 0; flex: none; width: 16px; height: 16px; accent-color: var(--brand); }
+  .ypp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .ypp-chip { font: inherit; font-size: .76rem; font-weight: 600; color: var(--ink-soft); background: #f1f5f9; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; cursor: pointer; line-height: 1.4; }
+  .ypp-chip:hover { background: var(--brand-soft); color: var(--brand-dark); border-color: #ddd6fe; }
+  .ypp-chip[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand-dark); border-color: #c7d2fe; }
+  .ypp-pace { font-size: .8rem; color: var(--ink-soft); background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; margin: 0 0 2px; line-height: 1.5; }
+
+  .ypp-hero { background: linear-gradient(135deg, #eef2ff, #ecfeff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 18px; }
+  .ypp-hero .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .ypp-hero .v { font-size: 2.2rem; font-weight: 750; letter-spacing: -.03em; color: var(--brand-dark); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .ypp-hero .s { font-size: .84rem; color: var(--ink-soft); line-height: 1.55; }
+
+  .ypp-plan { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fff; }
+  .ypp-plan-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .ypp-plan-head .k { font-size: .76rem; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-faint); line-height: 1.45; }
+  .ypp-plan-head .k strong { color: var(--ink); font-weight: 700; }
+  .ypp-plan-list { list-style: none; margin: 10px 0 0; padding: 0; }
+  .ypp-plan-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: .82rem; line-height: 1.45; }
+  .ypp-plan-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .ypp-plan-list li > div:first-child { min-width: 0; }
+  .ypp-plan-list .lab { font-weight: 650; color: var(--ink); }
+  .ypp-plan-list .sub { font-size: .74rem; color: var(--ink-faint); line-height: 1.45; margin-top: 2px; }
+  .ypp-plan-list .val { font-weight: 700; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+  .ypp-plan-list li.ypp-empty, .ypp-empty { display: block; font-size: .8rem; color: var(--ink-faint); margin: 0; border: 0; padding: 0; line-height: 1.5; }
+  .ypp-plan-note { font-size: .76rem; color: #92400e; background: var(--amber-soft); border: 1px solid #fde68a; border-radius: 8px; padding: 8px 10px; margin: 10px 0 0; line-height: 1.5; }
+
+  .ypp-routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 860px) { .ypp-routes { grid-template-columns: minmax(0, 1fr); } }
+  .ypp-routes > .ypp-empty { grid-column: 1 / -1; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .ypp-route { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+  .ypp-route.is-best { border-color: #a5b4fc; box-shadow: 0 0 0 2px #e0e7ff, var(--shadow); }
+  .ypp-route-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+  .ypp-route h3 { font-size: 1rem; margin: 0; }
+  .ypp-route-req { font-size: .78rem; color: var(--ink-faint); line-height: 1.5; margin: 4px 0 2px; }
+  .ypp-req { margin-top: 10px; }
+  .ypp-req .bar-row { display: flex; justify-content: space-between; gap: 8px; font-size: .78rem; color: var(--ink-soft); }
+  .ypp-req .bar-row span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ypp-bar { height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 4px; }
+  .ypp-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), var(--cyan)); }
+  .ypp-bar.is-met span { background: var(--green); }
+  .ypp-route-foot { margin: 12px 0 0; font-size: .78rem; color: var(--ink-faint); line-height: 1.5; }
+
+  table.ypp-ref, table.ypp-horizon { min-width: 640px; }
+  table.ypp-ref th, table.ypp-ref td, table.ypp-horizon th, table.ypp-horizon td { white-space: normal; text-align: left; vertical-align: top; }
+  table.ypp-ref td:first-child { font-weight: 650; }
+  .ypp-sub { display: block; font-size: .72rem; color: var(--ink-faint); margin-top: 2px; font-weight: 400; line-height: 1.45; }
+  .ypp-src { font-size: .78rem; color: var(--ink-faint); line-height: 1.6; margin: 10px 0 0; }
+
+  @media (max-width: 620px) {
+    .ypp-hero .v { font-size: 1.9rem; }
+    .ypp-grid { gap: 10px; }
+    table.ypp-ref th, table.ypp-ref td, table.ypp-horizon th, table.ypp-horizon td { padding: 8px 8px; font-size: .78rem; }
+    table.ypp-horizon { min-width: 0; }
+    table.ypp-horizon th, table.ypp-horizon td { padding: 8px 6px; }
+    table.ypp-horizon .ypp-sub { font-size: .68rem; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="script-timer.html">Scripts</a>
+      <a href="rpm-calculator.html">RPM</a>
+      <a href="utm-builder.html">UTM</a>
+      <a href="aspect-ratio.html">Aspect</a>
+      <a href="video-bitrate-calculator.html">Bitrate</a>
+      <a href="youtube-title-checker.html">Titles</a>
+      <a href="engagement-rate-calculator.html">Engage</a>
+      <a href="caption-length-checker.html">Captions</a>
+      <a href="rate-card-calculator.html">Rate Card</a>
+      <a href="thumbnail-ab-calculator.html">CTR Test</a>
+      <a href="voiceover-cost-calculator.html">Voiceover</a>
+      <a href="bio-length-checker.html">Profile</a>
+      <a href="affiliate-roas-calculator.html">ROAS</a>
+      <a href="email-subject-line-checker.html">Subject</a>
+      <a href="chapter-timestamp-formatter.html">Chapters</a>
+      <a href="subtitle-reading-speed-checker.html">Subtitles</a>
+      <a href="newsletter-revenue-calculator.html">Newsletter</a>
+      <a href="ai-credits-cost-calculator.html">AI Cost</a>
+      <a href="ypp-eligibility-calculator.html">YPP</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap tool-head">
+    <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>YPP</p>
+    <h1>YouTube Partner Program Eligibility &amp; Watch Hours Calculator</h1>
+    <p>From February 1, 2027, new applicants need 8,000 qualified watch hours in 365 days or 20 million qualified Shorts views in 90 days — double today's bar — and every partner earning from Shorts needs 10 million qualified Shorts views a month. Enter your channel's numbers and your upload plan to see how far you are, the soonest date you qualify, and what pace a deadline would take. Rules are quoted from YouTube Help in December 2026, and nothing leaves your browser.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell ypp-shell">
+      <section class="panel" aria-labelledby="ypp-inputs-h">
+        <div class="panel-title">
+          <h2 id="ypp-inputs-h">Your channel and your plan</h2>
+          <span class="badge gray">Live</span>
+        </div>
+
+        <label class="ypp-toggle" for="ypp-partner"><input type="checkbox" id="ypp-partner"> I'm already in the YouTube Partner Program</label>
+        <p class="ypp-hint" style="margin:0 0 12px;">Tick this to skip the entry thresholds and check the 2027 Shorts monthly bar and the activity rule instead.</p>
+
+        <div class="ypp-sec">Your channel today</div>
+        <div class="ypp-grid">
+          <div class="field">
+            <label for="ypp-subs">Subscribers</label>
+            <input id="ypp-subs" type="number" min="0" step="1" inputmode="numeric" placeholder="640" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="ypp-uploads">Public uploads, last 90 days</label>
+            <input id="ypp-uploads" type="number" min="0" step="1" inputmode="numeric" placeholder="18" autocomplete="off">
+            <p class="ypp-hint">Long-form or Shorts. Used for the 500-subscriber tier.</p>
+          </div>
+        </div>
+        <div class="ypp-gap">
+          <div class="field">
+            <label for="ypp-hours">Qualified watch hours, last 365 days</label>
+            <input id="ypp-hours" type="number" min="0" step="1" inputmode="numeric" placeholder="1850" autocomplete="off">
+            <p class="ypp-hint">Public long-form only — Shorts Feed watch time does not count.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ypp-shorts">Qualified Shorts views, last 90 days</label>
+          <input id="ypp-shorts" type="number" min="0" step="1" inputmode="numeric" placeholder="1200000" autocomplete="off">
+          <p class="ypp-hint">Shorts set to public that appear in the Shorts Feed. Room for 1,200,000 or 1.2M.</p>
+        </div>
+
+        <div class="ypp-sec">Your pace <span class="ypp-opt">To project a date</span></div>
+        <div class="ypp-grid">
+          <div class="field">
+            <label for="ypp-subs-mo">Subscribers gained a month</label>
+            <input id="ypp-subs-mo" type="number" min="0" step="1" inputmode="numeric" placeholder="45" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="ypp-lf-week">Long-form videos a week</label>
+            <input id="ypp-lf-week" type="number" min="0" step="0.5" inputmode="decimal" placeholder="1" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="ypp-lf-views">Avg. views per long-form video</label>
+            <input id="ypp-lf-views" type="number" min="0" step="1" inputmode="numeric" placeholder="1500" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="ypp-lf-avd">Avg. view duration (minutes)</label>
+            <input id="ypp-lf-avd" type="number" min="0" step="0.1" inputmode="decimal" placeholder="3" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="ypp-sh-week">Shorts a week</label>
+            <input id="ypp-sh-week" type="number" min="0" step="0.5" inputmode="decimal" placeholder="3" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="ypp-sh-views">Avg. views per Short</label>
+            <input id="ypp-sh-views" type="number" min="0" step="1" inputmode="numeric" placeholder="5000" autocomplete="off">
+          </div>
+        </div>
+        <p class="ypp-pace" id="ypp-pace-line">Fill in uploads a week and average views to turn your plan into a monthly pace.</p>
+
+        <div class="ypp-sec">Rules and target date</div>
+        <div class="field ypp-gap">
+          <label for="ypp-rules">Threshold rules</label>
+          <select id="ypp-rules">
+            <option value="next" selected>From Feb 1, 2027 — 8,000 h / 20M views</option>
+            <option value="current">Until Jan 31, 2027 — 4,000 h / 10M views</option>
+          </select>
+          <p class="ypp-hint" id="ypp-rules-hint">February 1, 2027 is 41 days away.</p>
+        </div>
+        <div class="field">
+          <label for="ypp-target">Target date</label>
+          <input id="ypp-target" type="date">
+          <div class="ypp-chips" role="group" aria-label="Quick target dates">
+            <button type="button" class="ypp-chip" data-target="change">Feb 1, 2027</button>
+            <button type="button" class="ypp-chip" data-months="3">+3 months</button>
+            <button type="button" class="ypp-chip" data-months="6">+6 months</button>
+            <button type="button" class="ypp-chip" data-months="12">+12 months</button>
+            <button type="button" class="ypp-chip" data-months="24">+24 months</button>
+          </div>
+          <p class="ypp-hint">The planner on the right shows the monthly watch hours, views per video, Shorts views a day and subscribers it would take to qualify by this date.</p>
+        </div>
+
+        <div class="notice error" id="ypp-invalid" hidden role="alert"></div>
+
+        <div class="output-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="ypp-sample">Load the sample</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="ypp-clear">Clear</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="ypp-results-h">
+        <div class="panel-title">
+          <h2 id="ypp-results-h">Where your channel stands</h2>
+          <span class="badge gray">Live</span>
+        </div>
+
+        <div class="ypp-hero" aria-live="polite">
+          <div class="k"><span id="ypp-hero-k">Soonest eligibility date</span><span class="badge gray" id="ypp-hero-badge">Waiting</span></div>
+          <div class="v" id="ypp-hero-v">—</div>
+          <div class="s" id="ypp-hero-sub">Enter your subscribers, qualified watch hours and Shorts views on the left — or load the sample — to see where your channel stands.</div>
+        </div>
+
+        <div class="stat-grid" style="margin-top:14px;">
+          <div class="stat">
+            <div class="k">Subscribers</div>
+            <div class="v" id="ypp-st1-v">—</div>
+            <div class="s" id="ypp-st1-s">enter your subscribers</div>
+          </div>
+          <div class="stat">
+            <div class="k">Watch hours</div>
+            <div class="v" id="ypp-st2-v">—</div>
+            <div class="s" id="ypp-st2-s">last 365 days</div>
+          </div>
+          <div class="stat">
+            <div class="k">Shorts views</div>
+            <div class="v" id="ypp-st3-v">—</div>
+            <div class="s" id="ypp-st3-s">last 90 days</div>
+          </div>
+          <div class="stat accent">
+            <div class="k">Time to qualify</div>
+            <div class="v" id="ypp-st4-v">—</div>
+            <div class="s" id="ypp-st4-s">add your upload pace</div>
+          </div>
+        </div>
+
+        <div class="ypp-plan" id="ypp-plan">
+          <div class="ypp-plan-head">
+            <span class="k">To qualify by <strong id="ypp-plan-date">—</strong> <span id="ypp-plan-months"></span></span>
+            <span class="badge gray" id="ypp-plan-badge">Target</span>
+          </div>
+          <ul class="ypp-plan-list" id="ypp-plan-list">
+            <li class="ypp-empty">Set a target date on the left to see the pace it needs.</li>
+          </ul>
+          <p class="ypp-plan-note" id="ypp-plan-note" hidden></p>
+        </div>
+
+        <div class="ypp-plan" id="ypp-partner-box" hidden>
+          <div class="ypp-plan-head">
+            <span class="k">Partner checks from February 1, 2027</span>
+            <span class="badge green">In YPP</span>
+          </div>
+          <ul class="ypp-plan-list" id="ypp-partner-list"></ul>
+        </div>
+
+        <div class="output-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="ypp-copy" data-label="Copy summary" disabled>Copy summary</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:26px;padding-bottom:0;" id="ypp-routes-sec">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="mt-0">Your three routes</h2>
+        <p>Both full-program routes need 1,000 subscribers, so the slower of the two requirements sets each date. The 500-subscriber tier unlocks fan funding and Shopping only — not ad revenue. Bars are a share of the threshold, not a forecast.</p>
+      </div>
+      <div class="ypp-routes" id="ypp-routes">
+        <p class="ypp-empty">Fill in your channel numbers on the left — or load the sample — to see all three routes side by side.</p>
+      </div>
+      <p class="ypp-src">A channel that meets either full threshold still goes through YouTube's review (typically about a month) and must follow the channel monetization policies. Percentages are rounded; the dates assume the upload pace you entered continues and are not a forecast.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:26px;padding-bottom:0;" id="ypp-horizon-sec">
+    <div class="wrap">
+      <h2 class="mt-0">What each deadline would take</h2>
+      <p class="muted small" style="max-width:78ch;">The February 1, 2027 row checks today's entry thresholds (4,000 watch hours or 10M Shorts views); later rows use the doubled thresholds from February 1, 2027 (8,000 watch hours or 20M Shorts views). Views per video and per Short are what it would take at the upload cadence you entered above.</p>
+      <div class="table-wrap">
+        <table class="data ypp-horizon">
+          <caption>Pace needed to qualify by each deadline, from the numbers entered above.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Deadline</th>
+              <th scope="col">Long-form path — watch hours / month</th>
+              <th scope="col">Shorts path — views / day</th>
+            </tr>
+          </thead>
+          <tbody id="ypp-horizon-rows">
+            <tr><td colspan="3" class="ypp-empty">Enter your channel numbers to see what each deadline would take.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ypp-src">"Subscribers / mo" in the first column is the monthly subscriber gain the deadline needs on top of your view metric. Per-video and per-Short figures use the cadence and average view duration you entered on the left; a gap you have already closed shows as Met.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:26px;padding-bottom:0;">
+    <div class="wrap">
+      <h2 class="mt-0">The thresholds before and after February 1, 2027</h2>
+      <p class="muted small" style="max-width:78ch;">Every figure below was read from YouTube's own Help pages and blog on December 22, 2026. YouTube can change program terms; confirm the current numbers in YouTube Studio before you apply.</p>
+
+      <h3 style="font-size:1.1rem;">Eligibility and earning thresholds</h3>
+      <div class="table-wrap">
+        <table class="data ypp-ref">
+          <caption>YouTube Partner Program requirements, today and from February 1, 2027.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Requirement</th>
+              <th scope="col">Until Jan 31, 2027</th>
+              <th scope="col">From Feb 1, 2027</th>
+              <th scope="col">Already in YPP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Subscribers</td><td>1,000</td><td>1,000</td><td>Status not affected</td></tr>
+            <tr><td>Long-form route</td><td>4,000 qualified watch hours in the last 12 months</td><td>8,000 qualified watch hours in the last 365 days</td><td>Status not affected</td></tr>
+            <tr><td>Shorts route</td><td>10 million qualified Shorts views in the last 90 days</td><td>20 million qualified Shorts views in the last 90 days</td><td>Status not affected</td></tr>
+            <tr><td>Fan funding &amp; Shopping tier</td><td>500 subscribers + 3 valid public uploads in the last 90 days + either 3,000 watch hours or 3M Shorts views</td><td>Unchanged</td><td>Unchanged</td></tr>
+            <tr><td>Shorts ad &amp; Premium revenue, each month</td><td>No Shorts view minimum</td><td>10 million qualified Shorts views in the last 90 days</td><td>Applies to every partner earning from Shorts</td></tr>
+            <tr><td>Channel activity</td><td>Six months without an upload or post and YouTube reserves the right to remove monetization</td><td>Active if 1,000 watch hours in 365 days, 1M Shorts views in 90 days, or 2 long-form / 5 Shorts every 90 days</td><td>90-day window to restore if it drops below 1,000 hours or 1M Shorts views</td></tr>
+            <tr><td>Updated terms</td><td>—</td><td>Accept in YouTube Studio by Jan 31, 2027</td><td>All partners</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="mt-6" style="font-size:1.1rem;">What counts toward the thresholds</h3>
+      <div class="table-wrap">
+        <table class="data ypp-ref">
+          <caption>YouTube's definitions of qualified watch hours and qualified Shorts views.</caption>
+          <thead>
+            <tr><th scope="col">Metric</th><th scope="col">Counts</th><th scope="col">Does not count</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Qualified watch hours</td><td>Watch hours from long-form videos set to public</td><td>Private, unlisted or deleted videos; ad campaigns; Shorts; livestreams that were unlisted, deleted or not converted to VOD</td></tr>
+            <tr><td>Qualified Shorts views</td><td>Qualified views from public Shorts that appear in the Shorts Feed</td><td>Private, unlisted or deleted Shorts; ad campaigns; Image Posts in the Shorts Feed</td></tr>
+            <tr><td>Paid promotion</td><td>Organic follow-on views after someone sees promoted content</td><td>Views and watch time generated by paid ad campaigns</td></tr>
+            <tr><td>Shorts monthly bar</td><td>Eligible engaged views of public Shorts; YouTube measures the 90 days ending on the 15th of the month before the earnings month</td><td>Non-original Shorts, artificial or bot views, views of Shorts that break advertiser-friendly guidelines</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="ypp-src">Sources, read December 22, 2026: YouTube Help — <a href="https://support.google.com/youtube/answer/72851" target="_blank" rel="noopener">YouTube Partner Program overview &amp; eligibility</a> · <a href="https://support.google.com/youtube/answer/12843009" target="_blank" rel="noopener">Changes to the YouTube Partner Program</a> · <a href="https://support.google.com/youtube/answer/94522" target="_blank" rel="noopener">Choose how you want to monetize</a> · <a href="https://support.google.com/youtube/answer/12504220" target="_blank" rel="noopener">YouTube Shorts monetization policies</a> · <a href="https://support.google.com/youtube/answer/13429240" target="_blank" rel="noopener">Overview of the expanded YouTube Partner Program</a>; <a href="https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/" target="_blank" rel="noopener">YouTube Blog, August 10, 2026 — New opportunities to earn and changes to the YouTube Partner Program</a>. This is an independent tool and is not affiliated with YouTube or Google.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap prose">
+      <span class="kicker">Guide</span>
+      <h2>What changes for the YouTube Partner Program on February 1, 2027</h2>
+
+      <p>From February 1, 2027, the entry bar for new YouTube Partner Program applicants doubles: 1,000 subscribers plus either 8,000 qualified watch hours in the last 365 days or 20 million qualified Shorts views in the last 90 days. The same date adds a monthly condition for every partner who earns from Shorts: at least 10 million qualified Shorts views in the last 90 days to be paid from the Shorts Creator Pool and YouTube Premium that month. This calculator shows where a channel stands under today's rules and the 2027 rules, and what pace closes the gap.</p>
+
+      <p>Start with the four numbers from YouTube Studio: subscribers, qualified watch hours for the last 365 days, qualified Shorts views for the last 90 days, and public uploads in the last 90 days. Then describe your plan — long-form videos a week with average views and average view duration, and Shorts a week with average views. The calculator turns that into a monthly pace: one long-form video a week with 1,500 views and a 3-minute average view duration adds about 326 watch hours a month.</p>
+
+      <p>The right panel names the soonest route and an estimated month. Both full-program routes need 1,000 subscribers, so whichever requirement is slower — subscriber growth or the view metric — sets the date. Below the panel, the target-date planner reverses the arithmetic: pick a deadline and it shows the watch hours, views per video, Shorts views a day or subscribers a month it would take, and how that compares with your current pace. The deadline table does the same for February 1, 2027, six months, a year and two years. If you are already in the program, tick the partner box: entry thresholds no longer apply, and the panel checks the 10 million monthly Shorts bar and the activity rule instead.</p>
+
+      <p>Only qualified counts move the numbers. Watch time from Shorts in the Shorts Feed never counts toward the watch-hour threshold, and watch hours from private, unlisted or deleted videos, ad campaigns or livestreams that were not kept as VOD are excluded. Qualified Shorts views must come from public Shorts that appear in the Shorts Feed. Projections add your stated upload pace to today's totals; they do not model old videos fading or one video breaking out. Treat the date as a target, not a promise. Every threshold and rule on this page is linked to the YouTube Help page it came from, read in December 2026.</p>
+
+      <div class="callout">
+        <p><strong>Rule of thumb:</strong> 8,000 hours ÷ 12 = 667 new watch hours a month simply to hold the 2027 bar; 20 million Shorts views ÷ 90 = 222,222 a day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <h2 class="mt-0">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What are the YouTube Partner Program requirements right now?</summary>
+          <p>Until January 31, 2027, a channel needs 1,000 subscribers and either 4,000 qualified watch hours from public long-form videos in the last 12 months or 10 million qualified Shorts views in the last 90 days. From February 1, 2027, new applicants need 1,000 subscribers and either 8,000 qualified watch hours in the last 365 days or 20 million qualified Shorts views in the last 90 days. Channels already in YPP keep their status.</p>
+        </details>
+        <details>
+          <summary>What changes on February 1, 2027?</summary>
+          <p>Three things matter most. New applicants face doubled thresholds: 8,000 qualified watch hours in 365 days or 20 million qualified Shorts views in 90 days, still with 1,000 subscribers. Every partner who earns from Shorts must keep at least 10 million qualified Shorts views in the last 90 days to be paid from the Shorts Creator Pool and Premium each month. And partners need to accept the updated terms in YouTube Studio by January 31, 2027 to keep earning. The 500-subscriber tier for fan funding and Shopping does not change.</p>
+        </details>
+        <details>
+          <summary>Do Shorts views count toward the 4,000 or 8,000 watch hours?</summary>
+          <p>No. Watch hours from Shorts in the Shorts Feed do not count toward the long-form watch-hour threshold. Only qualified watch hours from public long-form videos count, and private, unlisted or deleted videos, ad campaigns and livestreams that were unlisted, deleted or not converted to VOD are excluded. Shorts count only through the separate qualified Shorts views route.</p>
+        </details>
+        <details>
+          <summary>What counts as a qualified Shorts view?</summary>
+          <p>YouTube counts qualified views from Shorts you set to public that appear in the Shorts Feed. Views from private, unlisted or deleted Shorts, ad campaigns and Image Posts in the Shorts Feed do not count. YouTube also says views bought through paid ad campaigns do not count toward eligibility — only organic follow-on views after someone sees promoted content do.</p>
+        </details>
+        <details>
+          <summary>How is the monthly 10 million Shorts bar measured?</summary>
+          <p>YouTube measures the 90-day period ending on the 15th day of the calendar month before the month being paid. For February 2027 earnings, for example, it counts qualified Shorts views from October 18, 2026 through January 15, 2027. If a channel misses the bar, it stays in YPP and keeps long-form earnings; Shorts revenue resumes once the channel is back above 10 million.</p>
+        </details>
+        <details>
+          <summary>What is the 500-subscriber tier?</summary>
+          <p>The expanded YouTube Partner Program lets channels with 500 subscribers, 3 valid public uploads in the last 90 days and either 3,000 qualified watch hours in the last 365 days or 3 million qualified Shorts views in the last 90 days unlock channel memberships, Super Chat, Super Stickers, Super Thanks and Shopping. Watch-page ads, Shorts Feed ads and Premium revenue still need 1,000 subscribers plus the full threshold. The 2027 changes leave this tier's eligibility unchanged.</p>
+        </details>
+        <details>
+          <summary>How does the calculator project my eligibility date?</summary>
+          <p>It turns your plan into a monthly pace: long-form uploads a week × average views a video × average view duration in minutes gives watch hours a month; Shorts a week × average views a Short gives Shorts views a month. It adds that pace to your current 365-day watch hours or 90-day Shorts views, divides the remaining gap, and takes whichever route — long-form or Shorts — finishes later for subscribers and sooner for the view metric. It is simple arithmetic, not a forecast: old videos losing views, one viral Short or a topic change can move the real date a long way.</p>
+        </details>
+        <details>
+          <summary>When should I apply, and how long does review take?</summary>
+          <p>Apply from YouTube Studio → Earn once your channel meets the threshold for the route you are using. YouTube says review typically takes about a month and that meeting the threshold does not guarantee acceptance — the channel is checked against the monetization policies. If you are rejected, you can appeal within 21 days or re-apply after 30 days; a second rejection means a 90-day wait. Channels that have not uploaded or posted for 6 months may lose monetization.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0;">
+    <div class="wrap">
+      <div class="panel">
+        <span class="badge green">Pairs with</span>
+        <h2 class="mt-2" style="font-size:1.35rem;">From the eligibility bar to the views that cross it</h2>
+        <div class="card-grid mt-4">
+          <article class="tool-card">
+            <h3>YouTube / TikTok / Reels RPM &amp; Revenue Estimator</h3>
+            <p>Once you qualify, see what a thousand views actually pay on each platform.</p>
+            <a class="card-link" href="rpm-calculator.html">Estimate revenue <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Thumbnail CTR &amp; A/B Test Significance Calculator</h3>
+            <p>More clicks per impression means more watch hours from the same uploads — and a real test to prove it.</p>
+            <a class="card-link" href="thumbnail-ab-calculator.html">Test a thumbnail <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>YouTube Title &amp; Description Length Checker</h3>
+            <p>Check that a title survives search and the home feed before a video starts collecting watch hours.</p>
+            <a class="card-link" href="youtube-title-checker.html">Check a title <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="tool-card">
+            <h3>Engagement Rate Calculator</h3>
+            <p>Watch hours get you in; see whether the audience those views bring actually engages.</p>
+            <a class="card-link" href="engagement-rate-calculator.html">Check engagement <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <h3 class="mt-6" style="font-size:1rem;">Further reading at ToolFlow Lab</h3>
+        <ul>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-video-repurposing-tools-2026.html" target="_blank" rel="noopener">AI video repurposing tools in 2026: Opus Clip vs Vizard, Klap and Submagic (real cost per hour) ↗</a> — turning one long video into Shorts that feed the 90-day views window.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-captioning-tools-2026.html" target="_blank" rel="noopener">AI captioning tools in 2026: Submagic vs Captions, Descript and CapCut (real cost per video) ↗</a> — captions keep viewers watching to the end.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/ai-voiceover-pricing-2026.html" target="_blank" rel="noopener">AI voiceover pricing in 2026: ElevenLabs vs OpenAI TTS, Cartesia and Murf (real cost per minute) ↗</a> — what a narrated long-form video costs to voice.</li>
+          <li><a href="https://toolflowlab.blogspot.com/2026/12/youtube-ai-disclosure-rules-2026.html" target="_blank" rel="noopener">YouTube AI disclosure in 2026: Shorts labels, auto-detection and what gets demonetized ↗</a> — disclosure does not hurt reach or ad eligibility; the inauthentic content policy does.</li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">All ToolFlow Lab posts ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span>CreatorFlow<small>Tools</small></span></a>
+        <p class="footer-about">Free, client-side calculators for people who make short-form video. No sign-up, no upload, no cost.</p>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="script-timer.html">Script Timer &amp; Word Counter</a></li>
+          <li><a href="rpm-calculator.html">RPM &amp; Revenue Estimator</a></li>
+          <li><a href="utm-builder.html">UTM Link Builder</a></li>
+          <li><a href="aspect-ratio.html">Aspect Ratio Calculator</a></li>
+          <li><a href="video-bitrate-calculator.html">Video File Size &amp; Bitrate Estimator</a></li>
+          <li><a href="youtube-title-checker.html">Title &amp; Description Checker</a></li>
+          <li><a href="engagement-rate-calculator.html">Engagement Rate Calculator</a></li>
+          <li><a href="caption-length-checker.html">Caption Length Checker</a></li>
+          <li><a href="rate-card-calculator.html">Rate Card &amp; Brand Deal Estimator</a></li>
+          <li><a href="thumbnail-ab-calculator.html">Thumbnail CTR &amp; A/B Test Calculator</a></li>
+          <li><a href="voiceover-cost-calculator.html">Voiceover &amp; Podcast Estimator</a></li>
+          <li><a href="bio-length-checker.html">Bio &amp; Profile Field Checker</a></li>
+          <li><a href="affiliate-roas-calculator.html">Affiliate Commission &amp; ROAS Calculator</a></li>
+          <li><a href="email-subject-line-checker.html">Email Subject Line Checker</a></li>
+          <li><a href="chapter-timestamp-formatter.html">Chapter Timestamp Formatter</a></li>
+          <li><a href="subtitle-reading-speed-checker.html">Subtitle Reading Speed Checker</a></li>
+          <li><a href="newsletter-revenue-calculator.html">Newsletter Growth &amp; Revenue Calculator</a></li>
+          <li><a href="ai-credits-cost-calculator.html">AI Credits &amp; Per-Video Cost Calculator</a></li>
+          <li><a href="ypp-eligibility-calculator.html">YouTube Partner Program Eligibility Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="https://toolflowlab.blogspot.com" target="_blank" rel="noopener">ToolFlow Lab ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> CreatorFlow Tools. All rights reserved.</span>
+      <span>Estimates are for planning only and are not a guarantee of earnings.</span>
+    </div>
+    <p class="disclaimer">CreatorFlow Tools is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube or Google. YouTube Partner Program thresholds are quoted from YouTube Help pages read in December 2026 and can change without notice.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js?v=7"></script>
+<script src="assets/js/ypp-eligibility-calculator.js?v=1"></script>
+</body>
+</html>
