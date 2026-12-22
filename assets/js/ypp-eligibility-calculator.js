@@ -617,26 +617,26 @@
         'About ' + fmtMonths(p.bestMonths) + ' at your current pace. ' + subPart.charAt(0).toUpperCase() + subPart.slice(1) + '; ' + metricPart + '. ' + otherTxt);
 
       // Stats
-      setStat(1, p.subsGap <= 0 ? 'Met' : group(Math.ceil(p.subsGap)) + ' to go',
-        group(c.subs) + ' of ' + group(T.sub) + (c.subsMo > 0 ? ' \u00b7 +' + group(c.subsMo) + ' a month' : ''));
-      setStat(2, p.hoursGap <= 0 ? 'Met' : group(Math.ceil(p.hoursGap)) + ' h to go',
-        group(Math.round(c.hours)) + ' of ' + group(T.hours) + (c.hoursMo > 0 ? ' \u00b7 +' + group(Math.round(c.hoursMo)) + ' h a month' : ''));
-      setStat(3, p.shortsGap <= 0 ? 'Met' : shortNum(p.shortsGap) + ' to go',
-        shortNum(c.shorts) + ' of ' + shortNum(T.shorts) + (c.shortsMo > 0 ? ' \u00b7 +' + shortNum(c.shortsMo) + ' a month' : ''));
+      setStat(1, p.subsGap <= 0 ? 'Met' : group(Math.ceil(p.subsGap)),
+        (p.subsGap <= 0 ? '' : 'to go \u00b7 ') + group(c.subs) + ' of ' + group(T.sub) + (c.subsMo > 0 ? ' \u00b7 +' + group(c.subsMo) + ' a month' : ''));
+      setStat(2, p.hoursGap <= 0 ? 'Met' : group(Math.ceil(p.hoursGap)) + ' h',
+        (p.hoursGap <= 0 ? '' : 'to go \u00b7 ') + group(Math.round(c.hours)) + ' of ' + group(T.hours) + (c.hoursMo > 0 ? ' \u00b7 +' + group(Math.round(c.hoursMo)) + ' h a month' : ''));
+      setStat(3, p.shortsGap <= 0 ? 'Met' : shortNum(p.shortsGap),
+        (p.shortsGap <= 0 ? '' : 'to go \u00b7 ') + shortNum(c.shorts) + ' of ' + shortNum(T.shorts) + (c.shortsMo > 0 ? ' \u00b7 +' + shortNum(c.shortsMo) + ' a month' : ''));
       setStat(4, fmtMonths(p.bestMonths), 'est. ' + dateTxt + ' via ' + bestName);
     } else {
       setHero('Soonest eligibility date \u00b7 ' + rulesCaption, 'No pace yet', 'gray', '\u2014',
         'Add how many long-form videos and Shorts you post each week, with their average views, to project a date \u2014 or use the target planner below to see the pace a deadline would need.');
-      setStat(1, p.subsGap <= 0 ? 'Met' : group(Math.ceil(p.subsGap)) + ' to go', group(c.subs) + ' of ' + group(T.sub));
-      setStat(2, p.hoursGap <= 0 ? 'Met' : group(Math.ceil(p.hoursGap)) + ' h to go', group(Math.round(c.hours)) + ' of ' + group(T.hours));
-      setStat(3, p.shortsGap <= 0 ? 'Met' : shortNum(p.shortsGap) + ' to go', shortNum(c.shorts) + ' of ' + shortNum(T.shorts));
+      setStat(1, p.subsGap <= 0 ? 'Met' : group(Math.ceil(p.subsGap)), (p.subsGap <= 0 ? '' : 'to go \u00b7 ') + group(c.subs) + ' of ' + group(T.sub));
+      setStat(2, p.hoursGap <= 0 ? 'Met' : group(Math.ceil(p.hoursGap)) + ' h', (p.hoursGap <= 0 ? '' : 'to go \u00b7 ') + group(Math.round(c.hours)) + ' of ' + group(T.hours));
+      setStat(3, p.shortsGap <= 0 ? 'Met' : shortNum(p.shortsGap), (p.shortsGap <= 0 ? '' : 'to go \u00b7 ') + shortNum(c.shorts) + ' of ' + shortNum(T.shorts));
       setStat(4, '\u2014', 'add your upload pace');
     }
 
     if (eligible) {
       setStat(1, 'Met', group(c.subs) + ' of ' + group(T.sub) + ' subscribers');
-      setStat(2, p.hoursGap <= 0 ? 'Met' : group(Math.ceil(p.hoursGap)) + ' h to go', group(Math.round(c.hours)) + ' of ' + group(T.hours) + (c.hoursMo > 0 ? ' \u00b7 +' + group(Math.round(c.hoursMo)) + ' h a month' : ''));
-      setStat(3, p.shortsGap <= 0 ? 'Met' : shortNum(p.shortsGap) + ' to go', shortNum(c.shorts) + ' of ' + shortNum(T.shorts) + (c.shortsMo > 0 ? ' \u00b7 +' + shortNum(c.shortsMo) + ' a month' : ''));
+      setStat(2, p.hoursGap <= 0 ? 'Met' : group(Math.ceil(p.hoursGap)) + ' h', (p.hoursGap <= 0 ? '' : 'to go \u00b7 ') + group(Math.round(c.hours)) + ' of ' + group(T.hours) + (c.hoursMo > 0 ? ' \u00b7 +' + group(Math.round(c.hoursMo)) + ' h a month' : ''));
+      setStat(3, p.shortsGap <= 0 ? 'Met' : shortNum(p.shortsGap), (p.shortsGap <= 0 ? '' : 'to go \u00b7 ') + shortNum(c.shorts) + ' of ' + shortNum(T.shorts) + (c.shortsMo > 0 ? ' \u00b7 +' + shortNum(c.shortsMo) + ' a month' : ''));
       setStat(4, 'Now', 'meets the ' + (c.rules === 'next' ? 'February 2027' : 'current') + ' threshold');
     }
 
